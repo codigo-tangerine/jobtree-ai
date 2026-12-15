@@ -1,0 +1,28 @@
+.market .trunk{margin:18px 0 0}
+.liveTarget,.noExact{text-align:center;max-width:760px;margin:20px auto;line-height:1.5}
+.liveTarget{font-size:clamp(20px,3vw,30px);font-weight:700;color:var(--accent)}
+.noExact,.liveCard small,.liveCard p{color:var(--muted);font-size:14px}
+.liveCol{padding:0 clamp(6px,1vw,20px);min-width:0}
+.liveCol>h3{text-align:center;font-size:15px;margin:0 auto;color:var(--tone);padding:9px 14px;border:1px solid currentColor;border-radius:25px;width:fit-content}
+.liveCard{position:relative;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--tone,var(--accent));border-radius:18px;margin:22px auto 0;padding:20px;overflow-wrap:anywhere}
+.liveCard h3{margin:8px 0;font-size:20px;line-height:1.2}
+.liveCard p{margin:9px 0;line-height:1.45}
+.liveCard .liveFit{color:var(--accent)}
+.liveRoot{max-width:550px}
+.tree .liveCol .liveCard:before{content:"";position:absolute;top:-24px;height:22px;border-left:1px solid var(--tone);left:50%}
+.market .asList .liveCol{margin-top:20px}
+@media(max-width:760px){.market .branches{display:block}.market .trunk{display:none}.liveCol{margin-top:26px}}
+#treeGoal{width:100%;border-radius:12px;padding:12px;background:var(--bg);color:var(--text);font:inherit;border:1px solid var(--line)}
+.treeContext{display:flex;align-items:center;gap:10px;font-size:14px;margin:10px 0}
+.workInputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin:12px 0}
+.workInputs label{font-size:14px;display:flex;flex-direction:column;gap:6px}
+.workInputs input{min-width:0;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:9px;font:inherit}
+.workInputs small,.gapNote,.branchMeasure{color:var(--muted);font-size:13px;line-height:1.5}
+.gapRows{border-block:1px solid var(--line);padding:7px 0;margin:14px 0;font-size:13px}
+.gapRows>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0}
+.gapRows dd{margin:0;text-align:right;font-weight:700}
+.gap-met{color:var(--accent)}.gap-gap{color:#ffb477}.gap-unknown{color:#bdc5ce}.gap-skills{color:#86c4ff}
+.branchMeasure{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin:14px auto;text-align:center}
+.branchMeasure strong{color:var(--text)}
+#specificMonths{padding-block:14px;border-block:1px solid var(--line);margin-block:14px}
+#specificMonths input{display:block;max-width:100%;padding:10px;margin:10px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg)}

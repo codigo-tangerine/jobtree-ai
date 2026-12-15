@@ -1,0 +1,22 @@
+﻿Sale_ID,Date,Channel,Sales_rep,Store,SKU,Product,Previous_stock,Units,Remaining_stock,Unit_price_ARS,Total_ARS,Tracking_used
+VE-001,2026-12-07,Store,Ana,Almacén Las Nubes,M01,Insulated mate cup,12,1,11,25000,25000,Yes
+VE-002,2026-12-07,Online,Bruno,Rincón del Maitén,B01,Sports bottle,10,2,8,18000,36000,No
+VE-003,2026-12-07,Store,Ana,Bazar Piedra Clara,T01,Steel thermos,8,1,7,42000,42000,Yes
+VE-004,2026-12-08,Online,Bruno,Tienda Brisa Sur,V01,Insulated tumbler,12,2,10,16000,32000,No
+VE-005,2026-12-08,Online,Ana,Casa Puente Azul,M01,Insulated mate cup,11,2,9,25000,50000,Yes
+VE-006,2026-12-08,Store,Bruno,Bazar Piedra Clara,B01,Sports bottle,8,1,7,18000,18000,No
+VE-007,2026-12-09,Store,Ana,Tienda Brisa Sur,V01,Insulated tumbler,10,1,9,16000,16000,Yes
+VE-008,2026-12-09,Online,Bruno,Casa Puente Azul,T01,Steel thermos,7,2,5,42000,84000,No
+VE-009,2026-12-09,Store,Bruno,Almacén Las Nubes,M01,Insulated mate cup,9,1,8,25000,25000,Yes
+VE-009,2026-12-09,Online,Bruno,Almacén Las Nubes,M01,Insulated mate cup,9,1,8,25000,25000,Yes
+VE-010,2026-12-10,Online,Ana,Rincón del Maitén,B01,Sports bottle,7,1,6,18000,18000,Yes
+VE-011,2026-12-10,Store,Ana,Casa Puente Azul,V01,Insulated tumbler,9,3,6,16000,48000,Yes
+VE-012,2026-12-10,Store,Bruno,Almacén Las Nubes,T01,Steel thermos,5,1,4,42000,42000,No
+VE-013,2026-12-11,Online,Ana,Rincón del Maitén,M01,Insulated mate cup,8,2,6,25000,50000,Yes
+VE-014,2026-12-11,Online,Bruno,Bazar Piedra Clara,V01,Insulated tumbler,6,1,5,16000,16000,No
+VE-015,2026-12-11,Store,Ana,Tienda Brisa Sur,B01,Sports bottle,6,3,3,18000,54000,Yes
+VE-016,2026-12-12,Store,Bruno,Rincón del Maitén,M01,Insulated mate cup,6,2,4,25000,50000,No
+VE-017,2026-12-12,Online,Ana,Bazar Piedra Clara,T01,Steel thermos,4,2,2,42000,84000,Yes
+VE-018,2026-12-12,Store,Ana,Tienda Brisa Sur,V01,Insulated tumbler,5,2,3,16000,32000,Yes
+VE-019,2026-12-13,Online,Bruno,Casa Puente Azul,B01,Sports bottle,3,2,1,18000,36000,No
+VE-020,2026-12-13,Store,Ana,Almacén Las Nubes,M01,Insulated mate cup,4,2,2,25000,50000,Yes

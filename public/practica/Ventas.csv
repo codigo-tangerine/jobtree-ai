@@ -1,0 +1,22 @@
+﻿ID de venta;Fecha;Canal;Vendedor;Comercio;Código de producto;Producto;Stock previo;Unidades;Stock restante;Precio unitario ARS;Monto ARS;Uso de seguimiento
+VE-001;07/12/2026;Local;Ana;Almacén Las Nubes;M01;Mate térmico;12;1;11;25000;25000;Sí
+VE-002;07/12/2026;Tienda en línea;Bruno;Rincón del Maitén;B01;Botella deportiva;10;2;8;18000;36000;No
+VE-003;07/12/2026;Local;Ana;Bazar Piedra Clara;T01;Termo de acero;8;1;7;42000;42000;Sí
+VE-004;08/12/2026;Tienda en línea;Bruno;Tienda Brisa Sur;V01;Vaso térmico;12;2;10;16000;32000;No
+VE-005;08/12/2026;Tienda en línea;Ana;Casa Puente Azul;M01;Mate térmico;11;2;9;25000;50000;Sí
+VE-006;08/12/2026;Local;Bruno;Bazar Piedra Clara;B01;Botella deportiva;8;1;7;18000;18000;No
+VE-007;09/12/2026;Local;Ana;Tienda Brisa Sur;V01;Vaso térmico;10;1;9;16000;16000;Sí
+VE-008;09/12/2026;Tienda en línea;Bruno;Casa Puente Azul;T01;Termo de acero;7;2;5;42000;84000;No
+VE-009;09/12/2026;Local;Bruno;Almacén Las Nubes;M01;Mate térmico;9;1;8;25000;25000;Sí
+VE-009;09/12/2026;Tienda en línea;Bruno;Almacén Las Nubes;M01;Mate térmico;9;1;8;25000;25000;Sí
+VE-010;10/12/2026;Tienda en línea;Ana;Rincón del Maitén;B01;Botella deportiva;7;1;6;18000;18000;Sí
+VE-011;10/12/2026;Local;Ana;Casa Puente Azul;V01;Vaso térmico;9;3;6;16000;48000;Sí
+VE-012;10/12/2026;Local;Bruno;Almacén Las Nubes;T01;Termo de acero;5;1;4;42000;42000;No
+VE-013;11/12/2026;Tienda en línea;Ana;Rincón del Maitén;M01;Mate térmico;8;2;6;25000;50000;Sí
+VE-014;11/12/2026;Tienda en línea;Bruno;Bazar Piedra Clara;V01;Vaso térmico;6;1;5;16000;16000;No
+VE-015;11/12/2026;Local;Ana;Tienda Brisa Sur;B01;Botella deportiva;6;3;3;18000;54000;Sí
+VE-016;12/12/2026;Local;Bruno;Rincón del Maitén;M01;Mate térmico;6;2;4;25000;50000;No
+VE-017;12/12/2026;Tienda en línea;Ana;Bazar Piedra Clara;T01;Termo de acero;4;2;2;42000;84000;Sí
+VE-018;12/12/2026;Local;Ana;Tienda Brisa Sur;V01;Vaso térmico;5;2;3;16000;32000;Sí
+VE-019;13/12/2026;Tienda en línea;Bruno;Casa Puente Azul;B01;Botella deportiva;3;2;1;18000;36000;No
+VE-020;13/12/2026;Local;Ana;Almacén Las Nubes;M01;Mate térmico;4;2;2;25000;50000;Sí
