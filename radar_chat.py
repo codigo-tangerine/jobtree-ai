@@ -94,6 +94,8 @@ def investigate(obj,key,opener):
     if obj['mode']!='chat' and not direct:
         alternatives,count=lookup(obj)
         result['alternatives']=alternatives
+        if alternatives and not result['links']:
+            result['answer']=('Encontré opciones en catálogos públicos. Abrí cada enlace para comprobar la vigencia y los requisitos.' if es else 'I found matches in public listings. Open each link to check availability and requirements.')
     result.update(direct=direct,feeds=count,checked=dt.datetime.now(dt.timezone.utc).isoformat())
     return result
 
