@@ -377,7 +377,137 @@ function littleTree(c,t,u){
  plume(c,x,y-103,.65,72,step(2,3.25,u),0);
  if(g>.96)gleam(c,x+7,y-133,6+Math.sin(t*3)*2,'#fffcb5')
 }
-function actors(c,v,m,ui,age,t,active){
+// Distances are measured in the 1000 × 700 stage, after zoom and label placement.
+function attempt(c,v,target,t,x,y){
+ const mem=v.memory;
+ if(v.still||v.gesture?.manual){delete mem.attempt;return null}
+ const prev=mem.attempt,key=target?.g?.key??null;
+ if(!target&&!prev)return null;
+ if(prev?.key!==key){
+  const last=prev?.pose;
+  if(last&&!last.walking&&!prev.exit){
+   prev.exit={start:t,pose:{...last},duration:(last.lift||last.deploy) ? .44 : .23};
+  }
+  if(prev?.exit){
+   const exit=prev.exit,q=exit.pose,u=step(0,exit.duration,t-exit.start);
+   if(u<1){
+    const pose={...q,y:mix(q.y,y,u),roll:q.roll*(1-u),pitch:q.pitch*(1-u),
+     bend:q.bend*(1-u)+Math.sin(PI*u)*(q.lift?38:9),extend:q.extend*(1-u)};
+    if(q.lift!=null){pose.lift=q.lift*(1-u);pose.paws=0}
+    if(q.deploy)drawEquipment(c,pose,y,q.deploy*(1-u));
+    prev.pose=pose;return pose
+   }
+  }
+  mem.attempt={key,start:t,from:last?.x??x,dogFrom:last?.dogX??241};
+ }else if(prev.exit){
+  mem.attempt={key,start:t,from:prev.pose.x,dogFrom:prev.pose.dogX??241};
+ }
+ if(!target){
+  const a=mem.attempt,delta=x-a.from,elapsed=t-a.start;
+  const duration=Math.abs(delta)/310,dogTime=Math.abs(241-a.dogFrom)/420;
+  if(elapsed>=Math.max(duration,dogTime)){delete mem.attempt;return null}
+  const u=duration?clamp(elapsed/duration):1;
+  const progress=u-Math.sin(2*PI*u)*.055;
+  const stride=Math.sin(progress*Math.abs(delta)/16)*Math.min(1,Math.sin(PI*u)*4);
+  a.x=mix(a.from,x,progress);
+  return a.pose={mode:'walk',walking:true,x:a.x,y:y-4*Math.abs(stride),stride,
+   dir:u<1?Math.sign(delta):1,phase:.5,pitch:0,bend:0,roll:0,extend:0,
+   dogX:mix(a.dogFrom,241,dogTime?step(0,dogTime,elapsed):1),dogMoving:elapsed<dogTime};
+ }
+ const {g,x:tx,y:ty}=target;
+ const a=mem.attempt,dist=Math.abs(tx-x),height=y-ty;
+ const mode=height>425?'ladder':height>323?'stilts':height<=245&&g.kind!=='fruit'?'puppy':height>230||dist>115?'jump':'reach';
+ let dir=tx<130?-1:1;
+ if(mode==='puppy'){
+  // Keep the dog's paws and the actor's head clear of adjacent markers.
+  const room=d=>{
+   const base=tx-d*103;
+   if(base<82||base>878)return -1;
+   let gap=200;
+   for(const point of v.treeUI.slots.values()){
+    if(point.g===g)continue;
+    gap=Math.min(gap,Math.hypot(point.x-base,point.y-y+120),
+     Math.hypot(point.x-base-d*55,point.y-y+150));
+   }
+   return gap
+  };
+  dir=room(-1)>room(1)?-1:1;
+ }
+ const end=mode==='reach'?x:clamp(tx-dir*(mode==='ladder'?106:mode==='puppy'?103:mode==='jump'&&height<245?130:68),82,878);
+ const walk=Math.abs(end-a.from)/490,elapsed=t-a.start;
+ const progress=walk?step(0,walk,elapsed):1;
+ a.x=mix(a.from,end,progress);
+ const pose=a.pose={x:a.x,y,dir,mode,phase:.5,roll:0,pitch:-18,bend:0,extend:0,stride:0};
+ if(mode==='puppy'){
+  pose.dogX=mix(a.dogFrom,end+dir*54,step(0,walk+.4,elapsed));
+  pose.lift=0;pose.maxLift=clamp(height-90,85,145);
+ }
+ if(mode!=='puppy'&&a.dogFrom!==241){
+  pose.dogX=mix(a.dogFrom,241,step(0,1,elapsed));pose.dogMoving=elapsed<1;
+ }
+ if(elapsed<walk){
+  pose.walking=true;pose.dir=Math.sign(end-a.from);
+  pose.stride=Math.sin(elapsed*19)*Math.sin(PI*progress);
+  pose.y-=5*Math.abs(pose.stride);return pose
+ }
+ const time=elapsed-walk;
+ if(mode==='reach'){
+  const rise=Math.max(0,Math.sin(time*4))**3;
+  pose.y+=2-22*rise;pose.phase=.36+.21*rise;return pose
+ }
+ if(mode==='puppy'){
+  const s=time%4.6;
+  pose.lift=step(.55,1.45,s)-step(3.35,4.2,s);
+  pose.bend=48*(step(.15,.58,s)-step(.58,1.36,s)+step(3.55,4.2,s)-step(4.2,4.6,s));
+  pose.pitch=20-39*pose.lift;
+  pose.paws=step(1.2,1.55,s)-step(3.1,3.5,s);
+  return pose
+ }
+ if(mode==='jump'){
+  const s=time%2.25,u=clamp((s-.5)/.84),arc=4*u*(1-u);
+  pose.bend=42*(step(0,.38,s)-step(.38,.5,s))+27*(step(1.29,1.4,s)-step(1.4,1.72,s));
+  pose.y-=arc*clamp(height-217,32,103);
+  pose.x+=dir*20*arc;pose.extend=arc;pose.pitch=-12-14*arc;return pose
+ }
+ const deploy=step(0,.65,time);
+ if(mode==='stilts'){
+  const sway=Math.sin(time*4.1)+.32*Math.sin(time*8.2);
+  const lift=deploy*clamp(height-232,85,184);
+  pose.x+=sway*15*deploy;pose.y-=lift;
+  pose.roll=11*sway*deploy;pose.extend=.5+.45*Math.sin(time*3);
+ }else{
+  const shift=Math.sin(time*2.25),look=Math.cos(time*4.5);
+  pose.pitch=-9-28*look;pose.roll=shift*4;pose.grip=shift;
+ }
+ pose.deploy=deploy;pose.height=height;pose.baseX=a.x;
+ drawEquipment(c,pose,y,deploy);
+ return pose
+}
+function drawEquipment(c,pose,y,deploy){
+ const {mode,dir,baseX,height,grip:shift}=pose;
+ if(mode==='stilts'){
+  for(const side of [-1,1]){
+   const base=baseX+side*17,boot=pose.x+side*11;
+   const rail=[[base,y],[boot,pose.y],[boot+side*3,pose.y-21*deploy]];
+   line(c,rail,'#19132e',12);line(c,rail,'#e8ae61',7);
+   line(c,[[boot-10,pose.y],[boot+10,pose.y]],'#c1ff56',6);
+   line(c,[[base-6,y],[base+6,y]],'#65558c',8)
+  }
+ }else{
+  c.save();c.translate(baseX+dir*(49+shift*17),y);c.scale(dir,1);
+  c.rotate(.14+.1*shift);
+  const length=deploy*clamp(height-95,250,380);
+  for(let h=18;h<length-5;h+=26)line(c,[[-21,-h],[21,-h]],'#a6bce2',6);
+  for(const side of [-21,21]){
+   const rail=[[side,0],[side,-length]];
+   line(c,rail,'#17112c',13);line(c,rail,'#f7be60',8);
+   line(c,[[side,0],[side,-10]],'#70618c',10)
+  }
+  c.restore()
+ }
+}
+function actors(c,v,m,ui,age,t,target){
+ const active=target?.g;
  const init=age<3.35,plant=step(.74,1.98,age),retreat=step(1.9,3.75,age),hiring=!!m.tree.hired;
  // hiredAge is part of the live view and advances between data updates.
  const hAge=hiring?(v.still?7:(Number.isFinite(v.tree.hiredAge)?v.tree.hiredAge:0)):0;
@@ -394,21 +524,20 @@ function actors(c,v,m,ui,age,t,active){
   gesture=hAge<1.22?'17':hAge<2.54?'18':hAge<4.1?'08':'20';phase=hAge<1.22?hAge/1.22:hAge<2.54?(hAge-1.22)/1.32:hAge<4.1?(hAge-2.54)/1.56:(t*.3)%1;
   littleTree(c,t,hAge-.9);
  }
- if(active&&!init&&(!hiring||hAge>4)){
-  const sx=active.pos[0];
-  gesture=active.kind==='fruit'?'06':active.kind==='branch'?(sx<hx?'04':sx>hx+170?'05':'06'):active.kind==='flower'?'03':'20';phase=.45+.18*Math.sin(t*2.6);
-  if(active.kind==='fruit'&&!v.still){
-   const reach=Math.sin(t*4),rise=Math.pow(Math.max(0,reach),3);
-   hy+=2-22*rise;phase=.36+.21*rise;
-  }
- }
+ const pose=attempt(c,v,init||hiring ? null : target,t,hx,hy);
+ if(pose){
+  hx=pose.x;hy=pose.y;phase=pose.phase;gesture=pose.walking?'01':'06';
+ }else if(active&&!init&&!hiring)gesture='06';
  if(v.gesture&&v.gesture.manual){gesture=v.gesture.id;phase=v.gesture.u}
- const gaze=active?clamp((active.pos[0]-hx)/250,-1,1):.67;
+ const gaze=pose?pose.dir:active?clamp((target.x-hx)/250,-1,1):.67;
  if(v.cast&&v.cast.draw){
   // Character feet land on the platform, not on the trunk.
   ellipse(c,hx,dy-5,45,10,'#060e2263');ellipse(c,dx,dy-1,29,8,'#060e2250');
-  v.cast.draw(c,v,{mode:'standing',face:gaze<0?'left':'right',gesture,u:v.still?.5:phase,hideProp:!(v.gesture&&v.gesture.manual)&&age<2.2&&(gesture==='18'||gesture==='24'),weight:1,x:hx,y:hy,scale:size,gaze,dog:false});
-  v.cast.draw(c,v,{mode:'dog',face:dx<hx?'right':'left',gesture:'01',u:(t*.39)%1,weight:1,x:dx,y:dy,scale:.85,gaze,speed:init?.75:.05})
+  v.cast.draw(c,v,{mode:'standing',treePose:pose?.mode==='reach'?null:pose,face:gaze<0?'left':'right',gesture,u:v.still?.5:phase,hideProp:!!pose||!(v.gesture&&v.gesture.manual)&&age<2.2&&(gesture==='18'||gesture==='24'),weight:1,x:hx,y:hy,scale:size,gaze,dog:false});
+  const puppy=pose?.lift!=null;
+  if(pose?.dogX!=null)dx=pose.dogX;
+  if(puppy){dx=pose.dogX-8*pose.dir*pose.lift;dy-=pose.lift*pose.maxLift}
+  v.cast.draw(c,v,{mode:'dog',dogAction:pose?.paws?'fetch':pose?.dogMoving||puppy&&pose.stride?'run':undefined,pawReach:pose?.paws,face:pose?.dogMoving?(dx>241?'left':'right'):puppy?(pose.dir===1?'right':'left'):dx<hx?'right':'left',gesture:'01',u:(t*.39)%1,weight:1,x:dx,y:dy,scale:.85,gaze,speed:init?.75:.05})
  }
  if(J.robot)J.robot(c,{x:supX,y:supY,size:74,role:'supervisor',state:init?'working':'idle',t});
  if(age<2.2){
@@ -447,8 +576,9 @@ function draw(c,v){
    const q=cubic(m.trunk,clamp((t*.38)%1,0,step(2,3.42,age)));
    glow(c,q[0],q[1],21,'#b1ff8c',.5);dot(c,q[0],q[1],2.5,'#f2ffdf')
   }
-  actors(c,v,m,ui,age,t,g);
+  if(intro)actors(c,v,m,ui,age,t,null);
  });
+ if(!intro)actors(c,v,m,ui,age,t,g&&slots.get(g.key));
  const show=step(4.45,5.58,age);
  if(show>0){
   for(let a of slots.values()){

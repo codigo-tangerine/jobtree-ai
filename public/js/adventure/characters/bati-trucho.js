@@ -333,6 +333,25 @@ class Cast{
   const localWeight=o.weight==null?(o.gesture?1:g.weight==null?1:g.weight):o.weight;
   const locked=dressing||ring>.01||(travel&&((walk>.01&&walk<.99)||cross>.01||(stand>.01&&stand<.99)||(!s.idleId&&Math.abs(look)>.01)));
   const motion=J.sampleGesture(id,phase,locked?0:localWeight,Math.abs(heading)>90,stand<.5);
+  if(o.treePose){
+   const a=o.treePose,d=a.dir;
+   motion.dy=-a.bend;motion.spine=a.bend*.4;motion.roll=a.roll;
+   motion.headPitch=a.pitch;motion.headYaw=0;motion.step=a.stride;
+   motion.arms={};
+   if(a.walking){
+    motion.run=.35;
+   }else if(a.lift!=null){
+    for(const k of [-1,1]){
+     motion.arms[k]={e:[k*31,85+90*a.lift,38],r:[k*20,47+(a.maxLift/.726-28)*a.lift,78]};
+    }
+   }else if(!a.stride){
+    const hold=a.grip!==undefined;
+    motion.arms[-d]=hold?{e:[-d*47,145,18],r:[-d*(50+a.grip*22),170,42]}:
+     {e:[-d*54,168+25*a.extend,15],r:[-d*62,198+40*a.extend,28]};
+    if(hold)motion.arms[d]={e:[d*30,132,40],r:[d*8,143,68+a.grip*20]};
+    else if(a.mode==='stilts')motion.arms[d]={e:[d*64,154,0],r:[d*104,155+a.roll*2,0]};
+   }
+  }
   if(o.stretch&&motion.id==='09'){
    const rise=3*Math.sin(phase*TAU*2);
    for(const k of [-1,1])motion.arms[k]={e:[k*57,199,6],r:[k*50,239+rise,12]};
@@ -525,7 +544,7 @@ class Cast{
     }
    }
    if(loc[1]<22){let p=project(loc);ellipse(ctx,p[0],p[1]+3,29*scale,8*scale,'rgba(6,7,17,.48)')}
-   J.drawDogMesh(this,dog,t,{center:loc,amount,gaze,action,energy:o.dogAction?1:wt,face:petFace});
+   J.drawDogMesh(this,dog,t,{center:loc,amount,gaze,action,energy:o.pawReach??(o.dogAction?1:wt),face:petFace});
    for(const m of dog)add(m.p.map(project),m.c,m.e,m.w,m.a,m.bias||0);
   }
   this._paint(ctx,raw,scale);

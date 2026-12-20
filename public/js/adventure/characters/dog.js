@@ -20,6 +20,14 @@ J.drawDogMesh=function(rig,list,t,o){
  rig.link(tmp,[0,32,25],[10*wag(0),48,39],5,4,[brown,light,dark]);
  rig.link(tmp,[10*wag(0),48,39],[16*wag(.6),55+wag(0)*3,48],4,2,[light,brown,dark]);
  for(let k of [-1,1])for(let j of [-1,1]){
+  if(act==='fetch'&&j<0){
+   const paw=[k*17,9+energy*(29+18*k*Math.sin(t*12)),-18-57*energy];
+   const elbow=[k*13,19+energy*8,-18-25*energy];
+   rig.link(tmp,[k*10,28,-18],elbow,6,5,[brown,light,dark]);
+   rig.link(tmp,elbow,paw,5,4,[brown,light,dark]);
+   rig.box(tmp,paw,[12,12,14],[cream,cream,light,brown],INK,1.4);
+   continue
+  }
   const raise=act==='paw'&&j<0&&k>0?energy*(11+7*Math.sin(t*5)):Math.max(0,k*j*step);
   rig.box(tmp,[k*10,9+raise,j*18+(j<0?-raise:0)],[12,18,15],[brown,light,'#805448',cream],INK,1.4)
  }
@@ -46,6 +54,10 @@ J.drawDogMesh=function(rig,list,t,o){
    if(i>=headStart){
     const q=yaw([v[0],v[1],v[2]+16],headYaw);
     v=[q[0],q[1]-close*(13-.35*q[2])+1.5*Math.sin(t*4),q[2]-16+close*3]
+   }
+   if(act==='fetch'){
+    const tilt=.34*energy,cs=Math.cos(tilt),sn=Math.sin(tilt);
+    v=[v[0],26+(v[1]-26)*cs-v[2]*sn,(v[1]-26)*sn+v[2]*cs];
    }
    const p=yaw(v,angle);
    return [p[0]*a+dx,p[1]*a+dy+bounce,p[2]*a+dz]

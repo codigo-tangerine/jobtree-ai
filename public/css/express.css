@@ -563,15 +563,24 @@ body[data-screen=start]{background:radial-gradient(ellipse at 20% 60%,#162618,tr
  background:#202832;border:1px solid #627083;border-radius:18px;
  box-shadow:0 4px 0 #080d13,0 9px 18px #0005;
 }
-.xpOfferGrid .xpResult:not(:has(details[open])){align-self:stretch}
+
 .xpOfferGrid .xpResult:is(:hover,:focus-within){border-color:#bcfb63}
 .xpOfferGrid .xpResult a.xpJob{
- margin:0;flex:1;padding:17px;border:0;border-radius:17px 17px 0 0;
+ margin:0;padding:14px 16px;border:0;border-radius:17px 17px 0 0;
  background:#27323f;box-shadow:inset 0 3px #bcfb63;
 }
 .xpOfferGrid .xpResult a.xpJob b{display:block;font-size:18px;line-height:1.25;margin-bottom:6px}
 .xpOfferGrid .xpResult>:is(p,small,div):not(.xpPath6){margin:8px 15px}
 .xpOfferGrid .xpResult .xpPath6{margin:12px 12px 4px;padding:9px 12px;border-radius:6px;background:#141c26}
-.xpOfferGrid .xpResult>details{margin:10px 0 0;border:0;border-top:1px solid #465467;border-radius:0 0 17px 17px;background:#151e26;padding:14px 16px}
+.xpOfferGrid .xpResult>details{margin:0;border:0;border-top:1px solid #465467;border-radius:0 0 17px 17px;background:#151e26;padding:14px 16px}
 .xpOfferGrid .xpResult>details summary{cursor:pointer}
 .xpOfferGrid .xpResult a.xpJob b + br{display:none}
+
+.xpOfferDetails:not([open])>summary span:last-child,
+.xpOfferDetails[open]>summary span:first-child{display:none}
+.xpOfferGrid .xpResult>.xpOfferDetails{padding:0}
+.xpOfferDetails>summary{padding:14px 16px;min-height:46px}
+.xpOfferBody{padding:0 12px 12px}
+.xpOfferBody>small:empty{display:none}
+.xpOfferBody details{margin:10px 0 0;border-radius:10px}
+.xpOfferGrid .xpOfferBody .xpPath6{margin:10px 0}

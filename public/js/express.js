@@ -154,14 +154,15 @@ function paintExpress(){
  <div class="xpHeroContent"><div class="jtHistory"><a class="journeyLink" href="/evolution.html?lang=${t('es','en')}"><em><small>V1 → V6</small>${t('Cómo evolucionó JobTree','How JobTree evolved')}<span aria-hidden="true">›</span></em></a></div>
   <div class="xpV5Intro"><div><p class="xpV5Eyebrow">${t('jobtree ai, empezá por acá','jobtree ai, start here')}</p><h1>${t('Tu próximo <span>empleo</span>','Find your <span>next job</span>')}</h1></div>
    </div>
-  <div class="sampleRow">${sampleButton}</div><div class="xpPaths xpV5Paths">
+  <div class="xpPaths xpV5Paths">
    ${card('E','Express',t('Subí tu CV. Encontrá empleos que encajan.','Find jobs that match your résumé.'),t('En segundos','In seconds'),t('Usar mi CV','Use my résumé'))}
    ${card('I',t('Inmersiva','Immersive'),t('Completá tu perfil. Explorá tu árbol profesional.','Build your profile and explore career paths.'),t('Beginner o Pro','Beginner or Pro'),t('Construir mi perfil','Build my profile'))}
    <a class="xpHeroTeaser xpV5Card xpV5World" data-jobtree-world-entry href="${jobTreeWorldEntry()}" aria-label="${t('Entrar a JobTree World','Enter JobTree World')}">
     <span class="xpV5Stage"><canvas class="xpTeaserPilot" width="336" height="336" aria-hidden="true"></canvas><canvas class="xpTeaserDog" width="208" height="208" aria-hidden="true"></canvas><span class="xpTeaserBark" aria-hidden="true">${t('¡Guau!','Woof!')}</span></span>
     <span class="xpV5Title">${t('Mundo 3D','3D World')}</span><span class="xpV5Desc">${t('Practicá una entrevista o un turno de trabajo.','Practice a job interview or work a shift.')}</span><small class="xpV5Outcome">${t('Conocelos adentro','Meet them inside')}</small>
     <span class="xpTeaserEntry xpV5CTA">${t('Entrar al mundo','Enter the world')}<span aria-hidden="true">→</span></span>
-   </a></div></div>
+   </a></div>
+  <div class="sampleRow">${sampleButton}</div></div>
  <figure class="xpTour">
  <div class="xpTourFrame">
  <button class="xpPlayTour" type="button" aria-label="${t('Reproducir recorrido','Play walkthrough')}"><span aria-hidden="true">▶</span></button>
@@ -496,7 +497,11 @@ function drawExpress(run){
  const oldList=searching&&$('xpList');
  const cards=()=>[...oldList.querySelectorAll('.xpResult')];
  const link=node=>node.querySelector('a.xpJob')?.href;
- const opened=oldList?new Set(cards().filter(n=>n.querySelector('details[open]')).map(link)):null;
+ const opened=new Map();
+ if(oldList)for(const n of cards()){
+  const details=[...n.querySelectorAll('details')];
+  if(details[0]?.open)opened.set(link(n),details.map(d=>d.open));
+ }
  const expanded=new Set(oldList?[...oldList.querySelectorAll('details[data-offers][open]')].map(n=>n.dataset.offers):[]);
  const anchor=oldList&&cards().find(n=>n.getBoundingClientRect().bottom>0&&n.getBoundingClientRect().top<window.innerHeight);
  const top=anchor&&anchor.getBoundingClientRect().top;
@@ -548,7 +553,10 @@ function drawExpress(run){
   if(run.awaiting)return;
  }else out.innerHTML='<small>'+badge+'</small>'+coveragePanel(run);
  const offerGrid=rows=>`<div class="xpOfferGrid">${rows.map(card).join('')}</div>`;
- const card=r=>`<article class="xpResult">${r.languageRule?`<p class="xpRestriction">${r.translate?t('Revisá el idioma solicitado para el CV','Check requested résumé language'):t('Idioma por confirmar','Check language requirement')} · ${html(r.languageRule)}</p>`:''}${r.citizenStatus?`<p class="xpRestriction">${r.citizenStatus==='declared'?t('Coincide con la ciudadanía declarada. Verificá las demás condiciones.','Matches declared citizenship. Check other conditions.'):t('Ciudadanía específica exigida. Confirmá si cumplís el requisito.','Specific citizenship required. Check your eligibility.')}</p>`:''}${r.access?`<p class="xpRestriction"><b>${t('Confirmá elegibilidad antes de postularte','Check eligibility before applying')}</b> · ${html(r.access)}</p>`:''}${r.bridge?`<p class="xpBridge">${t('Aplicarías','Use')} <b>${label(r.bridge.shared)}</b> → ${t('para practicar','to practice')} <b>${label(r.bridge.target)}</b> · “${html(r.bridge.quote)}”</p>`:''}${r.unverifiedStep?'<small>'+t('Falta confirmar si este rol te acerca al objetivo.','Progression toward the target is unconfirmed.')+'</small>':''}<a class="xpJob" target="_blank" rel="noreferrer" href="${html(r.url)}"><b>${html(r.title)} ↗</b><br>${html([r.companyUnknown?t('Empresa por confirmar','Employer unconfirmed'):companyName(r.company),r.loc,r.scope==='Worldwide'?t('Alcance mundial','Worldwide'):'',r.mode?arrangements()[r.mode]:t('Modalidad sin confirmar','Work arrangement unconfirmed'),r.source].filter(Boolean).join(' · '))}<br><small>${[r.matchTerms.length?t('El aviso menciona','The posting mentions')+' “'+r.matchTerms.map(html).join('”, “')+'”':p.fragment?t('Coincidencia por cargo','Title match'):'',r.review?(r.technical?t('Requiere revisar la especialización técnica','Check the technical specialization'):t('Sin foco creativo explícito en el título','No explicit creative focus in title')):'',!r.branch&&r.noProof?t('Falta evidencia del cargo en el CV','Role evidence missing from résumé'):'',r.specialty?t('Especialidad por confirmar','Check specialization')+' · '+html(r.specialty):'',...r.same.map(label),r.founder?(r.kind==='capital'?t('Pide inversión personal','Personal investment required'):t('Verificá remuneración y participación','Check compensation and equity')):'',r.kind==='unknown'?t('Modalidad contractual por confirmar','Contract type unconfirmed'):''].filter(Boolean).join(' · ')}</small></a>${r.aiProof?`<p><b>ASI1 Mini · ${html(r.aiProof.label)}</b> · “${html(r.aiProof.quote)}”</p>`:''}${r.indexed?`<small>${[[t('Publicación','Posted'),r.publishedAt],[t('Cierre','Deadline'),r.expiresAt],[t('Última comprobación','Last checked'),r.checkedAt],[t('Detectada','First seen'),!r.checkedAt&&r.seenAt]].filter(x=>x[1]).map(([k,v])=>k+' '+html(v.slice(0,10))).join(' · ')} · ${t('Confirmá vigencia en el aviso','Check availability at source')}</small>`:''}${compareEvidence(p,r,run.history)}</article>`;
+ const card=r=>`<article class="xpResult"><a class="xpJob" target="_blank" rel="noreferrer" href="${html(r.url)}"><b>${html(r.title)} ↗</b><br>${html([r.companyUnknown?t('Empresa por confirmar','Employer unconfirmed'):companyName(r.company),r.loc,r.scope==='Worldwide'?t('Alcance mundial','Worldwide'):'',r.mode?arrangements()[r.mode]:t('Modalidad sin confirmar','Work arrangement unconfirmed'),r.source].filter(Boolean).join(' · '))}</a>
+ ${r.languageRule||r.access||r.citizenStatus? `<small class="xpRestriction">${t('Revisá las condiciones de acceso','Check eligibility requirements')}</small>`:''}
+ <details class="xpOfferDetails"><summary><span>${t('Ver detalles','View details')}</span><span>${t('Ocultar detalles','Hide details')}</span></summary>
+ <div class="xpOfferBody">${r.languageRule?`<p class="xpRestriction">${r.translate?t('Revisá el idioma solicitado para el CV','Check requested résumé language'):t('Idioma por confirmar','Check language requirement')} · ${html(r.languageRule)}</p>`:''}${r.citizenStatus?`<p class="xpRestriction">${r.citizenStatus==='declared'?t('Coincide con la ciudadanía declarada. Verificá las demás condiciones.','Matches declared citizenship. Check other conditions.'):t('Ciudadanía específica exigida. Confirmá si cumplís el requisito.','Specific citizenship required. Check your eligibility.')}</p>`:''}${r.access?`<p class="xpRestriction"><b>${t('Confirmá elegibilidad antes de postularte','Check eligibility before applying')}</b> · ${html(r.access)}</p>`:''}${r.bridge?`<p class="xpBridge">${t('Aplicarías','Use')} <b>${label(r.bridge.shared)}</b> → ${t('para practicar','to practice')} <b>${label(r.bridge.target)}</b> · “${html(r.bridge.quote)}”</p>`:''}${r.unverifiedStep?'<small>'+t('Falta confirmar si este rol te acerca al objetivo.','Progression toward the target is unconfirmed.')+'</small>':''}<small>${[r.matchTerms.length?t('El aviso menciona','The posting mentions')+' “'+r.matchTerms.map(html).join('”, “')+'”':p.fragment?t('Coincidencia por cargo','Title match'):'',r.review?(r.technical?t('Requiere revisar la especialización técnica','Check the technical specialization'):t('Sin foco creativo explícito en el título','No explicit creative focus in title')):'',!r.branch&&r.noProof?t('Falta evidencia del cargo en el CV','Role evidence missing from résumé'):'',r.specialty?t('Especialidad por confirmar','Check specialization')+' · '+html(r.specialty):'',...r.same.map(label),r.founder?(r.kind==='capital'?t('Pide inversión personal','Personal investment required'):t('Verificá remuneración y participación','Check compensation and equity')):'',r.kind==='unknown'?t('Modalidad contractual por confirmar','Contract type unconfirmed'):''].filter(Boolean).join(' · ')}</small>${r.aiProof?`<p><b>ASI1 Mini · ${html(r.aiProof.label)}</b> · “${html(r.aiProof.quote)}”</p>`:''}${r.indexed?`<small>${[[t('Publicación','Posted'),r.publishedAt],[t('Cierre','Deadline'),r.expiresAt],[t('Última comprobación','Last checked'),r.checkedAt],[t('Detectada','First seen'),!r.checkedAt&&r.seenAt]].filter(x=>x[1]).map(([k,v])=>k+' '+html(v.slice(0,10))).join(' · ')} · ${t('Confirmá vigencia en el aviso','Check availability at source')}</small>`:''}${compareEvidence(p,r,run.history)}</div></details></article>`;
  const panel=document.createElement('div');
  $('xpList').append(panel);
  const study=typeof treeLearning==='function'&&run.done?treeLearning(run).filter(item=>item.kind==='fruit'):[];
@@ -591,8 +599,8 @@ function drawExpress(run){
  if(oldList){
   for(const more of panel.querySelectorAll('details[data-offers]'))more.open=expanded.has(more.dataset.offers);
   for(const n of cards()){
-   const detail=n.querySelector('details');
-   if(detail&&opened.has(link(n)))detail.open=true;
+   const states=opened.get(link(n));
+   if(states)n.querySelectorAll('details').forEach((d,i)=>d.open=!!states[i]);
    if(anchor&&link(n)===link(anchor)&&n.getClientRects().length)window.scrollBy(0,n.getBoundingClientRect().top-top);
   }
  }
@@ -718,54 +726,198 @@ function paintSample(){
  const topics=['query','dashboard'];
  const selected=topics.filter(k=>sampleTopics.has(k));
  const practiceLabel=t('Práctica inicial estimada','Estimated starter practice');
- const timeFor=k=>skills[k]+' · '+lessons[k].hours+' h';
- const examples=['US-G-8967351002','US-G-8948347002','US-G-8164674'].map(id=>ofertas.find(o=>o.ID===id));
+ const examples=[
+  {area:t('Ventas','Sales'),title:t('Analista de ventas junior','Junior sales analyst'),years:1,tools:['excel'],task:t('Prepará el informe mensual de ventas y explicá una caída en los ingresos.','Build the monthly sales report and explain a drop in revenue.'),proof:t('Compará dos meses en una tabla dinámica de Excel.','Compare two months in an Excel pivot table.')},
+  {area:t('Operaciones','Operations'),title:t('Analista de operaciones comerciales','Sales operations analyst'),years:2,tools:['query','dashboard'],task:t('Cruzá pedidos y entregas para detectar demoras por región.','Join orders and deliveries to identify regional delays.'),proof:t('Mostrá cómo evitás duplicados en SQL y cómo se actualiza el tablero en Power BI.','Show how you prevent duplicates in SQL and refresh the Power BI dashboard.')},
+  {area:t('Estrategia','Strategy'),title:t('Analista sénior de precios','Senior pricing analyst'),years:5,tools:['query','excel'],task:t('Evaluá si un descuento aumenta las ventas sin reducir el margen.','Assess whether a discount increases sales without reducing margin.'),proof:t('Defendé un modelo de sensibilidad en Excel y segmentá clientes con SQL avanzado.','Explain an Excel sensitivity model and segment customers with advanced SQL.')}
+ ];
+ const paths=[
+  {needs:['query','dashboard'],title:t('Analista junior de inteligencia comercial','Junior business intelligence analyst'),task:t('Cruzá ventas y devoluciones con SQL. En Power BI, mostrale al equipo qué región perdió más ingresos netos.','Join sales and returns in SQL. Use Power BI to show which region lost the most net revenue.')},
+  {needs:['query'],title:t('Asistente de análisis de clientes','Customer analytics assistant'),task:t('Usá SQL para encontrar clientes que dejaron de comprar. Validá el total contra la planilla de ventas de Alex.','Use SQL to find customers who stopped buying. Check the total against Alex’s sales spreadsheet.')},
+  {needs:['query'],title:t('Analista junior de calidad de datos','Junior data quality analyst'),task:t('Detectá pedidos duplicados con SQL y comprobá en Excel cuánto inflaban la facturación.','Find duplicate orders with SQL and check in Excel how much they inflated revenue.')},
+  {needs:['dashboard'],title:t('Analista junior de reportes','Junior reporting analyst'),task:t('Convertí el Excel de ventas en un tablero de Power BI con filtros por región y por mes.','Turn the Excel sales sheet into a Power BI dashboard with region and month filters.')},
+  {needs:['dashboard'],title:t('Asistente de planificación comercial','Sales planning assistant'),task:t('Compará las metas de Excel con las ventas reales en Power BI y señalá qué equipo necesita apoyo.','Compare Excel targets with sales in Power BI and identify which team needs support.')}
+ ];
+ const unlocked=paths.filter(p=>p.needs.every(k=>selected.includes(k)));
+ const routes={
+  query:[['get-started-querying-with-transact-sql',t('Consultas con Transact-SQL','Query data with Transact-SQL'),'5 h 45 min'],['write-advanced-transact-sql-queries',t('Consultas avanzadas','Advanced queries'),'3 h 27 min']],
+  dashboard:[['prepare-data-power-bi',t('Preparar datos','Prepare data'),'4 h 33 min'],['model-data-power-bi',t('Modelar datos','Model data'),'5 h 50 min']]
+ };
+ const skillIcon=k=>k==='excel'?'':`<img class="demoSkillIcon" src="sample-${k}.svg" alt="" aria-hidden="true">`;
+ function explainResult(i,signals){
+  const missing=signals.filter(k=>k!=='excel'&&!selected.includes(k)).map(k=>skills[k]);
+  if(i===0)return [t('Por qué encaja','Why it fits'),t('Alex ya tenía el año de experiencia y Excel que pide el puesto. Practicar SQL o Power BI no cambia esta coincidencia.','Alex already had the required year of experience and Excel skills. Practicing SQL or Power BI doesn’t change this match.')];
+  if(i===1)return [
+   missing.length?t('Falta '+missing[0]+' y un año más',missing[0]+' and one more year needed'):t('Dos herramientas, un año pendiente','Both tools, one year short'),
+   (missing.length?t('El puesto requiere SQL para cruzar pedidos y Power BI para visualizar las demoras. ','The role uses SQL to join orders and Power BI to show delays. '):t('El 2/2 cuenta herramientas. ','The 2/2 counts tools. '))+
+   t('Alex tiene un año en ventas y el puesto pide dos. Las horas de práctica no suman experiencia laboral.','Alex has one year in sales and the role requires two. Practice hours don’t count as work experience.')
+  ];
+  return [t('Faltan cuatro años y SQL avanzado','Four more years and advanced SQL needed'),
+   (missing.length?t('Power BI no reemplaza el SQL avanzado que se usa para segmentar clientes. ','Power BI can’t replace the advanced SQL needed to segment customers. '):t('El 2/2 cuenta Excel y SQL, pero la práctica inicial no demuestra que Alex pueda segmentar clientes con SQL avanzado. ','The 2/2 counts Excel and SQL. Introductory practice doesn’t show that Alex can segment customers using advanced SQL. '))+
+   t('Este puesto sénior pide cinco años y Alex tiene uno.','This senior role requires five years. Alex has one.')
+  ];
+ }
  const cards=examples.map((job,i)=>{
-  const signals=signalKeys(job.must.join(' ')).filter(k=>Object.hasOwn(skills,k));
+  const signals=job.tools;
   const before=signals.filter(k=>k==='excel').length;
   const added=signals.filter(k=>k!=='excel'&&sampleTopics.has(k));
-  const keyPhrases=i===0?/(1\+ years|Excel or Google Sheets)/i:i===2
-   ? /(5\+ years of work experience|Advanced SQL and Excel\/Google Sheets modeling skills)/i
-   : /(2\+ years of experience|\bSQL\b|\bPower BI\b)/i;
-  const location=[job.Zona,t('Estados Unidos','United States')].filter(Boolean).join(' · ');
-  const path=opportunityPath(job,12,before,signals.length-before);
-  const detail=i===0?t('Alex tiene un año en análisis de ventas y usa Excel. Confirmá el título universitario y si creó y mantuvo modelos o registros durante un año.','Alex has a year in sales analysis and uses Excel. Check the degree and whether Alex built and maintained models or trackers for a year.'):i===2?t('Pide cinco años de experiencia y SQL avanzado.','Requires five years of experience and advanced SQL.'):t('Pide dos años de experiencia con SQL y tableros. Power BI es una opción.','Requires two years with SQL and dashboards. Power BI is one option.');
-  return `<article class="xpJob">${pathBadge(path)}<small>${html(job.Empresa)}</small><h3>${html(job.Cargo)}</h3>
-   <p class="xpSampleMeta">${html(location)}<br>${t('Salario sin dato en el aviso archivado','Salary not available in the archived listing')}</p>
-   ${step===0?`<p>${t('Herramientas mencionadas','Tools mentioned')} · ${signals.map(k=>skills[k]).join(' · ')}</p>`:''}
-   ${i===0?`<p class="xpPositive6">${t('Ya cuenta con Excel','Already knows Excel')} · 1 / 1</p>`:''}
-   ${step===1&&i!==0?`<b>${t('Por aprender','To learn')} · ${signals.filter(k=>k!=='excel').map(k=>skills[k]).join(' · ')}</b>
-   <p><small>${practiceLabel}</small><br>${signals.filter(k=>k!=='excel').map(timeFor).join(' &nbsp; / &nbsp; ')}</p>`:''}
-   ${step===3&&i!==0?`<b>${t('Herramientas en común · simulación','Tools in common · simulation')} · ${before} → ${before+added.length} / ${signals.length}</b><p>${added.length?t('Práctica inicial. La experiencia y el nivel siguen pendientes.','Starter practice. Experience and proficiency still need review.'):t('Las herramientas seleccionadas no figuran para este puesto.','The selected tools aren’t listed for this role.')}</p><p>${t('Sumás','Added')} · ${added.map(k=>skills[k]).join(' · ')||'—'}${signals.includes('excel')?` · ${t('Ya contabas con Excel','Excel already covered')}`:''}</p>`:''}
-   ${step?`<p>${detail}</p>${requirementGaps(job,12,"profile")}<details class="xpSampleRequirements"><summary>${t('Ver requisitos originales','See original requirements')}</summary><div>${job.must.map(line=>`<p>${line.split(keyPhrases).map((part,index)=>index%2?`<mark>${html(part)}</mark>`:html(part)).join('')}</p>`).join('')}</div></details>`:''}</article>`;
+  const [reason,explanation]=step===3?explainResult(i,signals):[];
+  const detail=job.task;
+  const after=before+(step===3?added.length:0);
+  const level=[t('Cerca del perfil','Closest match'),t('Próximo paso','Next step'),t('A largo plazo','Longer term')][i];
+  const years=job.years,gap=years-1;
+  const score=step===3?before+' → '+after:after;
+  return `<article class="demoRole tone${i}">
+   <div class="demoArt"><img src="sample-${i}.svg" alt=""><strong>${job.area}</strong></div>
+   <div class="demoInside">
+   <small class="demoLevel">${level}</small>
+   <h3>${job.title}</h3>
+   <div class="demoLine">${t('Experiencia mínima','Minimum experience')}<b>${years} ${years===1?t('año','year'):t('años','years')}</b></div>
+   <div class="demoGap">${gap?t('Falta'+(gap===1?'':'n')+' '+gap+(gap===1?' año':' años'),gap+(gap===1?' year short':' years short')):t('Alcanza el mínimo de tiempo','Meets the time requirement')}</div>
+   <div class="demoLine">${t('Herramientas en común','Matching tools')}<b>${score} / ${signals.length}</b></div>
+   <div class="demoChips">${signals.map(k=>{const known=k==='excel',extra=step===3&&added.includes(k);return `<span data-skill="${k}" class="${known?'known':extra?'added':''}">${skillIcon(k)}${known?'✓':extra?'+':'○'} ${skills[k]}${step===1&&!known?' · '+lessons[k].hours+' h':''}</span>`}).join('')}</div>
+   ${step===3?`<div class="demoReason"><b>${reason}</b><p>${explanation}</p></div>`:''}
+   ${step?`<p>${detail}</p><details class="xpSampleRequirements"><summary>${t('Cómo demostrarlo','How to show it')}</summary><div>${job.proof}</div></details>`:''}
+   </div></article>`;
  }).join('');
- const practiceCard=topic=>{
-  const sql=topic==='query';
-  const practice=sql?t('Uní dos tablas de ventas y calculá los ingresos por región.','Join two sales tables and calculate revenue by region.'):t('Armá un tablero que compare ventas y metas por región.','Build a dashboard comparing sales against regional targets.');
-  return ` <article class="xpJob"><b>${skills[topic]}</b><p>${practice}</p>
- <p><strong>${practiceLabel} · ${lessons[topic].hours} h</strong><br>${sql?t('Primer paso. Después practicá consultas anidadas, funciones de ventana y optimización. El tiempo hasta el nivel avanzado depende de tu punto de partida.','First step. Next practice nested queries, window functions and optimization. Time to advanced proficiency depends on your starting point.'):t('Después practicá modelado de datos y medidas DAX sin guía.','Next practice data modeling and DAX measures without guidance.')}<br><small>${Math.ceil(lessons[topic].hours/2)} ${t('sesiones de 2 h para estudiar y practicar','two-hour sessions for study and practice')}</small></p>
- <a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/${t('es-es','en-us')}/training/${sql?'paths/get-started-querying-with-transact-sql/':'career-paths/data-analyst/'}">Microsoft Learn ↗</a></article>`;
- };
+ const plan=topics.map(topic=>{
+  const sql=topic==='query',hours=lessons[topic].hours,on=selected.includes(topic);
+  return `<article class="demoLesson" data-skill="${topic}"><button data-topic="${topic}" aria-pressed="${on}">
+   <span class="demoCheck">${on?'✓':'+'}</span><strong>${skillIcon(topic)}${skills[topic]}</strong><b>${hours} h</b>
+   <span>${sql?t('Uní dos tablas de ventas y calculá los ingresos por región.','Join two sales tables and calculate revenue by region.'):t('Armá un tablero que compare ventas y metas por región.','Build a dashboard comparing sales against regional targets.')}</span>
+   <small>${hours/2} ${t('sesiones de 2 horas','two-hour sessions')}</small></button>
+   <div class="demoLearn"><small>Microsoft Learn · ${t('Gratis','Free')}</small>${routes[topic].map(([slug,label,time])=>`<a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/${t('es-es','en-us')}/training/paths/${slug}/">${label} ↗ <span>${time}</span></a>`).join('')}</div></article>`
+ }).join('');
+ function orchard(){
+  const jobs=[...examples,...unlocked];
+  const fields=[
+   t('ventas','sales'),t('operaciones','operations'),t('precios','pricing'),
+   t('inteligencia comercial','business intelligence'),t('clientes','customer analytics'),
+   t('calidad de datos','data quality'),t('reportes','reporting'),t('planificación','planning')
+  ];
+  const education=[t('Sin título requerido','No degree required'),t('Secundario','High school'),t('Tecnicatura','Associate degree'),t('Grado universitario','Bachelor’s degree')];
+  const markup=`<section class="roleTree">
+  <label for="treeTarget">${t('Elegí el puesto del tronco','Choose the role at the trunk')}</label>
+  <select id="treeTarget">${jobs.map((p,i)=>`<option value="${i}">${p.title}</option>`).join('')}</select>
+  <div id="roleCrown"></div>
+  <dialog id="roleSteps" aria-labelledby="roleHeading"></dialog>
+  </section>`;
+  function draw(){
+   const index=+$('treeTarget').value, job=jobs[index];
+   const field=fields[index<3?index:3+paths.indexOf(job)];
+   const role=(es,en)=>t(es+' de '+field,field[0].toUpperCase()+field.slice(1)+' '+en);
+   const tools=job.tools||job.needs;
+   const names=tools.map(k=>skills[k]).join(' + ');
+   const branches=[
+    [role('Supervisor','supervisor'),4,0,t('Revisá el informe de otra persona y detectá un error antes de aprobarlo.','Review a teammate’s report and catch an error before approval.'),t('Entregá el informe corregido con una lista de controles para el equipo.','Submit the corrected report with a checklist for the team.')],
+    [role('Coordinador','coordinator'),2,1,t('Organizá el cierre semanal y asigná responsables para validar los datos.','Plan the weekly close and assign people to validate the data.'),t('Armá un calendario de entregas con responsables y alertas por demora.','Create a delivery schedule with owners and overdue alerts.')],
+    [role('Técnico','technician'),1,2,job.task,job.proof||t('Guardá el resultado, los datos de entrada y los pasos para repetir el análisis.','Save the result, input data and steps to reproduce the analysis.')],
+    [role('Analista en programa de graduados','graduate trainee'),0,3,t('Formulá una hipótesis y contrastala con dos meses de datos.','Test a hypothesis against two months of data.'),t('Presentá un estudio breve con el método, un gráfico y una limitación.','Present a short study with a method, a chart and one limitation.')],
+    [job.title,job.years||1,null,job.task,job.proof||t('Presentá el análisis con los datos originales y explicá cómo validaste el resultado.','Present your analysis with the source data and explain how you checked the result.')]
+   ];
+   const years=n=>n===0?t('Sin experiencia previa','No prior experience'):n===1?t('1 año','1 year'):n+t(' años',' years');
+   const flower=t('Qué practicar','What to practice'),fruit=t('Qué presentar','What to show');
+   const bloom='<svg viewBox="0 0 48 48" aria-hidden="true">'+Array.from({length:6},(_,i)=>'<ellipse cx="24" cy="13" rx="8" ry="11" fill="#ff89bf" stroke="#ffcae6" stroke-width="1.5" transform="rotate('+i*60+' 24 24)"/>').join('')+'<circle cx="24" cy="24" r="8" fill="#ffcf49" stroke="#a34a50" stroke-width="2"/></svg>';
+   const apple='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 18Q24 7 18 3" stroke="#ffce92" stroke-width="4"/><path d="M24 12Q25 0 41 3Q38 14 24 12" fill="#bafa56"/><path d="M24 16C-4 1 3 50 24 43C45 50 52 1 24 16" fill="#ff9349" stroke="#ffdb78" stroke-width="2"/><path d="M13 28Q12 19 18 20" fill="none" stroke="#fff4bd" stroke-width="4" stroke-linecap="round"/></svg>';
+   const positions=[[110,308],[155,162],[445,162],[490,308],[300,42]];
+   const limbs=['M297 415 Q245 364 110 321','M300 315 Q256 208 155 175','M300 315 Q344 208 445 175','M303 415 Q355 364 490 321','M300 280 Q283 163 300 42'];
+   const labels=[t('Supervisor','Supervisor'),t('Coordinador','Coordinator'),t('Técnico','Technician'),t('Graduado','Graduate trainee'),t('Oferta simulada','Simulated opening')];
+   const wood=positions.map(([x,y],i)=>`
+    <g data-limb="${i}"><path d="${limbs[i]}" stroke="#b47752" stroke-width="17"/><path d="${limbs[i]}" stroke="#f7bd79" stroke-width="4" transform="translate(0 -5)"/>
+    <path d="M${x-58} ${y}q58 24 116 0" stroke="#d69b61" stroke-width="7"/>
+    ${[-1,1].map(d=>Array.from({length:7},(_,j)=>{
+     const a=j*.52-1.5;
+     return `<g transform="translate(${x+d*56} ${y+4}) scale(${d} 1) rotate(${a*57}) scale(${.65+j%3*.18})"><path d="M0 0Q20 -31 64 -6Q35 23 0 0" fill="${['#26745d','#439858','#82bd46'][j%3]}"/><path d="M0 0L48 -5" stroke="#b1e675" stroke-width="1.6"/></g>`;
+    }).join('')).join('')}</g>`).join('');
+   $('roleCrown').innerHTML=`
+   <p>${t('Tocá una rama para ver el puesto, una flor para practicar o un fruto para saber qué presentar.','Select a branch for the role, a flower for practice, or a fruit for work samples.')}</p>
+   <div class="roleAxis"><b>← ${t('Más experiencia','More experience')}<br>${t('Menos formación','Less education')}</b><b>${t('Menos experiencia','Less experience')} →<br>${t('Más formación','More education')}</b></div>
+   <div class="grove"><svg class="wood" viewBox="0 0 600 530" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-linecap="round">
+    <ellipse cx="300" cy="502" rx="170" ry="19" fill="#21463c"/>
+    <path d="M167 504Q302 480 282 351L291 142L311 142Q299 256 324 382Q305 481 433 504L334 494L364 515L296 497L244 516L263 495Z" fill="#ac6847"/>
+    <path d="M213 496Q311 475 294 354L298 213M331 490Q303 458 311 409" stroke="#e9a765" stroke-width="7"/>
+    ${wood}</svg>
+    ${positions.map(([x,y],i)=>`<div class="twig" style="left:${x/6}%;top:${y/5.3}%">
+     <button data-node="${i}" data-part="flower" aria-label="${flower} · ${branches[i][0]}">${bloom}</button>
+     <button data-node="${i}" data-part="fruit" aria-label="${fruit} · ${branches[i][0]}">${apple}</button>
+     <button data-node="${i}" class="twigName" aria-label="${branches[i][0]}">${labels[i]}<small>${years(branches[i][1])}</small>${i===2?'<em>◆ Alex</em>':''}</button></div>`).join('')}
+    <button class="roleTrunk" data-node="4">${job.title}</button>
+   </div>
+   <p>${t('Alex se ubica por su año en ventas. Falta confirmar su formación académica.','Alex’s position reflects one year in sales. Education is still unknown.')}</p>`;
+   function show(i,part){
+    const [title,n,level,practice,proof]=branches[i];
+    const gap=n-1;
+    const why=i===4&&index<3?explainResult(index,tools)[1]:
+     (gap>0?(gap===1?t('Le falta un año de experiencia','Alex needs one more year of experience'):t('Le faltan tres años de experiencia','Alex needs three more years of experience'))+'. ':t('Alex alcanza el mínimo de experiencia. ','Alex meets the experience minimum. '))+
+     (level>0?t('Falta confirmar el nivel educativo.','Education still needs to be confirmed.'):t('Tiene que demostrar las habilidades del puesto.','Alex still needs to demonstrate the skills.'));
+    const dialog=$('roleSteps');
+    dialog.innerHTML=`<form method="dialog"><button aria-label="${t('Cerrar','Close')}">×</button></form><h3 id="roleHeading">${title}</h3>
+    <p>${years(n)} · ${level===null?names:education[level]}</p><p>${why}</p>
+    ${part==='fruit'?'':`<section>${bloom}<b>${flower} · ${names}</b><p>${practice}</p></section>`}
+    ${part==='flower'?'':`<section>${apple}<b>${fruit}</b><p>${proof}</p></section>`}`;
+    dialog.querySelector("button").onclick=e=>{e.preventDefault();dialog.close()};
+    dialog.showModal();
+   }
+   $('roleCrown').onclick=e=>{
+    const target=e.target.closest('[data-node],[data-limb]');
+    if(target)show(+(target.dataset.node??target.dataset.limb),target.dataset.part);
+   };
+  }
+  return {markup,bind(){$('treeTarget').onchange=draw;draw()}};
+ }
+ const visual=step===3?orchard():null;
+ function careerTree(){
+  const branches=[
+   ['base',t('Hoy · Excel','Today · Excel'),[examples[0]]],
+   ['sql','+ SQL',unlocked.filter(p=>p.needs.length===1&&p.needs.includes('query'))],
+   ['bi','+ Power BI',unlocked.filter(p=>p.needs.length===1&&p.needs.includes('dashboard'))],
+   ['both','SQL + Power BI',unlocked.filter(p=>p.needs.length===2)],
+   ['later',t('🔒 Falta experiencia','🔒 Experience gap'),examples.slice(1)]
+  ].filter(([, ,jobs])=>jobs.length);
+  return `<div class="alexTree">
+   <strong class="alexRoot">Alex · ${t('1 año en ventas','1 year in sales')} · Excel</strong>
+   <div class="alexBranches">${branches.map(([key,label,jobs],i)=>`
+    <div class="alexBranch ${key}" style="--delay:${i*110}ms">
+     <b>${label}</b>
+     ${jobs.map(job=>{
+      const why=job.years?explainResult(examples.indexOf(job),job.tools)[1]:
+       t('Alex cumple el año de experiencia. Para demostrar lo practicado, probá esta tarea.','Alex meets the one-year requirement. Try this task to show what you practiced.');
+      return `<details><summary>${job.title}</summary><p>${why}</p><p>${job.proof||job.task}</p></details>`;
+     }).join('')}
+    </div>`).join('')}</div></div>`;
+ }
+ const discovery=step===3?`<div class="demoDiscovery">
+ <h2>${t('El árbol de Alex','Alex’s job tree')} · ${unlocked.length} ${t('puestos nuevos','new roles')}</h2>
+ <p>${t('Abrí cada puesto para ver qué cambió con la práctica y qué falta demostrar.','Open a role to see what changed with practice and what Alex still needs to demonstrate.')}</p>
+ ${visual.markup}
+ ${careerTree()}
+ <h2>${t('Los tres puestos iniciales','The original three roles')}</h2>
+ <p>${t('Antes → después · Solo simulamos herramientas. Alex sigue teniendo un año de experiencia.','Before → after · Only tool matches change. Alex still has one year of experience.')}</p></div>`:'';
+ const names=[t('Puestos','Roles'),t('Requisitos','Requirements'),t('Práctica','Practice'),t('Resultado','Results')];
+ const hours=selected.reduce((a,k)=>a+lessons[k].hours,0);
  document.body.dataset.screen='start';
  document.title='Express · '+titles[step];
  $('header').innerHTML=welcomeHeader();
  drawTray();
- $('main').innerHTML=`<section class="xpForm xpGuide">
- <button class="xpSwitch" data-do="start">← ${t('Inicio','Home')}</button>
- <small>Express · ${t('Demo sin CV','No résumé needed')} · ${step+1} / 4</small>
- <progress value="${step+1}" max="4" aria-label="${t('Progreso','Progress')}"></progress>
- <h1 tabindex="-1">${titles[step]}</h1>
- <p>${t('Alex es un perfil ficticio con un año en análisis de ventas y manejo de Excel.','Alex is a fictional sales analyst with one year of experience and Excel skills.')}</p>
- ${step===2?`<div class="xpTopics">${topics.map(k=>`<button class="xpSwitch" data-topic="${k}" aria-pressed="${sampleTopics.has(k)}">${skills[k]}</button>`).join('')}</div>
- ${selected.map(practiceCard).join('')}
- <p>${t('Elegí una o ambas herramientas. Tu perfil personal queda intacto.','Choose one or both tools. Your personal profile stays unchanged.')}</p>`:
- `<small>${t('Tres avisos reales del archivo. Su vigencia no está verificada.','Three archived job postings. Current availability is unverified.')}</small>
- <div class="xpExamples">${cards}</div>`}
- ${step===3?`<p>${t('Simulación con','Simulation with')} ${selected.map(k=>skills[k]).join(t(' y ',' and '))}. ${t('Contamos solo Excel, SQL y Power BI. Aprender una herramienta no acredita experiencia ni garantiza que cumplas los requisitos.','We count only Excel, SQL and Power BI. Learning a tool does not establish experience or eligibility.')}</p><strong>${t('Para tu feedback, ¿qué puesto explorarías primero y qué te faltó para decidir?','For your feedback, which role would you explore first and what information was missing?')}</strong>`:''}
- <div class="xpTopics">${step? `<button class="xpSwitch" id="xpPrev">← ${step===3?t('Probar otra habilidad','Try another skill'):t('Atrás','Back')}</button>`:''}
- <button class="primary" id="xpNext" ${step===2&&!selected.length?'disabled':''}>${[titles[1],titles[2],t('Simular el cambio','Simulate change'),t('Probar con mi CV','Try my résumé')][step]} →</button></div>
+ const actions=`<div class="demoActions">${step?`<button class="xpSwitch" id="xpPrev">← ${step===3?t('Otra simulación','Try again'):t('Atrás','Back')}</button>`:''}
+ <button class="primary" id="xpNext" ${step===2&&!selected.length?'disabled':''}>${[titles[1],titles[2],t('Simular el cambio','Simulate change'),t('Probar con mi CV','Try my résumé')][step]} →</button></div>`;
+ $('main').innerHTML=`<section class="xpForm xpGuide demo">
+ <div class="demoTop"><button class="xpSwitch" data-do="start">← ${t('Inicio','Home')}</button>
+ <ol>${names.map((n,i)=>`<li ${i===step?'aria-current="step"':''} class="${i<=step?'done':''}"><span>${i<step?'✓':i+1}</span>${n}</li>`).join('')}</ol></div>
+ <div class="demoIntro"><div><small>EXPRESS &nbsp; / &nbsp; ${t('DEMO SIN CV','SAMPLE PROFILE')}</small><h1 tabindex="-1">${titles[step]}</h1></div>
+ <div class="demoAlex"><img src="journey-batan.svg" alt=""><div><b>Alex · ${t('Analista de ventas','Sales analyst')}</b><br>${t('Perfil ficticio · 1 año · Excel','Fictional profile · 1 year · Excel')}</div></div></div>
+ <div class="demoFiction">${t('Simulación · Todos los puestos son ficticios.','Simulation · All roles are fictional.')}</div>
+ ${step===3?actions:""}
+ ${step===2?`<div class="demoPlans">${plan}</div>
+ <p class="demoNote" aria-live="polite"><b>${practiceLabel} · ${hours} h</b> · ${unlocked.length} ${t('puestos nuevos en la simulación','new roles in the simulation')}<br>${t('Elegí una o ambas herramientas. Las horas de los cursos se indican aparte.','Pick one or both tools. Course durations are listed separately.')}</p>
+ <details class="demoIso"><summary>${t('Curso opcional de calidad','Optional quality course')} · ISO 9001 · 8 h</summary><p>${t('Para documentar procesos y revisar errores en los reportes. Curso gratuito en inglés, con certificación opcional paga. No modifica la simulación.','Learn to document processes and review reporting errors. Free course in English with optional paid certification. This does not change the simulation.')}</p><a href="https://advisera.com/training/iso-9001-foundations-course/" target="_blank" rel="noopener noreferrer">Advisera · ISO 9001 Foundations ↗</a></details>`:
+ `${discovery}<div class="demoGrid">${cards}</div>
+ <p class="demoNote">${[t('El puesto de ventas junior es el más cercano. Compará qué tareas podría demostrar Alex.','Junior sales analyst is the closest match. Compare the tasks Alex could demonstrate.'),t('Las horas indican práctica inicial. Los años indican experiencia laboral.','Hours estimate starter practice. Years refer to work experience.'),'',t('Práctica simulada. No acredita dominio ni modifica tu CV.','Simulated practice does not prove proficiency or change your résumé.')][step]}</p>`}
+ ${step===3?`<div class="alexFinish"><h2>${t('Este es el árbol de Alex. ¿Cómo sería el tuyo?','This is Alex’s tree. What would yours look like?')}</h2><button id="alexBuild" class="primary">${t('Construir mi JobTree','Build my JobTree')} →</button></div>`:actions}
  </section>`;
  function move(n){sampleStep=n;paintSample();document.querySelector('.xpGuide h1').focus({preventScroll:true});window.scrollTo(0,0)}
+ visual?.bind();
+ if(step===3)$('alexBuild').onclick=()=>$('xpNext').click();
  $('xpNext').onclick=()=>step===3?go('express'):move(step+1);
  if(step)$('xpPrev').onclick=()=>move(step-1);
  for(const button of document.querySelectorAll('[data-topic]'))button.onclick=()=>{
