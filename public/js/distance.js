@@ -102,11 +102,59 @@ function distance(row){
  const adjacent=bridges(row).length;
  return {edu,eduState,exp,expState,field,months,need,manual:personal!=null,adjacent,matched:same.length,total,transfer:total?same.length+'/'+total+pick(' temas en común',' shared skills'):pick('Sin temas comparables','No comparable skills')};
 }
+
+// A résumé total is only an upper bound on experience in a particular specialty.
+function requirementGaps(row, months, source='cv', requirements=[]){
+ const t=pick, ev=row.evidence||{};
+ const lines=[...new Set([...(row.must||[]),ev.experience,row.requirement,...String(row.core||'').split('\n')].filter(x=>typeof x==='string'&&x.trim()&&x!==ev.preferred))];
+ const duration=n=>n%12?n+t(' meses',' months'):n/12+(n===12?t(' año',' year'):t(' años',' years'));
+ const known=Number.isFinite(months)&&months>=0;
+ const scope=source==='cv'?t('CV con fechas','Dated résumé history'):source==='field'?t('Área','Field'):t('Perfil','Profile');
+ const blocks=[];
+ function add(title,body,warning=false){
+  blocks.push(`<div class="jtGap${warning?' jtShort':''}"><strong>${title}</strong><div>${body}</div></div>`);
+ }
+ const seen=new Set();
+ for(const line of lines){
+  if(/preferred|desirable|ideally|nice.to.have|is a plus|deseable|valorable|preferible|opcional|optional|not required|no se requiere/i.test(line))continue;
+  const spans=[...line.matchAll(/(?<![\d.,])(\d{1,3})\s*(?:\+|[-–—]\s*\d+)?\s*(years?|yrs?|años?|months?|meses|mes)\b/gi)];
+  const direct=line===ev.experience;
+  if(!direct&&(!spans.length||!/(experience|experiencia|working|leading|managing|trabajando|liderando)/i.test(line)))continue;
+  if(!direct&&/our company|we have|years ago|years old|hace \d|nuestra empresa/i.test(line))continue;
+  const uncertain=spans.length>1||/\d+[.,]\d+|\d+\s+(?:years?|años?)\s+(?:or|o)\s+/i.test(line)||/up to|at most|less than|past \d|last \d|hasta \d|equival|in lieu|en lugar de|últimos|menos de/i.test(line);
+  const need=uncertain?null:spans.length?Number(spans[0][1])*(/^m/i.test(spans[0][2])?1:12):row.metrics?.months;
+  const key=line.toLowerCase().replace(/\W/g,'');
+  if(seen.has(key))continue;
+  seen.add(key);
+  requirements.push(need&&need<=600?need:null);
+  if(!need||need>600){
+   add(t('Experiencia por verificar','Check experience conditions'),html(line));
+   continue;
+  }
+  const short=known&&months<need;
+  const title=short?t('Brecha de experiencia','Experience gap'):t('Experiencia solicitada','Experience requested');
+  const check=short?t('Mínimo solicitado','Requested minimum')+' · '+duration(need):
+   t('Verificá la experiencia específica','Check relevant experience');
+  add(title+' · '+duration(short?need-months:need),(known?scope+' · '+duration(months)+'<br>':'')+check+'<br><small>'+html(line)+'</small>',short);
+ }
+ if(!seen.size&&row.metrics?.months&&!ev.experience&&!ev.preferred){
+  requirements.push(row.metrics.months);
+  if(known&&months<row.metrics.months)add(t('Brecha de experiencia','Experience gap')+' · '+duration(row.metrics.months-months),scope+' · '+duration(months)+' · '+t('Mínimo solicitado','Requested minimum')+' · '+duration(row.metrics.months),true);
+  else add(t('Experiencia solicitada','Experience requested'),duration(row.metrics.months)+' · '+t('Revisá el aviso','Check posting'));
+ }
+ const advanced=lines.find(x=>/advanced\b|avanzad[oa]s?\b|expert.level/i.test(x)&&!/preferred|deseable|optional|nice.to.have/i.test(x));
+ if(advanced){
+  const sql=/advanced SQL|SQL avanzad/i.test(advanced);
+  add(t('Nivel avanzado por demostrar','Advanced proficiency to demonstrate'),html(advanced)+'<br>'+t('Una práctica inicial no acredita dominio.','Starter practice does not prove proficiency.')+
+   (sql?' '+t('Probá resolver consultas con varias tablas, funciones de ventana y optimización sin guía.','Try multi-table joins, window functions and query optimization without guidance.'):''));
+ }
+ return blocks.join('');
+}
 function distancePanel(row,detail=false){
  const d=distance(row);
  const cells=[[pick('Formación','Education'),d.edu,d.eduState],[(d.manual?pick('Meses validados','Reviewed months'):pick('Tiempo en el área','Field duration')),d.exp,d.expState],[pick('Coincidencias','Direct matches'),d.transfer,'skills'],[pick('Transferibles','Transferable'),d.total?d.adjacent+pick(' posibles',' possible'):'—','skills']];
  const links=bridges(row).map(({from,to})=>html(profileSkillLabel(from))+' → '+html(profileSkillLabel(to)));
- return `<dl class="gapRows">${cells.map(([label,value,tone])=>`<div><dt>${label}</dt><dd class="gap-${tone}">${value}</dd></div>`).join('')}</dl>${detail&&links.length?`<h4>${pick('Transferencias a validar','Potential transfers')}</h4><p>${links.join('<br>')}</p><p>${pick('Son habilidades relacionadas, no equivalencias ni requisitos cubiertos.','Related skills only. These do not count as requirements met.')}</p>`:''}${detail?`<p class="gapNote">${d.field?pick('Área comparada · ','Compared field · ')+pick(...workFields[d.field]):pick('Área no identificada','Unknown field')}. ${pick('Solo se comparan nivel y duración. Revisá especialidad, sector, ubicación y equivalencias. Los temas en común son indicios, no pruebas de dominio.','Only level and duration are compared. Check specialization, sector, location and equivalencies. Shared topics are signals, not proof of proficiency.')}</p>`:''}`;
+ return requirementGaps(row,d.months,d.manual?"profile":"field")+`<dl class="gapRows">${cells.map(([label,value,tone])=>`<div><dt>${label}</dt><dd class="gap-${tone}">${value}</dd></div>`).join('')}</dl>${detail&&links.length?`<h4>${pick('Transferencias a validar','Potential transfers')}</h4><p>${links.join('<br>')}</p><p>${pick('Son habilidades relacionadas, no equivalencias ni requisitos cubiertos.','Related skills only. These do not count as requirements met.')}</p>`:''}${detail?`<p class="gapNote">${d.field?pick('Área comparada · ','Compared field · ')+pick(...workFields[d.field]):pick('Área no identificada','Unknown field')}. ${pick('Solo se comparan nivel y duración. Revisá especialidad, sector, ubicación y equivalencias. Los temas en común son indicios, no pruebas de dominio.','Only level and duration are compared. Check specialization, sector, location and equivalencies. Shared topics are signals, not proof of proficiency.')}</p>`:''}`;
 }
 function editSpecific(row){
  if(!row.metrics?.months)return '';

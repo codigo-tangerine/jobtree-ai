@@ -1,0 +1,11 @@
+Inicio único de JobTree V5
+========================
+Doble clic en PROBAR-V5.bat. Abre http://127.0.0.1:4289/.
+El botón «¿Qué están tramando?» abre JobTree World desde la calle, frente al edificio.
+No se necesita arrancar el mundo por separado.
+El buscador y el chat de Batán usan la configuración del mismo servidor:
+Primero, ASI_JOBTREE del entorno o .env.local de V5. Si falta en Windows,
+reutiliza el almacenamiento cifrado del servidor local anterior de JobTree
+para este usuario. No se escribe la clave en el proyecto ni hace falta Vercel. Si ASI:One no está configurado, Depósito no inventa respuestas.
+Las variables de JobTree para el buscador siguen siendo las mismas de V5.
+No publiques ni incluyas .env.local al compartir el proyecto.

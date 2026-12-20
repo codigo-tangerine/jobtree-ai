@@ -1,0 +1,14 @@
+{
+  "interview-office.mjs": {
+    "sourceSha256": "7f7be671473a9c69424940751200f3f0c3b4314c770a032ae2f0208aa6db14dc",
+    "packedSha256": "2ae470123952ea885f4264d4f9043c7d497050294062101cee7c8df45edaebb1",
+    "originalBytes": 3202,
+    "packedBytes": 1522
+  },
+  "mesh.mjs": {
+    "sourceSha256": "ee42d92cff2ab8c2bae3f82293fae6ed1f5892e7869646c5a9c79dab49979c1d",
+    "packedSha256": "f2401ba410b4c068f65cfb29f34c987f0a9feed64c35e34ae7fd0cb9c44057bc",
+    "originalBytes": 12204,
+    "packedBytes": 1592
+  }
+}

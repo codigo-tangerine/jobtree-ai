@@ -8,12 +8,13 @@ let personas,regions,navItems;
 function setHeaderCopy(){
   personas={starter:tr("Estoy estudiando"), expert:tr("Ya tengo experiencia"), switcher:tr("Quiero cambiar de área")};
   regions={'':tr("Todas las regiones"),US:tr("Estados Unidos"),Argentina:'Argentina',LATAM:tr("LATAM (incluye Argentina)"),'Otra LATAM':tr("Otra LATAM"),Exterior:tr("Otros países"),none:tr("Sin ubicación")};
-  navItems={explore:tr("Explorar"),compare:tr("Comparar"),study:pick("Formación","Training · ES"),bag:tr("Avisos"),bookmark:tr("Guardados")};
+  Object.assign(regions,countryOptions());
+  navItems={explore:tr("Explorar"),compare:tr("Comparar"),study:pick("Formación","Training"),bag:tr("Avisos"),bookmark:tr("Guardados")};
 }
 const role=id=>roles.find(r=>r.id===id);
 const defaults=()=>({q:'',group:'',flag:'',condition:'',level:'',limit:10});
 const state={
-  page:'explore', view:'tree', draft:'', query:'', region:'', expanded:[], 
+  page:'explore', view:'tree', draft:'', query:'', region:'', workMode:'', expanded:[], 
   pair:[], saved:[], paths:{}, goal:'', persona:'', filters:defaults(), examplePage:0
 };
 setCopy();
@@ -24,8 +25,9 @@ try {
   for (const id of state.saved) if(['study','practice'].includes(data.paths?.[id]))state.paths[id]=data.paths[id];
   if(Object.hasOwn(personas,data.persona)) state.persona=data.persona;
   if(typeof data.region==='string'&&Object.hasOwn(regions,data.region))state.region=data.region;
+  if(Object.hasOwn(arrangements(),data.workMode))state.workMode=data.workMode;
   hasProfile=data.personalized===true;
-  if(hasProfile)state.goal=role(data.goal)?data.goal:learning.target;
+  if(hasProfile)state.goal=role(data.goal)?data.goal:learning.coach?.custom?'':learning.target;
   persistent=true;
 } catch {}
 let previousProfile={persona:state.persona,region:state.region,goal:state.goal};
@@ -44,11 +46,16 @@ function save(){
   previousProfile={persona:state.persona,region:state.region,goal:state.goal};
   try{
     const {saved,paths,persona,region}=state;
-    localStorage.setItem('jt-local-1',JSON.stringify({saved,paths,persona,region,goal:state.goal,personalized:hasProfile}));
+    localStorage.setItem('jt-local-1',JSON.stringify({saved,paths,persona,region,workMode:state.workMode,goal:state.goal,personalized:hasProfile}));
     persistent=true;
   }catch{persistent=false;}
 }
 function regionMatch(o){
+  if(state.region.length===2&&state.region!=='US'){
+    const loc=' '+normalizar(o.Zona||'')+' ';
+    const names=['en','es'].map(lang=>new Intl.DisplayNames([lang],{type:'region'}).of(state.region));
+    return names.some(name=>loc.includes(' '+normalizar(name)+' '));
+  }
   if(state.region==='US')return o.USA==='1';
   if(state.region==='none')return o.Region==='Sin ubicación';
   return !state.region || (state.region==='LATAM'?['Argentina','Otra LATAM'].includes(o.Region):o.Region===state.region);
@@ -65,13 +72,17 @@ function regionPicker(){
 }
 function drawNav(){
   $('header').innerHTML=`<div class="bar shell">
-  <div class="brandGroup"><button class="wordmark" data-do="explore" aria-label="${tr("JobTree AI, ir a Explorar")}"><img src="marca.svg" alt="">JobTree <span>AI</span></button>${modeButton("Pro")}</div>
+  <div class="brandGroup"><button class="wordmark" data-do="start" aria-label="${pick('JobTree AI, ir al inicio','JobTree AI, go home')}"><img src="marca.svg" alt="">JobTree <span>AI</span></button></div>
   <nav aria-label="${tr("Principal")}">${Object.entries(navItems).map(([id,title])=>`<button data-do="${id}" id="nav-${id}" ${state.page===id?'aria-current="page"':''}>${icon(id,18)}${title}${id==='bookmark'&&state.saved.length?`<small>${state.saved.length}</small>`:id==='compare'&&state.pair.length?`<small>${state.pair.length}</small>`:''}</button>`).join('')}</nav>
   <div class="navTools"><button id="how" class="how" data-do="help" aria-label="${tr("Cómo funciona")}">${icon('help',19)}<span>${tr("Cómo funciona")}</span></button>
-  <label class="locale">${icon('globe',16)}<select id="language" aria-label="Language / Idioma">${options({en:'English',es:'Español'},language)}</select>${icon('down',14)}</label></div>
+  ${updatesButton()}${chooseLanguage()}</div>
   </div>`;
 }
 function paint(){
+  if(state.page!=="express")disposeAdventure();
+  if(state.page!=='explore'&&activeRequest)pauseDiscovery();
+  if(state.page==='sample')return paintSample();
+  if(['start','express'].includes(state.page))return paintExpress();
   const landing=['modes','begin'].includes(state.page);
   document.body.dataset.screen=landing?state.page:'pro';
   if(landing){paintEntry();return;}
@@ -80,6 +91,7 @@ function paint(){
   if(state.page==='explore') {drawWaves(); drawMap();}
   if(state.page==='bag') drawJobs();
   drawTray();
+  mountMiniGuide();
   document.title=navItems[state.page]+' · JobTree AI';
 }
 function drawTray(){
@@ -97,7 +109,7 @@ function focusId(id, scroll=false){
 let modalSource=null;
 function remember(){
   const {page,view,draft,query,region,expanded,filters,examplePage}=state;
-  const viewState={page,view,draft,query,region,expanded,filters,examplePage};
+  const viewState={workMode:state.workMode,page,view,draft,query,region,expanded,filters,examplePage};
   const d=$('dialog');
   const overlay=d.open&&modalSource?{...modalSource,scroll:d.scrollTop,focus:returnId}:null;
   try{history.replaceState({...history.state,page,y:scrollY,focus:document.activeElement?.id,viewState,overlay},'')}catch{}
@@ -117,9 +129,15 @@ function back(){
   if(history.state?.back)history.back();else go('explore');
 }
 window.addEventListener('popstate',ev=>{
+  if(location.hash.startsWith('#updates')){showUpdates();return}
+  if(updatesOrigin){
+    closeModal();
+    if(updatesOrigin)restoreUpdatesOrigin();
+    if((ev.state?.page||location.hash.slice(1)||'modes')===state.page)return;
+  }
   closeModal();
   Object.assign(state,ev.state?.viewState||{});
-  state.page=ev.state?.page||'modes';paint();window.scrollTo(0,ev.state?.y||0);
+  state.page=ev.state?.page||initialPage(location.hash.slice(1));paint();window.scrollTo(0,ev.state?.y||0);
   const overlay=ev.state?.overlay;
   focusId(overlay?.focus||ev.state?.focus);
   if(overlay){
@@ -140,11 +158,17 @@ function modal(content,kind=''){
   $('modalTitle').setAttribute('tabindex','-1');focusId('modalTitle');
 }
 function closeModal(){
+  $('dialog').querySelectorAll('video').forEach(v=>v.pause());
   if(!$('dialog').open)return;
   $('dialog').close();
   $('dialog').replaceChildren();
   modalSource=null;
   focusId(returnId);
+  if(updatesOrigin){
+    if(location.hash.startsWith('#updates')&&updatesOrigin.fromApp){history.go(history.state?.nested?-2:-1);return}
+    if(location.hash.startsWith('#updates'))history.replaceState({page:state.page},'','#'+state.page);
+    restoreUpdatesOrigin();
+  }
 }
 $('dialog').addEventListener('cancel',e=>{e.preventDefault();closeModal()});
 $('dialog').addEventListener('click',e=>{if(e.target===$('dialog')) closeModal()});
@@ -213,6 +237,7 @@ function submitQuery(q){
   drawMap();
   const area=$('resultTitle');
   area.focus({preventScroll:true});
+  if(connectedEdition){window.scrollTo({top:0,behavior:'instant'});if(!state.query)$('query').focus({preventScroll:true});return}
   if(innerWidth<900 || area.getBoundingClientRect().top<0 || state.query && innerHeight<1080) $('map').scrollIntoView({block:'start'});
 }
 document.addEventListener('submit',e=>{
@@ -223,6 +248,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-do]');if(!b)return;
   const {do:a,id,step}=b.dataset;
+  if(a==='toggle-language'){switchLanguage(language==='es'?'en':'es');return;}
   if(modeAction(a))return;
   if(Object.hasOwn(navItems,a)){
     if(a==='study'&&state.goal&&state.page!=='study'){trackOpen(state.goal);return;}
@@ -243,9 +269,9 @@ document.addEventListener('click',e=>{
     case 'select': state.pair[+step]=id;state.pair=state.pair.filter(Boolean);go('compare');break;
     case 'example':submitQuery(id);break;
     case 'shuffle':state.examplePage=1-state.examplePage;$('examples').innerHTML=chips();focusId('shuffle');say(tr("Cambiaron los ejemplos"));break;
-    case 'all':submitQuery('');break;
+    case 'all':state.region='';state.workMode='';save();if($('region'))$('region').value='';if($('workMode'))$('workMode').value='';submitQuery('');break;
     case 'edit':focusId('query',true);$('query').select();break;
-    case 'view':state.view=id;drawMap();focusId(id);say(id==='tree'?tr("Vista de árbol"):tr("Vista de lista"));break;
+    case 'view':state.view=id;drawMap();focusId(id);say(id==='compactTree'?pick('Árbol contraído','Compact tree'):id==='tree'?tr("Vista de árbol"):tr("Vista de lista"));break;
     case 'expand':
       state.expanded=state.expanded.includes(id)?state.expanded.filter(x=>x!==id):[...state.expanded,id];
       drawMap();
@@ -257,7 +283,7 @@ document.addEventListener('click',e=>{
     case 'branch':branchDialog(+id);break;
     case 'groupJobs':go('bag',{...defaults(), group:id,condition:b.dataset.condition||''});break;
     case 'job':jobDetail(id);break;
-    case 'resetFilters':state.filters=defaults();state.region='';save();paint();focusId('search');break;
+    case 'resetFilters':state.filters=defaults();state.region='';state.workMode='';save();paint();focusId('search');break;
     case 'more':{const old=state.filters.limit;state.filters.limit+=10;drawJobs();focusId('job'+old,true);break;}
     case 'plan':downloadPlan();break;
     case 'suggestPair':{
@@ -278,13 +304,16 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const {id,value}=e.target;
-  if(id==='language'){switchLanguage(value);return;}
+
+  if(id==='workMode'){
+    state.workMode=value;save();stopAdvice();drawMap();return;
+  }
   if(id==='region'){
     state.region=value;save();e.target.title=regions[value];state.filters.limit=10;
-    if(state.page==='explore'){if(useMini&&state.query)requestAdvice();drawMap();}
+    if(state.page==='explore'){stopAdvice();drawMap();}
     else if(state.page==='bag') drawJobs();
     else paint();
-    focusId('region');say((state.page==='study'?roleAds(learning.target):evidence()).length+` ${tr("avisos en")} `+regions[value]);
+    focusId('region');if(state.page==='explore')return;say((state.page==='study'?roleAds(learning.target):evidence()).length+` ${tr("avisos en")} `+regions[value]);
   }
   if(['group','flag','condition','level'].includes(id)){state.filters[id]=value;state.filters.limit=10;drawJobs();}
   if(id==='persona' && state.page==='study'){state.persona=value;save();paint();focusId('persona');return;}
@@ -313,5 +342,10 @@ window.addEventListener('resize',()=>{
 });
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 const startScreen=location.hash.slice(1);
-state.page=Object.hasOwn(navItems,startScreen)||startScreen==='begin'?startScreen:'modes';
+function initialPage(name){
+  return Object.hasOwn(navItems,name)||['modes','begin','express','start','sample'].includes(name)?name:'start';
+}
+state.page=initialPage(startScreen);
 paint();
+
+if(startScreen==='updates'||startScreen.startsWith('updates/'))showUpdates();

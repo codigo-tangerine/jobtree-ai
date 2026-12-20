@@ -26,3 +26,10 @@
 .branchMeasure strong{color:var(--text)}
 #specificMonths{padding-block:14px;border-block:1px solid var(--line);margin-block:14px}
 #specificMonths input{display:block;max-width:100%;padding:10px;margin:10px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.market .liveCard.compactJob{display:block;text-decoration:none;color:inherit;padding:11px 14px;border-radius:12px;margin-top:12px;text-align:left}
+.market .compactJob small{display:block;font-size:12px;line-height:1.4}
+.market .compactJob h3{font-size:16px;line-height:1.25;margin:4px 0 0}
+.market .tree .liveCol .compactJob:before{height:12px;top:-14px}
+.market a.compactJob:is(:hover,:focus-visible){background:#20272d;border-color:var(--tone,var(--accent))}
+.market a.compactJob:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:430px){.mapActions .switch:has(#compactTree) button{font-size:12px;padding-inline:6px}.switch:has(#compactTree) svg{display:none}}

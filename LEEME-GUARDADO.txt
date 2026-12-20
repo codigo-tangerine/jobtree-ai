@@ -1,0 +1,1 @@
+Abri PROBAR-VENTAS.bat y entra desde la portada a Sala de Ventas. Los compromisos, la vespertina y el resumen quedan en este navegador, en el mismo puerto 4289. No estan sincronizados con otros dispositivos. Verificacion automatica: node PROBAR-GUARDADO.mjs. No cambia el original ni publica en Vercel.

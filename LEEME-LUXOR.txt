@@ -1,0 +1,6 @@
+JobTree World — Luxor precomputó 6 mapas de 192×192, piso y metal (color, relieve y material).
+Prueba real: 19/12/2026 10:58 ART, sandbox aurora-prueba; ejecución Python exit 0, 179 ms de generación declarada por el script.
+Salida descomprimida SHA-256: bd90dce828c204079c58409c31e1403ca3c92adad2e612fcc8ce113c507f65cd
+Verificada byte por byte contra la generación JS procedimental. Se empaquetó sin pérdida como WebP (137.610 B).
+Al acercarte al Depósito desde la calle, se precarga en segundo plano; en una entrada directa o sin caché se mantiene la generación original. Esta versión no publica nada.
+Prueba A/B (tres pares): armado mediano 571 ms local vs 403 ms precargado. Tiempo hasta pantalla lista: 2,49 s local vs 3,23 s precargado. No se activa por defecto. Para reproducir: abrir /world/predio/calle/index.html?texturas=luxor, acercarse al deposito y entrar. La ruta normal usa las texturas originales.

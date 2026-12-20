@@ -1,0 +1,56 @@
+/* Results are ordinary HTML controls aligned to a responsive 1000 × 700 view. */
+.jt-canopy-overlay,.jt-canopy-panel{--canopy-edge:#42455e;--canopy-fg:var(--text,#f4f5ff);--canopy-soft:var(--muted,#b5b9d4);--canopy-ink:#13182e;--canopy-lime:var(--lime,#cbfa43);box-sizing:border-box;color:var(--canopy-fg)}
+.jt-canopy-panel [hidden],.jt-canopy-overlay[hidden],.jt-canopy-overlay [hidden]{display:none!important}
+.jt-canopy-overlay{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden}
+.jt-canopy-overlay.jt-canopy-moving{pointer-events:auto;cursor:grab;touch-action:none}
+.jt-canopy-overlay.jt-canopy-moving:active{cursor:grabbing}
+.jt-app .jt-canopy-overlay button.jt-canopy-node,.jt-canopy-overlay .jt-canopy-node{position:absolute;box-sizing:border-box;padding:0;margin:0;border:0;outline-offset:0;width:var(--canopy-hit,44px);height:var(--canopy-hit,44px);min-width:44px;min-height:44px;max-width:none;max-height:none;display:block;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;border-radius:50%;background:transparent;box-shadow:none;transition:none}
+.jt-app .jt-canopy-overlay button.jt-canopy-node:focus,.jt-canopy-overlay .jt-canopy-node:focus{outline:2px solid #fff;outline-offset:-2px;box-shadow:0 0 0 2px #131a36}
+.jt-app .jt-canopy-overlay button.jt-canopy-node:focus:not(:focus-visible){outline:none;box-shadow:none}
+.jt-canopy-overlay .jt-canopy-tip{position:absolute;padding:7px 10px;max-width:min(280px,84%);z-index:3;border-radius:8px;pointer-events:none;background:#101427f5;color:#fafaff;border:1px solid #777fa3;box-shadow:0 3px 13px #090b1f61;text-align:center;font-size:13px;line-height:1.4;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.jt-canopy-panel{max-width:100%;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;line-height:1.45;overflow-wrap:anywhere}
+.jt-canopy-panel button,.jt-canopy-panel summary{font:inherit;letter-spacing:normal;color:inherit;cursor:pointer;min-height:44px;min-width:44px;box-sizing:border-box}
+.jt-canopy-panel button{margin:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--canopy-edge);background:#1d233b;border-radius:10px;color:var(--canopy-fg);font-weight:600;font-size:13px;min-height:44px;min-width:44px;line-height:1.25;cursor:pointer;padding:6px 9px;overflow-wrap:anywhere}
+.jt-canopy-panel button:focus,.jt-canopy-panel summary:focus{outline:2px solid var(--canopy-lime);outline-offset:2px}
+.jt-canopy-panel button:focus:not(:focus-visible),.jt-canopy-panel summary:focus:not(:focus-visible){outline:none}
+.jt-canopy-panel button:hover:not(:disabled),.jt-canopy-panel button[aria-pressed="true"]{border-color:var(--canopy-lime);background:#303452;color:#fff}
+.jt-canopy-panel button:disabled{cursor:default;color:#878ea7;background:#151932}
+.jt-canopy-zoom{display:grid;grid-template-columns:44px minmax(71px,1.25fr) 44px minmax(62px,1fr);gap:5px}
+.jt-canopy-panel .jt-canopy-zoom-btn{font-size:21px;line-height:1;padding:0}
+.jt-canopy-panel .jt-canopy-fit,.jt-canopy-panel .jt-canopy-toggle{padding:5px 2px;font-size:12px}
+.jt-canopy-panel .jt-canopy-toggle{color:var(--canopy-lime);background:#263237;border-color:#556e43}
+.jt-canopy-panel .jt-canopy-toggle:before{content:"";width:13px;height:2px;box-shadow:0 -4px currentColor,0 4px currentColor;background:currentColor;margin-right:6px;display:inline-block;flex:none}
+.jt-canopy-zoom .jt-canopy-toggle[aria-pressed="true"]:before{box-shadow:none;width:11px;height:13px;clip-path:polygon(0% 77%,26% 37%,14% 37%,50% 0%,85% 37%,74% 37%,100% 77%,59% 77%,59% 100%,40% 100%,40% 77%)}
+.jt-canopy-panel .jt-canopy-state,.jt-canopy-panel .jt-canopy-hint,.jt-canopy-panel .jt-canopy-legend,.jt-canopy-panel .jt-canopy-pair,.jt-canopy-panel .jt-canopy-size{margin:0;font-size:13px;line-height:1.5;color:var(--canopy-soft)}
+.jt-canopy-panel .jt-canopy-state{border-left:2px solid #ae92fa;padding-left:10px}
+.jt-canopy-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.jt-canopy-panel button.jt-canopy-type{background:#181d33;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;font-weight:500;min-width:0;padding:7px 8px;line-height:1.25;min-height:44px;text-align:left;font-size:13px;border:1px solid #363e58}
+.jt-canopy-panel button.jt-canopy-type[aria-pressed="true"],.jt-canopy-panel button.jt-canopy-type:hover{border-color:var(--node);background:#252f46}
+.jt-canopy-type-label{min-width:0;overflow-wrap:anywhere}
+.jt-canopy-panel .jt-canopy-count{margin-left:auto;color:var(--node);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.jt-canopy-panel .jt-canopy-pict{display:inline-block;position:relative;flex:none;font-size:0;line-height:1;width:15px;height:15px;background:var(--node)}
+.jt-canopy-pict[data-kind=leaf]{border-radius:85% 0 85% 0;transform:scale(.95)}
+.jt-canopy-pict[data-kind=leaf]:after{content:"";position:absolute;width:11px;left:0;top:10px;height:1.6px;background:#24394a;transform:rotate(-45deg)}
+.jt-canopy-pict[data-kind=branch]{clip-path:polygon(43% 99%,43% 55%,5% 34%,5% 12%,22% 12%,22% 26%,43% 39%,43% 0,58% 0,58% 39%,78% 26%,78% 12%,95% 12%,95% 34%,58% 55%,58% 99%)}
+.jt-canopy-pict[data-kind=flower]{clip-path:polygon(50% 0,65% 23%,95% 23%,82% 50%,96% 76%,65% 76%,50% 100%,35% 76%,4% 76%,18% 50%,5% 23%,35% 23%)}
+.jt-canopy-pict[data-kind=flower]:after{content:"";width:4px;height:4px;background:#24394a;position:absolute;top:5px;left:5px;border-radius:50%}
+.jt-canopy-pict[data-kind=fruit]{clip-path:polygon(43% 27%,22% 23%,3% 43%,7% 74%,26% 96%,50% 92%,74% 96%,93% 74%,97% 43%,78% 23%,57% 27%,70% 5%,68% 0,52% 10%,26% 1%,30% 15%,48% 20%)}
+.jt-canopy-pict[data-kind=sprout]{clip-path:polygon(44% 99%,44% 53%,10% 34%,0 7%,31% 10%,50% 42%,66% 22%,100% 15%,87% 42%,59% 57%,59% 99%)}
+.jt-canopy-panel .jt-canopy-detail{position:relative;padding:11px 12px;max-width:100%;box-sizing:border-box;background:#151b31;border-left:3px solid var(--node);border-radius:3px 10px 10px 3px;overflow-wrap:anywhere}
+.jt-canopy-panel .jt-canopy-close{position:absolute;top:0;right:0;z-index:1;border:0;font-size:20px;color:var(--canopy-soft);width:44px;height:44px;background:transparent}
+.jt-canopy-kind{display:block;color:var(--node);font-size:12px;font-weight:600;margin:0 32px 4px 0}
+.jt-canopy-title{display:block;color:var(--canopy-fg);font-size:16px;line-height:1.25;letter-spacing:-.03em;margin:0 31px 2px 0;overflow-wrap:anywhere}
+.jt-canopy-panel .jt-canopy-pair{margin-top:6px;line-height:1.4}
+.jt-canopy-field{display:block;color:#f0f3fe;font-size:12px;font-weight:600}
+.jt-canopy-list-head{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.jt-canopy-panel .jt-canopy-clear{color:var(--canopy-lime);font-size:12px;padding:4px 7px;background:transparent;border-color:transparent}
+.jt-canopy-panel .jt-canopy-items{display:grid;gap:5px;padding:4px;min-width:0;max-height:265px;overflow-y:auto;scrollbar-color:#686383 #151830;scrollbar-width:thin}
+.jt-canopy-panel button.jt-canopy-entry{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;width:100%;min-width:0;gap:10px;text-align:left;overflow-wrap:anywhere;min-height:52px;padding:9px}
+.jt-canopy-entry-copy{display:grid;min-width:0;gap:4px}
+.jt-canopy-entry-title{font-size:13px;font-weight:600}
+.jt-canopy-entry-sub{color:var(--canopy-soft);font-weight:400;font-size:12px}
+.jt-canopy-panel .jt-canopy-guide{border-top:1px solid #353b54;margin:0;padding:0}
+.jt-canopy-panel summary.jt-canopy-summary{box-sizing:border-box;min-height:44px;padding:12px 1px;font-size:13px;line-height:1.5;cursor:pointer;color:#d7cef7}
+.jt-canopy-panel .jt-canopy-legend{padding:0 0 7px 0}
+@media (max-width:390px){.jt-canopy-types{gap:5px}.jt-canopy-panel button.jt-canopy-type{padding:6px;gap:4px;font-size:12px}.jt-canopy-panel .jt-canopy-pict{width:13px;height:13px}.jt-canopy-overlay .jt-canopy-tip{font-size:12px}}
+@media (forced-colors:active){.jt-canopy-panel button,.jt-canopy-overlay .jt-canopy-node{border:1px solid ButtonText}.jt-canopy-panel button[aria-pressed=true],.jt-canopy-overlay .jt-canopy-node[aria-pressed=true]{border:2px solid Highlight}}

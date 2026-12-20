@@ -1,0 +1,11 @@
+import mesh from "/world/predio/deposito/mesh.mjs";
+import {warmDepotTexture,loadDepotAct2Texture} from "/world/predio/deposito/luxor-textures.mjs";
+window.BATAN_MESH=mesh;
+performance.mark('jt-depot-start');
+window.__jtLuxorAtlas=await warmDepotTexture();
+document.documentElement.dataset.textureSource=window.__jtLuxorAtlas?'luxor-cache':'procedural';
+const textureMode=new URLSearchParams(location.search).get('texturas');
+if(textureMode!=='local'&&textureMode!=='luxor')window.__prepareDepotAct2=loadDepotAct2Texture;
+window.__startJobTree();
+window.__jtLuxorAtlas=null;
+performance.mark('jt-depot-scene-built');

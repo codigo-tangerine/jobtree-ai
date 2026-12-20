@@ -29,8 +29,8 @@ document.addEventListener('change',async ({target})=>{
     }
     if(text.trim().length<40)throw Error();
    }finally{await task.destroy()}
-   const keys=detectExperience(text);
    if(!target.isConnected)return;
+   const keys=previewCareer(text);
    suggestPeriods(text);
    for(const box of target.form.querySelectorAll('[name=known]'))box.checked=box.checked||keys.includes(box.value);
    $('otherSkills').open=keys.some(k=>!tracks[learning.target][0].includes(k));

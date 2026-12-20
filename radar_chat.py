@@ -94,8 +94,6 @@ def investigate(obj,key,opener):
     if obj['mode']!='chat' and not direct:
         alternatives,count=lookup(obj)
         result['alternatives']=alternatives
-        if alternatives and not result['links']:
-            result['answer']=('Encontré opciones en catálogos públicos. Abrí cada enlace para comprobar la vigencia y los requisitos.' if es else 'I found matches in public listings. Open each link to check availability and requirements.')
     result.update(direct=direct,feeds=count,checked=dt.datetime.now(dt.timezone.utc).isoformat())
     return result
 
@@ -103,9 +101,14 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.request import urlopen
 import unicodedata,time
 
+cache={}
 def read_feed(url):
+    old=cache.get(url)
+    if old and time.monotonic()-old[0]<600:return old[1]
     with urlopen(url,timeout=6) as resp:
         data=json.loads(resp.read(5500000))
+    if len(cache)>=32:cache.pop(next(iter(cache)))
+    cache[url]=(time.monotonic(),data)
     return data
 
 def words(text):

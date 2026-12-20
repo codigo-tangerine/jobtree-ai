@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 590" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="title"><title id="title">Batán se cepilla los dientes</title>
+ <defs><linearGradient id="bathbg" x2="1" y2="1"><stop stop-color="#1d3945"/><stop offset="1" stop-color="#5a7776"/></linearGradient><pattern id="tiles" width="82" height="52" patternUnits="userSpaceOnUse"><path d="M0 0H82V52H0Z" fill="none" stroke="#a9c0b2" stroke-width="1" opacity=".26"/></pattern><linearGradient id="mirror" x2="1" y2="1"><stop stop-color="#d7e7d2"/><stop offset="1" stop-color="#8badac"/></linearGradient></defs>
+ <path fill="url(#bathbg)" d="M0 0h1120v590H0z"/><path fill="url(#tiles)" d="M0 146h1120v444H0z"/>
+ <path d="M0 144h1120M0 148h1120" stroke="#87a99e" stroke-opacity=".37"/>
+ <rect x="561" y="53" width="434" height="392" rx="32" fill="#203438" opacity=".52"/><rect x="540" y="48" width="434" height="391" rx="27" fill="#c9bfc0"/><rect x="550" y="58" width="414" height="370" rx="19" fill="url(#mirror)"/>
+ <path d="M569 93l144 0-144 158zM938 280v121H818z" fill="#fff" opacity=".15"/>
+ <g id="batan">
+  <path d="M626 426L651 383 691 355 733 338H790L840 351 876 384 900 426Z" fill="#70678c"/>
+  <path d="M626 426L651 383 692 355 708 379 696 426Z" fill="#514969"/>
+  <path d="M900 426L876 384 840 351 808 380 822 426Z" fill="#473e60"/>
+  <path d="M708 356L733 334 792 334 815 356 804 380 766 399 722 381Z" fill="#544969"/>
+  <path d="M730 364L752 373 766 381 796 361 789 381 766 397 736 385Z" fill="#837a9f"/>
+  <path d="M743 404L764 395 786 404 779 413 764 408 750 414Z" fill="#b3af83"/>
+  <path d="M674 235L686 119 714 156 726 175 797 173 817 147 846 108 857 232 851 272 826 316 796 350 732 349 700 319 680 277Z" fill="#a29ab2"/>
+  <path d="M686 119L708 178 690 230 674 235Z" fill="#837894"/>
+  <path d="M846 108L827 179 854 232 857 232Z" fill="#d0c2d6"/>
+  <path d="M708 178L726 175 797 173 827 179 839 220 813 249 763 257 713 246 690 230Z" fill="#b6afc3"/>
+  <path d="M704 194L726 184 802 184 825 195 829 213 802 207 725 209 695 218Z" fill="#c3cd79"/>
+  <path d="M695 218L725 209 802 207 829 213 811 222 724 225 701 233Z" fill="#8f9c59"/>
+  <path d="M690 230L701 233 729 251 720 278 700 319 680 277 674 235Z" fill="#766d8a"/>
+  <path d="M839 220L857 232 851 272 826 316 804 281 795 250 813 244Z" fill="#645d79"/>
+  <path d="M702 231L747 240 750 248 714 246Z" fill="#f4eccf"/>
+  <path d="M825 228L783 241 779 249 809 245Z" fill="#f4eccf"/>
+  <path d="M747 240L763 234 783 241 775 270 758 270Z" fill="#9388a5"/>
+  <path d="M724 266L746 257 763 264 783 257 807 267 816 299 801 327 728 327 711 301Z" fill="#eee2c5"/>
+  <path d="M711 301L728 327 801 327 816 299 824 314 796 350 732 349 702 317Z" fill="#cbbba5"/>
+  <path d="M739 292L751 286 785 288 802 296 791 307 750 305Z" fill="#584561"/>
+  <path d="M750 290L784 291 793 295 786 298 756 296Z" fill="#fcf3df"/>
+  <path d="M816 328L853 346 870 362 864 384 844 391 828 369 805 341Z" fill="#77678d"/>
+  <path d="M809 319L827 322 841 337 833 353 815 344 805 334Z" fill="#d1c1d3"/>
+ </g>
+ <g transform="rotate(-29 823 324)">
+  <rect x="810" y="290" width="12" height="69" rx="6" fill="#36b9be" stroke="#117e8d" stroke-width="2"/>
+  <rect x="810" y="281" width="20" height="23" rx="3" fill="#258997"/>
+  <path d="M828 284h11m-11 5h13m-13 5h11m-11 5h12" stroke="#a8f0ef" stroke-width="3" stroke-linecap="round"/>
+  <path d="M812 341h7m-7 5h7" stroke="#b7f2db" stroke-width="2" stroke-linecap="round"/>
+ </g>
+ <g fill="#f6fffc" stroke="#c5e8dd" stroke-width="1"><circle cx="805" cy="298" r="5"/><circle cx="798" cy="298" r="4"/><circle cx="808" cy="291" r="3"/><circle cx="812" cy="286" r="2.5"/><circle cx="800" cy="288" r="2"/></g>
+ <ellipse cx="757" cy="494" rx="201" ry="30" fill="#d6dfd7"/><ellipse cx="757" cy="494" rx="136" ry="14" fill="#88a19f"/><path d="M751 493v-46q0-16 12-16h27v10h-21q-7 0-7 7v45z" fill="#e5dccb"/>
+ <rect x="963" y="472" width="26" height="42" rx="4" fill="#288478"/><rect x="965" y="465" width="22" height="8" rx="2" fill="#d6be83"/>
+ </svg>

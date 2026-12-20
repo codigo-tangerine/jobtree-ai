@@ -97,3 +97,10 @@ nav small{border-radius:7px;background:#343c29;color:var(--accent);font-size:12p
 @media(max-width:760px){.navTools .how{margin:0}.locale select{font-size:13px}.navTools{gap:2px}}
 @media(max-width:380px){.locale svg:first-child{display:none}.locale select{padding-left:10px}.wordmark{font-size:19px}.wordmark img{width:23px}.navTools .how{width:28px}}
 
+
+button.langToggle{display:inline-flex;align-items:center;flex:none;padding:3px;gap:2px;border-radius:24px;background:#11161a;border:1px solid #394146;color:#c6cdd3;cursor:pointer;font-size:13px;line-height:1;font-weight:750}
+.langToggle span{display:grid;place-items:center;width:37px;height:30px;border-radius:20px}
+.langToggle .selected{background:#bcfb63;color:#0d1407}
+button.langToggle:hover{border-color:#bcfb63}
+button.langToggle:focus-visible{outline:2px solid #bcfb63;outline-offset:3px}
+@media(max-width:520px){.langToggle span{width:29px}.langToggle{font-size:12px}}

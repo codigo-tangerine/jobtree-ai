@@ -56,6 +56,11 @@ const chatReading=(()=>{
     return first(t,/\b(?:presupuesto|tope|gastar|pagar|invertir|budget|spend|invest|pay|limit)(?: (?:de|es|is|of|hasta|up to|maximo|max|en|para certificar)){0,3} (\d+)\b(?! (?:horas?|h|hs|hrs?|hours?|meses|months|anos|years))/,100000);
   }
   function region(t){
+    if(/\b(?:alemania|germany|deutschland|berlin|munich|hamburgo)\b/.test(t))return 'DE';
+    if(typeof regions!=='undefined'&&regions){
+      const exact=Object.keys(regions).find(k=>k.length===2&&normalizar(regions[k])===t);
+      if(exact)return exact;
+    }
     if(/\b(?:otra latam|resto de (?:latam|latinoamerica)|other latam|latam sin argentina|latam except argentina)\b/.test(t))return 'Otra LATAM';
     if(/\b(?:latam|latinoamerica|latin america|america latina)\b/.test(t))return 'LATAM';
     if(/\b(?:ee uu|eeuu|estados unidos|usa|u s(?: a)?|united states|(?:in the|en|jobs in) us|us (?:jobs|only|roles))\b/.test(t)||/^(?:us|in the us|the us)$/.test(t))return 'US';

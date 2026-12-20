@@ -1,0 +1,7 @@
+# JobTree V5 · trama de ASI:One
+- Un proveedor en el servidor V5, misma configuración privada ASI_JOBTREE y modelo asi1-mini. Nunca se expone al navegador.
+- Chat libre: Batán en WhatsApp, Teams y Depósito. En WhatsApp, cada otro personaje mantiene un contexto separado por su ID; sin datos privados ajenos. Los eventos guionados no son IA.
+- Entrevista: Batán usa una ruta separada (/api/interview/status, /start, /answer, /finish, /close). No acepta CV como archivo: la interfaz futura debe leerlo localmente y mostrar un extracto editable y minimizado antes de enviar, con consentimiento informado. No enviar el CV original, alias, contacto, enlaces, direcciones ni otra información innecesaria.
+- La entrevista no tiene etapas fijas: sigue el hilo hasta 30 respuestas aceptadas, con cierre anticipado opcional. El servidor conserva la sesión temporal aislada en memoria; no persiste el CV, chats o resultados. Un resultado solo marca una habilidad como demostrada si hay una cita literal de una respuesta. Es orientativo, no aptitud definitiva ni decisión de contratación.
+- Batán comparte identidad y conocimiento ficticio del mundo. El resumen compartido de conversación (excluyendo CV, respuestas y evaluación) todavía no se implementa. La UI de la oficina usa el flujo nuevo y permite revisar PDF/TXT en el navegador antes de consentir el envío.
+- PROBAR-TRAMA-ASI.mjs usa proveedor simulado. Los fallos y la falta de configuración no se sustituyen con respuestas ficticias.

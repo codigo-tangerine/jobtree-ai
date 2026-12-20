@@ -1,5 +1,12 @@
+
+.env.local
+/backups/world-locales-before/
+
 .vercel
 .env*
 
 __pycache__/
 *.pyc
+*.dpapi
+node_modules/
+*.log

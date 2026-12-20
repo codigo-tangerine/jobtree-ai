@@ -1,0 +1,29 @@
+<style>
+#signals{display:flex;gap:12px;align-items:center;background:#fff;border-bottom:1px solid #dfe4ee;padding:6px 18px;font-size:12px;color:#475773;min-height:40px}
+#signals a,#eventsBtn{font:inherit;color:#5336ab;font-weight:750;white-space:nowrap;text-decoration:none}
+#signals a{margin-left:auto}
+#signalState{font-weight:800;color:#52647f;white-space:nowrap}
+#signalState.on{color:#007856}
+#latest{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#activity{padding:18px;border:1px solid #d4dceb;border-radius:18px;width:min(470px,95vw);color:#25334e;box-shadow:0 25px 80px #17284733}
+#activity::backdrop{background:#15233942}
+#activity p{font-size:13px;line-height:1.5}
+#timeline{max-height:42vh;overflow:auto}
+#timeline button{width:100%;padding:10px 4px;text-align:left;border:0;border-top:1px solid #e8eafa;background:white;cursor:pointer;color:inherit}
+#timeline button:hover{background:#f1efff}
+#timeline small{display:block;color:#53617d;margin-top:4px}
+.node[data-sig] .logos:after{content:"";position:absolute;right:1px;top:1px;width:14px;height:14px;background:var(--sig);border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px var(--sig);z-index:10}
+.node[data-sig=running]{--sig:#039e63}
+.node[data-sig=running] .logos:after{animation:realPulse 1s infinite alternate}
+.node[data-sig=done]{--sig:#1784d8}
+.node[data-sig=error]{--sig:#df2646}
+.node[data-sig=ready]{--sig:#deb121}
+.node[data-sig=prior]{--sig:#e97d17}
+.node[data-sig=idle]{--sig:#98a4b4}
+@keyframes realPulse{to{box-shadow:0 0 0 7px #08d48b44,0 0 16px #04d071}}
+@media(prefers-reduced-motion:reduce){.node[data-sig] .logos:after{animation:none!important}}
+#nodeSignal{margin:8px 0;padding:10px;background:#eef4fe;border-radius:9px;font-size:12px;line-height:1.5}
+.node .hint{overflow-wrap:anywhere}
+@media(max-width:730px){#signals{padding:4px 8px;font-size:11px;gap:7px}#latest,.top-note{display:none!important}.floating{flex-wrap:wrap;max-width:calc(100vw - 28px)}.map-zones{max-width:135px}.control{min-height:30px}}
+</style><div id="signals"><span id="signalState">Sin señal</span><span id="latest"></span><a id="openApp" target="_blank" rel="noopener">Abrir V5 ↗</a><button id="eventsBtn" class="control">Actividad</button></div>
+<dialog id="activity"><button class="control" style="float:right" id="dismiss">Cerrar</button><b>Actividad local</b><p id="services"></p><p>🟢 En curso · 🔵 Finalizado · 🟡 Configurado, uso condicional · 🟠 Recurso previo · 🔴 Error o alerta · ⚪ En espera o deshabilitado</p><p>Sin punto indica que no hay señal para esa etapa. El verde de la granja refleja el estado del equipo, no el número de solicitudes. Una respuesta HTTP no certifica los resultados.</p><div id="timeline"></div></dialog>

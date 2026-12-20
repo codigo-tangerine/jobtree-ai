@@ -1,0 +1,23 @@
+
+@font-face{font-family:JobTreeCanvas;src:url(/js/adventure/assets/fonts/DMSans_700Bold.ttf) format("truetype");font-weight:700;font-display:swap;}
+
+:root{color-scheme:dark;--lime:#d7ef85;--ink:#f3f8ee}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080e14}
+body{display:grid;place-items:center;font:14px/1.4 system-ui,sans-serif;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.screen{margin:0;position:relative;width:min(100vw,168.421dvh);aspect-ratio:960/570;isolation:isolate;overflow:hidden;background:#080e14;cursor:default}
+.screen canvas{width:100%;height:100%;display:block;touch-action:manipulation}
+.caption{width:77%;margin:0;position:absolute;left:50%;bottom:9%;transform:translateX(-50%);pointer-events:none;text-align:center;font-weight:720;font-size:clamp(15px,3.1vw,37px);letter-spacing:-.01em;text-wrap:balance}
+.caption span{background:#09141be0;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:3px 7px;border-radius:2px}
+#playPanel{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;padding:6px 10px 8px;background:#081017ec;transform:translateY(calc(100% + 6px));opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#playerTools:hover #playPanel,#playerTools:focus-within #playPanel,#playerTools.isOpen #playPanel{transform:none;opacity:1;pointer-events:auto}
+#more{position:fixed;z-index:6;right:8px;top:8px;border:0;border-radius:50%;background:#142530e0;color:#edf4ed;width:31px;height:31px;cursor:pointer;font-size:18px;opacity:0;transition:opacity .15s}
+#playerTools:hover #more,#more:focus-visible,#playerTools.isOpen #more{opacity:1}
+#playPanel button{border:1px solid #556d73;border-radius:5px;background:#142530;color:#eef4f1;padding:5px 7px;font-size:11px;cursor:pointer}
+#playPanel .sceneTab[aria-current="true"]{border-color:#d7ef85;color:#d7ef85}
+#seek{accent-color:var(--lime);width:min(27vw,300px)}
+.timebar{display:flex;align-items:center;gap:5px;font:11px ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+@media(hover:none){#more{opacity:.70;touch-action:manipulation}}
+@media(max-width:550px){#seek{width:min(35vw,145px)}.caption{bottom:10%;font-size:clamp(13px,4.5vw,21px)}}

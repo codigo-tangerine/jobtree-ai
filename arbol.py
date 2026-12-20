@@ -22,6 +22,8 @@ def plan(q,key,opener):
 
 def local(q):
     t=norm(q)
+    if t in ('graphic designer','graphic designers','disenador grafico','disenadora grafica'):
+        return 'Graphic Designer',['graphic designer','disenador grafico','disenadora grafica','visual designer','brand designer','production designer','motion designer','disenador visual','disenadora visual']
     if 'logistic' in t and 'anal' in t:return 'Logistics Analyst',['logistics','supply chain','transportation','inventory']
     routes={
         'art director':('Art Director',['art director','graphic designer','creative director','product designer']),
@@ -36,6 +38,9 @@ def local(q):
 
 def region_ok(loc,r):
     if not r:return True
+    from radar_global import countries,in_country,AREAS
+    if r in AREAS:return any(region_ok(loc,c) for c in AREAS[r])
+    if r in countries and r!='US':return in_country(loc,r)
     us=bool(re.search(r'United States|\bUSA?\b|, (?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b|New York|San Francisco|Seattle|Chicago|Austin|Boston',loc))
     ar=bool(re.search('Argentina|Buenos Aires',loc,re.I))
     lat=ar or bool(re.search('Latin America|LATAM|Brazil|Brasil|Mexico|México|Chile|Colombia|Per[uú]|Uruguay',loc,re.I))
@@ -57,36 +62,63 @@ def detail(row):
         return row
     except Exception:return
 
-def generate(q,region,key,opener):
+def generate(q,region,key,opener,mode='',progress=None,*,inventory=None,variants=()):
+    from radar_global import work_mode
     with ThreadPoolExecutor(8) as pool:
-        boards=[pool.submit(board,name) for name in BOARDS]
+        def read_board(name):
+            if progress:return progress.track('greenhouse:'+name,board,name)
+            return board(name)
+        boards=[pool.submit(read_board,name) for name in BOARDS]
         if key is None or norm(q) in ('project manager','art director','curriculum designer','ai transformation consultant','transformation consultant') or 'anal' in norm(q) and 'logistic' in norm(q) and len(q)<75:
             title,fields=local(q)
         else:
             try:title,fields=plan(q,key,opener)
             except Exception:title,fields=local(q)
-        hits=[];coverage=0
+        hits=[];coverage=0;report=[]
         for future in boards:
             name,rows=future.result()
+            report.append(['greenhouse:'+name,len(rows or []),0,'unavailable' if rows is None else ''])
             if rows is None:continue
             coverage+=1
             for j in rows:
                 loc=j.get('location',{}).get('name') or ''
                 t=norm(j['title'])
-                if not t or not region_ok(loc,region):continue
+                detected=work_mode(loc+' '+j['title'])
+                if mode and detected not in mode.split('+'):
+                    if inventory is not None and not detected and region_ok(loc,region):
+                        from radar_global import relevant
+                        if any(relevant(t,v,None) for v in (title,*variants)):
+                            url=clean_link(j.get('absolute_url',''))
+                            if url:inventory[url]=dict(title=j['title'],company=name,url=url,mode='',loc=loc,reason='mode',source='Greenhouse')
+                    continue
+                if not t:continue
+                scope=''
+                if not region_ok(loc,region):
+                    from radar_global import regional_scope
+                    scope=regional_scope(loc,region,True) if detected=='remote' else ''
+                    if not scope:continue
                 if re.search(r'\b(counsel|lawyer|recruiter|driver|attorney)\b',t) and not set(t.split()) & set(norm(title).split()) & {'driver','counsel','lawyer','attorney','recruiter'}:continue
                 exact=t==norm(title)
                 score=max([10-i for i,f in enumerate(fields) if f and ' '+f+' ' in ' '+t+' ']+[0])
-                if not score and norm(title) not in t:continue
+                if not score and norm(title) not in t:
+                    from radar_global import relevant
+                    if not any(relevant(t,v,None) for v in variants):continue
                 url=clean_link(j.get('absolute_url',''))
                 if not url:continue
                 score+=100*exact+25*(norm(title) in t)+len(set(t.split())&set(norm(title).split()))*3
                 group=0 if exact else 1 if re.search('manager|lead|director|head|supervisor',t) else 2 if re.search('analyst|engineer|scientist|systems|developer|architect',t) else 3
-                hits.append(dict(title=j['title'],company=name,loc=loc,url=url,id=j['id'],group=group,score=score))
+                report[-1][2]+=1
+                hits.append(dict(scope=scope,title=j['title'],company=name,loc=loc,mode=detected,source='Greenhouse',url=url,id=j['id'],group=group,score=score))
         chosen=[];seen=set();counts=[0]*4
         for row in sorted(hits,key=lambda a:-a['score']):
             g=row['group'];k=norm(row['title'])
-            if k in seen or counts[g]>=3:continue
+            if k in seen or counts[g]>=3:
+                if inventory is not None:inventory[row['url']]=dict(row,reason='detail')
+                continue
             chosen.append(row);seen.add(k);counts[g]+=1
-        rows=[r for r in pool.map(detail,chosen) if r]
-    return dict(target=title,rows=rows,boards=coverage,checked=datetime.now(timezone.utc).isoformat())
+        rows=[]
+        for r in pool.map(detail,chosen):
+            if r:
+                rows.append(r)
+                if hasattr(progress,'collect'):progress.collect([r])
+    return dict(target=title,rows=rows,boards=coverage,report=report,checked=datetime.now(timezone.utc).isoformat())

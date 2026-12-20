@@ -1,0 +1,3 @@
+.bi-world-terminal{position:fixed;left:0;top:0;z-index:12;width:1120px;height:632px;transform-origin:0 0;color:#23242a;contain:layout style paint;isolation:isolate;cursor:auto}
+.bi-world-terminal[hidden]{display:none!important}
+.bi-world-using #hud,.bi-world-using #controls,.bi-world-using #world-menu,.bi-world-using #talk,.bi-world-using #subtitle,.bi-world-using #officeAside,.bi-world-using #routeLayer{visibility:hidden}

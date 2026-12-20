@@ -1,0 +1,168 @@
+/* Travel controls are ordinary HTML and remain available without a canvas. */
+.jt-app .jt-trip {
+  --trip-line: #41425f;
+  --trip-ink: var(--text,#f7f7ff);
+  --trip-soft: var(--muted,#c2c2da);
+  --trip-action: var(--lime,#ccfa35);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--trip-ink);
+  text-align: start;
+}
+.jt-app .jt-trip-title {
+  margin: 0;
+  font-size: clamp(1.375rem,2vw,1.95rem);
+  letter-spacing: -.035em;
+  line-height: 1.13;
+  font-weight: 760;
+  color: var(--trip-ink);
+  overflow-wrap: break-word;
+}
+.jt-app .jt-trip-title:focus { outline: none }
+.jt-app .jt-trip-help {
+  margin: 8px 0 18px;
+  color: var(--trip-soft);
+  font-size: .9rem;
+  line-height: 1.42;
+}
+.jt-app .jt-trip button {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.jt-app .jt-trip button:disabled { cursor: default }
+.jt-app .jt-trip-options { display: grid; gap: 10px; min-width: 0 }
+.jt-app button.jt-trip-mode {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 14px;
+  padding: 12px 16px 12px 11px;
+  color: var(--trip-ink);
+  background: linear-gradient(115deg,#252740,#1b1c31);
+  border: 1px solid var(--trip-line);
+  width: 100%;
+  text-align: start;
+  min-width: 0;
+  transition: border-color .15s, background-color .15s;
+}
+.jt-app button.jt-trip-mode:hover { border-color: #9e92c8 }
+.jt-app button.jt-trip-mode[aria-pressed=true] {
+  border-color: var(--trip-action);
+  background: linear-gradient(110deg, #313b32,#20272f);
+}
+.jt-app .jt-trip-copy { display: block; min-width: 0; white-space: normal }
+.jt-app .jt-trip-icon { display: block; width: 48px; height: 48px; pointer-events: none; background: transparent; position: static }
+.jt-app .jt-trip-mode-title { display: block; font-size: 1rem; font-weight: 730; line-height: 1.25 }
+.jt-app .jt-trip-sub { color: var(--trip-soft); display: block; margin-top: 3px; font-size: .79rem; line-height: 1.3; font-weight: 450 }
+.jt-app .jt-trip-tick {
+  justify-self: end; display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border: 1.5px solid #777b9d; border-radius: 6px;
+}
+.jt-app [aria-pressed=true] .jt-trip-tick { border-color: var(--trip-action); background-color: var(--trip-action) }
+.jt-app [aria-pressed=true] .jt-trip-tick::after {
+  display: block; content: ""; width: 9px; height: 5px; border-bottom: 2px solid #151b22;
+  border-left: 2px solid #151b22; transform: translateY(-1px) rotate(-45deg);
+}
+.jt-app .jt-trip-submit { width: 100%; margin: 18px 0 0 }
+.jt-app .jt-trip-actions { display: grid; grid-template-columns: minmax(76px, .67fr) minmax(0,1.45fr); gap: 9px }
+.jt-app .jt-trip-actions .jt-trip-submit,.jt-app .jt-trip-actions .jt-trip-back { margin: 0; width: 100%; min-width: 0 }
+.jt-app .jt-trip-cancel {
+  display: block; margin: 4px auto 0; padding: 6px 10px;
+  border: 0; color: var(--trip-soft); background: transparent; text-decoration: underline;
+  text-underline-offset: 3px; font-weight: 550; font-size: .86rem;
+}
+.jt-app .jt-trip-cancel:hover { color: #fff }
+.jt-app .jt-trip-field { position: relative; min-width: 0 }
+.jt-app .jt-trip-field::before,.jt-app .jt-trip-field::after {
+  content: ""; position: absolute; display: block; color: #c4b7ee; pointer-events: none;
+}
+.jt-app .jt-trip-field::before {
+  top: 50%; left: 15px; height: 12px; width: 12px;
+  transform: translateY(-64%); border: 2px solid currentColor; border-radius: 50%;
+}
+.jt-app .jt-trip-field::after {
+  top: 50%; left: 25px; width: 8px; height: 2px;
+  transform: translateY(5px) rotate(45deg); background: currentColor;
+}
+.jt-app input.jt-trip-query {
+  display: block; margin: 0; min-height: 46px; padding: 10px 9px 10px 39px;
+  color: #fafaff; background: #13152b; font-family: inherit; border-radius: 11px;
+  font-size: max(15px,.94rem); font-weight: 500; border: 1px solid #68678c;
+  min-width: 0; width: 100%; box-sizing: border-box;
+}
+.jt-app .jt-trip-query::placeholder { color: #adafcf; opacity: 1 }
+.jt-app .jt-trip-list {
+  position: relative; display: block; overflow: auto; min-height: 136px;
+  max-height: clamp(138px,25vh,258px); scrollbar-width: thin; scrollbar-color: #696489 #1e1f33;
+  overscroll-behavior: contain; border: 1px solid var(--trip-line); border-radius: 12px;
+  background: #191b30; margin-top: 9px; padding: 3px; min-width: 0;
+}
+.jt-app .jt-trip-list::-webkit-scrollbar { width: 7px }
+.jt-app .jt-trip-list::-webkit-scrollbar-thumb { border-radius: 12px; background: #646284 }
+.jt-app button.jt-trip-option {
+  width: 100%; box-sizing: border-box; display: flex; text-align: start;
+  align-items: center; padding: 8px 10px 8px 6px; font-size: .88rem;
+  font-weight: 530; line-height: 1.34; color: var(--trip-ink);
+  background: transparent; border: 1px solid transparent; border-radius: 8px;
+}
+.jt-app .jt-trip-option > * + * { margin-inline-start: 9px }
+.jt-app button.jt-trip-option:hover,.jt-app .jt-trip-field:focus-within+.jt-trip-list .is-current {
+  background: #343353; border-color: #8e82c7;
+}
+.jt-app button.jt-trip-option[aria-selected=true] {
+  background: #29352f; border-color: #b4dc4d; color: #f5ffe1;
+}
+.jt-app .jt-trip-code {
+  flex: none; display: inline-grid; place-items: center; text-align: center; width: 32px; height: 23px;
+  color: #cacbec; background: #303452; font-variant-numeric: tabular-nums;
+  font-size: .72rem; font-weight: 750; border-radius: 6px;
+}
+.jt-app .jt-trip-region,.jt-app .jt-trip-world { font-size: 1.06rem; color: #cfbdff; background: #3b2f5a }
+.jt-app .jt-trip-world { color: #aef6fd; background: #244354 }
+.jt-app .jt-trip-name { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.jt-app .jt-trip-region-name { color: var(--trip-soft); font-size: .75rem; font-weight: 450 }
+.jt-app .jt-trip-selected { flex: none; visibility: hidden; color: var(--trip-action); font-weight: bold; width: 13px }
+.jt-app .jt-trip-option[aria-selected=true] .jt-trip-selected { visibility: visible }
+.jt-app .jt-trip-status {
+  margin: 9px 0 12px; min-height: 19px; color: var(--trip-soft); font-size: .8rem; line-height: 1.4;
+}
+.jt-app .jt-trip button:focus,.jt-app .jt-trip-query:focus { outline: 2px solid #c8f97c; outline-offset: 3px }
+@media screen and (max-width:540px) {
+  .jt-app .jt-trip-icon { width: 39px; height: 39px }
+  .jt-app button.jt-trip-mode { grid-template-columns: 40px minmax(0,1fr) 20px; gap: 9px; padding: 8px 12px 8px 8px }
+  .jt-app .jt-trip-options { gap: 8px }
+  .jt-app .jt-trip-help { margin: 6px 0 12px }
+  .jt-app .jt-trip-title { font-size: 1.35rem }
+  .jt-app .jt-trip-list { max-height: 148px }
+  .jt-app .jt-trip-submit { margin-top: 13px }
+  .jt-app input.jt-trip-query { font-size: 16px }
+}
+@media (prefers-reduced-motion:reduce) { .jt-app button.jt-trip-mode { transition: none } }
+
+.jt-app .jt-ride:not([hidden]){position:absolute;z-index:5;bottom:3%;left:2%;right:2%;display:flex;gap:7px;pointer-events:none}
+.jt-app .jt-ride button{pointer-events:auto;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;height:44px;min-width:44px;padding:0 10px;border-radius:14px;color:#ece8ff;border:1px solid #bba4ff8c;background:#100f29dc;box-shadow:0 3px #090822;font:700 13px system-ui;display:flex;align-items:center;justify-content:center;gap:6px}
+.jt-app .jt-ride button:last-child{margin-left:auto;color:#c5ff71;border-color:#c5ff7199}
+.jt-app .jt-ride kbd{border:1px solid #ffffff55;border-radius:5px;padding:2px 5px;font:700 12px monospace}
+.jt-app .jt-ride button.driving{background:#c5ff71;color:#131528;box-shadow:0 0 16px #baff6966;transform:translateY(2px)}
+@media (pointer:coarse),(max-width:720px){.jt-app .jt-ride kbd{display:none}}
+
+.jt-app .jt-ride button[hidden]{display:none}
+.jt-app .jt-ride:not(.on-foot) button:nth-child(3){margin-left:auto;color:#c5ff71;border-color:#c5ff7199}
+.jt-app .jt-ride.on-foot:not([hidden]){display:grid;grid-template-columns:repeat(3,max-content) 1fr;gap:4px;align-items:end}
+.jt-app .jt-ride.on-foot button{height:42px;padding:0 7px;min-width:42px}
+.jt-app .jt-ride.on-foot button:nth-child(1){grid-area:2/1}
+.jt-app .jt-ride.on-foot button:nth-child(2){grid-area:2/3}
+.jt-app .jt-ride.on-foot button:nth-child(3){grid-area:1/2}
+.jt-app .jt-ride.on-foot button:nth-child(4){grid-area:2/2}
+.jt-app .jt-ride.on-foot button:nth-child(5){grid-area:2/4}
+
+.jt-app .jt-ride.arcade button:last-child{margin-left:0;background:#c5ff71;color:#17132e;border-color:#e8ffba}
+.jt-app .jt-ride.arcade button:last-child.driving{background:#fff;box-shadow:0 0 18px #c5ff71}
+@media(max-width:420px){.jt-app .jt-ride.arcade{gap:4px}.jt-app .jt-ride.arcade button{padding:0 6px;font-size:12px}}
+
+.jt-app .jt-replay:not([hidden]){position:absolute;top:57%;left:50%;transform:translateX(-50%);z-index:6;white-space:nowrap;cursor:pointer;border:1px solid #e3ffba;background:#c5ff71;color:#131129;font:750 16px system-ui;border-radius:24px;min-height:44px;padding:0 23px;box-shadow:0 4px #557b32}
+.jt-app .jt-replay[hidden]{display:none}

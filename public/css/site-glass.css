@@ -1,0 +1,15 @@
+html{scroll-padding-top:86px}
+body > #header,body > #siteBar{
+ position:sticky;top:0;z-index:20;
+ background:#0c1016ed;
+ border-bottom:1px solid #ffffff20;
+ box-shadow:0 4px 18px #0002;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ body > #header,body > #siteBar{
+  background:linear-gradient(110deg,#172029b8,#0b0e14bd 60%,#171421b8);
+  -webkit-backdrop-filter:blur(16px) saturate(135%);
+  backdrop-filter:blur(16px) saturate(135%);
+ }
+}
+@media(max-width:700px){html{scroll-padding-top:78px}}

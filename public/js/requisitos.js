@@ -47,7 +47,7 @@ function requirements(o){
     (accepts(o,'equivalent')?'<p>'+(routes?tr("Los demás requisitos siguen vigentes."):tr("La empresa no fija una conversión en años. Revisá qué experiencia considera pertinente."))+'</p>':'')+
     (o.education.length?`<details><summary>${tr("Ver evidencia académica")}</summary>`+list(o.education)+'</details>':'')+'</div>'+
     `<h3>${tr("Otros requisitos del puesto")}</h3><p class="muted">`+(o.Origen==='US300'?tr("Fragmentos originales en inglés. Clasificación automática parcial según el texto y la sección del aviso."):tr("Síntesis del estudio complementario."))+` ${tr("Una condición ausente puede no haberse registrado.")}</p>`+
-    section(tr("Obligatorios"),o.must,tr("Sin mínimos adicionales identificados."))+
+    requirementGaps(o,learning.work?.[domainOf(o.Cargo)],"field")+section(tr("Obligatorios"),o.must,tr("Sin mínimos adicionales identificados."))+
     section(tr("Deseables"),o.plus,tr("Sin preferencias adicionales identificadas."))+
     (o.alt.length?section(tr("Otras alternativas"),o.alt):'')+
     (o.uncertain.length?`<details class="route"><summary>${tr("Preferencias parciales o condiciones sin confirmar")} (`+o.uncertain.length+')</summary>'+list(o.uncertain)+'</details>':'');

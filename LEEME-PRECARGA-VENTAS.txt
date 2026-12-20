@@ -1,0 +1,32 @@
+JobTree World | Prueba local de precarga de Sala de Ventas
+
+Abrí PROBAR-PRECARGA-VENTAS.bat. El navegador arranca en la calle, frente al edificio.
+Caminá hasta la entrada y subí por la escalera de la derecha, presioná E en la puerta para entrar directo a la Sala de Ventas.
+No se abre otra máquina por jugador. Esto no modifica Vercel y no requiere una clave para probarlo.
+
+Luxor recibió solo el JavaScript y el CSS públicos de la escena. Los comprimió en Linux
+con gzip -n -9 -kf. Se verificó que ambos se descomprimen byte por byte a sus originales.
+Prueba real en aurora-prueba, 19/12/2026, 11:25 ART. 1.135.229 bytes originales; 318.009 bytes comprimidos.
+El manifiesto SHA-256 está en server/luxor-sales/manifest.json. El sandbox quedó pausado.
+
+El servidor local entrega esa copia comprimida como JS/CSS normal y solo habilita su caché
+por versión cuando verifica los archivos. El navegador los pide con prioridad baja cuando
+el jugador se encamina a la escalera, sin esperar el resultado para dejarlo avanzar.
+Si no se completa la descarga, entrar a la Sala sigue funcionando por la ruta normal.
+Si querés comparar, en una sesión nueva quitá &precarga=ventas de la URL de Recepción.
+Tiene sentido comparar con una sesión nueva para no reutilizar la caché de la prueba anterior.
+
+A/B: seis recorridos con limite de descarga 5 Mbps y latencia simulada de 65 ms. Mediana hasta primera escena: 1851 ms sin precarga, 1440 ms con precarga. En todos los casos precargados, los archivos registraron cero transferencia al entrar. No es una medicion de FPS.
+
+La descarga de Ventas arranca al abrirse la puerta principal. Si entrás por un atajo que
+empieza adentro, queda un disparador de respaldo al encaminarse a la escalera.
+
+Depósito: Entrar al turno inicia la descarga del atlas de piso y metal preparado en Luxor.
+Los materiales del primer acto no cambian. En el segundo acto, si el atlas está listo,
+se aplican sus mapas de color, relieve y material. Si no está listo, el juego sigue
+con su generación original. No se trasladó la geometría ni el cálculo de la cinta.
+
+Entrevista: confirmar el alias con Lucía abre el acceso y pide en paralelo la oficina
+y la malla de Batán preparadas en Luxor. No se manda el alias a Luxor. Pasillo de 14,8 m,
+sin interacciones ni música añadida. Ambas descargas se pueden servir sin compresión
+si el paquete verificado no está disponible. La máquina no tiene que quedar encendida.

@@ -1,4 +1,11 @@
-.git
 .env*
-__pycache__
-*.pyc
+*.bat
+*.md
+*.txt
+PROBAR*
+server/mapa.html
+server/local-asi-credential.py
+server/luxor-*
+
+!public/reports/*.md
+check_v6.py

@@ -134,3 +134,60 @@ body[data-screen=begin] #main{overflow:clip}
 .chatFrame:has(.finalGo) .threadInner{padding-bottom:20px}
 @media(prefers-reduced-motion:reduce){.modeCard,.modeCard canvas,.modeCard .roundArrow{transition:none}}
 
+
+.coachCard,.coachPlan,.coachAI{background:#171c20;border:1px solid #354139;padding:15px 18px;margin:12px 0;border-radius:16px;line-height:1.45;overflow-wrap:anywhere;text-align:left}
+.coachCard b,.coachPlan b,.coachAI b{color:#bcfb63}
+.coachTags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.coachTags span{font-size:14px;color:#d0d7e0}
+.coachTags span+span:before{content:' · '}
+.coachCard .optionPill{margin:2px;font-size:13px;padding:7px 10px}
+.coachCard p,.coachAI p,.coachPlan p{margin:6px 0 10px;font-size:15px;color:#ced4de}
+.coachPlan ol{padding-left:20px}.coachPlan li{margin:7px 0}
+.coachPlan .coachCard{margin:0 0 10px;padding:0;border:0}
+.coachMore{margin:9px 0;font-size:14px;color:#b9c2cd}.coachMore summary{cursor:pointer}
+#coachLog:not(:empty){margin-top:16px}
+.coachAI section{padding-top:10px;border-top:1px solid #36414c}
+@media(max-width:550px){.chatProgress{font-size:12px;gap:5px}.coachCard,.coachPlan,.coachAI{padding:10px}.subDock .quietChat{font-size:11px}}
+#miniLaunch,#miniGuide{position:fixed;z-index:12;right:clamp(14px,2vw,32px);bottom:max(18px,env(safe-area-inset-bottom));box-shadow:0 12px 38px #0007}
+#miniLaunch:not([hidden]){display:flex;align-items:center;gap:8px;background:var(--accent);color:#101509;padding:13px 18px;border-radius:28px;font-size:15px;font-weight:750;transition:box-shadow .2s}
+#miniLaunch:hover{box-shadow:0 0 24px #bafa6040}
+#miniGuide:not([hidden]){--chatW:404px;display:flex;flex-direction:column;width:min(420px,calc(100vw - 28px));height:min(600px,calc(100dvh - 108px));background:#101419;color:#f6f7fa;border:1px solid #404a50;border-radius:22px;overflow:hidden;text-align:left}
+.miniHead{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 18px;background:linear-gradient(115deg,#212d20,#191e24);border-bottom:1px solid #343e40}
+#miniClose{display:grid;place-items:center;margin-left:auto;width:36px;height:36px;border-radius:50%;background:#ffffff0d}
+#miniBody{flex:1;min-height:0}
+#miniBody .chatFrame{height:100%}
+#miniBody .threadInner{padding:16px 0;width:calc(100% - 32px)}
+#miniBody .askLine h1{font-size:21px;line-height:1.2}
+#miniBody .askLine p,#miniBody .lineBot,#miniBody .lineUser{font-size:14px}
+#miniBody .isWelcome .composer{margin-top:16px}
+#miniBody .activeTurn>:not(.askLine){margin-left:0}
+#miniBody .quietChat{font-size:12px;line-height:1.4}
+#miniBody .isWelcome .quietChat{margin:8px 16px 14px}
+#miniBody .chatProgress{height:34px;gap:6px}
+#miniBody .chatChoices{flex-wrap:wrap;gap:6px}
+#miniBody .optionPill{white-space:normal;max-width:100%;font-size:14px}
+#miniBody .subDock{flex-wrap:wrap}
+@media(max-width:760px){
+ #miniLaunch span{display:none}
+ #miniLaunch:not([hidden]){padding:13px}
+ .withTray #miniLaunch{bottom:94px}
+ #miniGuide:not([hidden]){height:min(600px,calc(100dvh - 42px))}
+}
+.historyBtn,#miniMax{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--accent);border:1px solid #405332;background:#bcfb630a;border-radius:22px;padding:0 12px;height:36px;font-size:14px;font-weight:600}
+.miniHead .historyBtn{margin-left:auto}
+#miniMax,.miniHead #miniClose{margin:0;width:34px;height:34px;padding:0;background:#ffffff0d;color:inherit;border:0}
+#miniMax:hover,.miniHead #miniClose:hover,.historyBtn:hover{background:#bafa6025}
+.chatHistory .primary{margin:14px 0}
+.pastChat{display:flex;align-items:center;gap:10px;border-top:1px solid #374048}
+.resumeChat{display:grid;text-align:left;flex:1;gap:6px;min-width:0;padding:15px 0;overflow-wrap:anywhere}
+.resumeChat small{color:#b2bcca}
+.resumeChat:hover,.pastChat [data-do] small{color:var(--accent)}
+.deleteChat{color:#ffb4a4;font-size:14px;padding:8px}
+@media(max-width:600px){
+ .chatTop .historyBtn span{display:none}
+ .chatTop .historyBtn{padding:0;width:32px}
+ .miniHead{gap:5px;padding-inline:9px}
+ .miniHead .historyBtn{font-size:13px;padding:0 8px}
+}
+@media(max-width:365px){.miniHead .botIcon{display:none}}
+.sessionLog{overflow-wrap:anywhere;padding-bottom:16px}.sessionLog summary{cursor:pointer;color:var(--accent);font-size:14px}.sessionLog .exchange{padding-top:16px}

@@ -39,3 +39,8 @@
    '<button class="textBtn" data-beta="erase">'+t('Borrar datos locales','Clear local data')+'</button></div>');
  });
 })();
+
+if(new URLSearchParams(location.search).get('privacy')==='1'){
+ history.replaceState(null,'',location.pathname+'#start');
+ document.querySelector('[data-beta="info"]')?.click();
+}

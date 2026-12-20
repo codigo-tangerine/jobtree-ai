@@ -1,0 +1,16 @@
+{
+  "index-C_3YZzyW.js": {
+    "revision": "3a061dc3bea978bc",
+    "sourceSha256": "3a061dc3bea978bc07e394603e7637feb82fdf72604235968ca03116212b7c3a",
+    "packedSha256": "0c057086764b7fab91f77b6265c9bfd78859f8df3cc52f1bd608141bd554ae00",
+    "originalBytes": 1100874,
+    "packedBytes": 311459
+  },
+  "index-DFdr8MeU.css": {
+    "revision": "bb5d2a4e36771c3f",
+    "sourceSha256": "bb5d2a4e36771c3f5f4d5588440d7189f144abb37c92a634463845f93d9be3e5",
+    "packedSha256": "b98a4492d3c15c8da4d74c1f67bdbbdd779ff6b95ea8955c139aaa83500509ee",
+    "originalBytes": 39798,
+    "packedBytes": 7691
+  }
+}

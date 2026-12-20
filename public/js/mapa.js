@@ -1,5 +1,10 @@
 let examples;
 function setExamples(){
+  if(connectedEdition){
+   examples=[[['box',pick('Logística','Logistics')],['sales',pick('Ventas','Sales')],['bolt','Excel'],['people',pick('Recursos humanos','Human resources')]],
+   [['sales',pick('Analista de datos','Data analyst')],['bolt','Marketing'],['box',pick('Compras','Procurement')],['people',pick('Soporte','Support')]]];
+   return;
+  }
   examples=[
   [['sales',tr("Analizar ventas")],['bolt',tr("Automatizar tareas")],['box',tr("Mejorar entregas")],['people',tr("Ayudar a clientes")]],
   [['data',tr("Armar reportes")],['people',tr("Organizar equipos")],['ai',tr("Crear un asistente de IA")],['bag',tr("Resolver reclamos")]]
@@ -14,10 +19,12 @@ function explorer(){
     <canvas id="ribbon" aria-hidden="true"></canvas>
     <div class="prompt">
       <h1 id="question">${tr("¿Qué te gustaría")} <em>${tr("hacer?")}</em></h1>
-      <p>${tr("Describí una tarea y descubrí los roles profesionales que hay detrás.")}</p>
+      <p>${connectedEdition?pick('Buscá por puesto, área o habilidad en títulos y descripciones.','Search job titles and descriptions by role, field or skill.'):tr("Describí una tarea y descubrí los roles profesionales que hay detrás.")}</p>
+      ${radarFilters()}
+      ${connectedEdition?sourceControls():""}
       <form id="discovery" role="search">
         ${icon('spark',24)}
-        <input id="query" aria-label="${tr("Describí una tarea o un interés")}" placeholder="${innerWidth<500?tr("Ej. Detectar demoras"):tr("Ej. Quiero entender por qué se atrasan los pedidos")}" value="${html(state.draft)}" maxlength="200" autocomplete="off">
+        <input id="query" aria-label="${connectedEdition?pick('Puesto, área o habilidad','Job title, field or skill'):tr("Describí una tarea o un interés")}" placeholder="${connectedEdition?pick('Ej. Jefe de logística, ventas o Excel','E.g. Logistics manager, sales or Excel'):innerWidth<500?tr("Ej. Detectar demoras"):tr("Ej. Quiero entender por qué se atrasan los pedidos")}" value="${html(state.draft)}" maxlength="200" autocomplete="off">
         <button class="primary" type="submit">${tr("Descubrir")} ${icon('right',20)}</button>
       </form>
 
@@ -28,6 +35,11 @@ function explorer(){
       ${connectedEdition&&learning.known.length?`<button type="button" class="radarEntry" id="fromSkills">${icon('tree',16)} ${pick('Crear árbol desde mis habilidades','Build a tree from my skills')}</button>`:''}
     </div>
   </section>
+  <div id="searchSummary" class="shell" hidden>
+    <strong></strong><span></span>
+    <button type="button" class="xpSwitch" id="editDiscovery">← ${pick('Editar búsqueda','Edit search')}</button>
+    <button type="button" class="textBtn" data-do="all">${pick('Limpiar','Clear')}</button>
+  </div>
   <section id="map" aria-labelledby="resultTitle"></section>`;
 }
 // Malla paramétrica estática. Se redibuja sólo al cambiar el tamaño.
@@ -79,21 +91,52 @@ function roleCard(r,list=false){
   </article>`;
 }
 // Se reutilizan las mismas fichas y el mismo conjunto de resultados en ambas vistas.
+function syncDiscoveryView(){
+ const bar=$('searchSummary');
+ if(!bar)return;
+ const intro=$('query').closest('.intro'),a=currentAdvice();
+ const compact=!!(connectedEdition&&a&&!a.editing);
+ bar.hidden=!compact;
+ if(intro.hidden!==compact){
+  intro.hidden=compact;
+  if(!compact)drawWaves();
+ }
+ if(!compact)return;
+ bar.querySelector('strong').textContent=state.query;
+ bar.querySelector('span').textContent=['region','workMode'].map(id=>$(id)?.selectedOptions[0]?.textContent).filter(Boolean).join(' · ');
+ $('editDiscovery').onclick=()=>{
+  a.editing=true;
+  syncDiscoveryView();
+  window.scrollTo({top:0,behavior:'instant'});
+  $('query').focus({preventScroll:true});
+  $('query').select();
+ };
+}
 function drawMap(){
+  syncDiscoveryView();
   const query=state.query;
-  const matches=query?(aiMatches().length?aiMatches():buscarTarea(query)).map(m=>role(m.id)):focusRoles();
-  const isTree=state.view==='tree';
+  const filtered=connectedEdition&&!!(state.region||state.workMode);
+  const matches=filtered?[]:query?(aiMatches().length?aiMatches():buscarTarea(query)).map(m=>role(m.id)):focusRoles();
+  const isTree=state.view!=='list';
   const groups=[...new Set(matches.map(r=>r.group))].map(i=>({i,items:matches.filter(r=>r.group===i)})).filter(g=>g.items.length);
   const live=currentAdvice()?.tree;
-  const title=live?live.rows.length+pick(' puestos con aviso',' roles with postings'):!query?tr("Mapa de roles"):!matches.length?tr("Sin coincidencias"):matches.length===1?tr("Un rol para explorar"):matches.length+` ${tr("roles para explorar")}`;
+  const title=live&&currentAdvice()?.titlesOnly?live.rows.filter(r=>r.keywordMatch==='title').length+pick(' de ',' of ')+live.rows.length+pick(' avisos · Solo títulos',' listings · Titles only')
+    :!live&&currentAdvice()?.status==='busy'?pick('Buscando coincidencias…','Searching for matches…')
+    :!live&&currentAdvice()?.status==='paused'?pick('Búsqueda en pausa','Search paused')
+    :live?live.rows.length+pick(' avisos encontrados',' listings found'):!query?tr("Mapa de roles"):!matches.length?tr("Sin coincidencias"):matches.length===1?tr("Un rol para explorar"):matches.length+` ${tr("roles para explorar")}`;
   const top=`<div class="mapBar">
       <div class="mapTitle"><h2 id="resultTitle" tabindex="-1">${title}</h2><button class="round muted" data-do="help" id="mapInfo" aria-label="${tr("Cómo leer el mapa")}">${icon('info',17)}</button></div>
       <div class="mapActions">
-      ${regionPicker()}
-      <div class="switch" role="group" aria-label="${tr("Cambiar vista")}">${['tree','list'].map(key=>`<button data-do="view" id="${key}" data-id="${key}" aria-pressed="${state.view===key}">${icon(key,17)}${key==='tree'?tr("Árbol"):tr("Lista")}</button>`).join('')}</div>
+      ${connectedEdition?"":regionPicker()}
+      <div class="switch" role="group" aria-label="${tr("Cambiar vista")}">${(live?['tree','compactTree','list']:['tree','list']).map(key=>`<button data-do="view" id="${key}" data-id="${key}" aria-pressed="${(live?state.view:isTree?'tree':'list')===key}">${key==='compactTree'?pick('Árbol contraído','Compact tree'):icon(key,17)}${key==='compactTree'?'':key==='tree'?tr("Árbol"):tr("Lista")}</button>`).join('')}</div>
       </div></div>`;
   if(live){$('map').innerHTML=`<div class="shell">${top}${liveTree(live)}</div>`;return}
-  if(currentAdvice()?.status==='busy'){$('map').innerHTML=`<div class="shell">${top}${advicePanel()}</div>`;return}
+  if(currentAdvice()&&currentAdvice().status!=='empty'){$('map').innerHTML=`<div class="shell">${top}${advicePanel()}</div>`;return}
+  if(filtered||currentAdvice()?.status==="empty"&&currentAdvice()?.coverage){
+    const status=currentAdvice()?.status;
+    const msg=status?adviceMessage(status):pick('Ingresá un puesto y pulsá Descubrir para aplicar los filtros.','Enter a role and select Discover to apply filters.');
+    $('map').innerHTML='<div class="shell"><div class="empty"><h3 id="resultTitle" tabindex="-1">'+html(msg)+'</h3>'+coverageInfo(currentAdvice()?.coverage)+'<button type="button" class="textBtn" data-do="all">'+pick('Restablecer búsqueda','Reset search')+'</button></div></div>';return;
+  }
   if(currentAdvice()?.status==='empty'&&!matches.length){
     $('map').innerHTML=`<div class="shell">${top}<div class="empty"><h3>${pick('Sin avisos comprobados para este objetivo','No verified postings for this goal')}</h3><p>${pick('La cobertura de las bolsas es parcial. Probá otro título o región.','Job board coverage is partial. Try a different title or region.')}</p><button class="secondary" data-do="all">${pick('Ver catálogo local','Show local catalog')}</button></div></div>`;return;
   }

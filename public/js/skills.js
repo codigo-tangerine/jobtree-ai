@@ -15,9 +15,9 @@ function profileSkillLabel(key){
   return pick(name,profileEnglishSkills[key]||name);
 }
 function profileSummary(){
- const best=learning.known.length?relatedRoles().slice(0,3):[];
- return `<div class="myProfile"><button type="button" class="textBtn" id="profileEntry" data-do="profile">${icon('people',17)} ${connectedEdition?pick('Mi perfil · PDF de LinkedIn','My profile · LinkedIn PDF'):pick('Mi experiencia','My experience')}</button>
- ${learning.known.length?`<span>${learning.known.length} ${learning.known.length===1?pick('tema confirmado · Rutas afines','confirmed skill · Related paths'):pick('temas confirmados · Rutas afines','confirmed skills · Related paths')}</span>${best.map(({r,n})=>`<button type="button" class="textBtn" data-do="route" data-id="${r.id}">${r.title} (${n})</button>`).join('')}`:''}</div>`;
+ const best=learning.known.length&&!careerOptions(learning.known).length?relatedRoles().slice(0,3):[];
+ return `<div class="myProfile">${learning.coach?.goal?`<span>${pick('Meta','Goal')} · ${html(learning.coach.goal)}${learning.coach.custom?' → '+html(learning.coach.custom):''}</span>`:''}<button type="button" class="textBtn" id="profileEntry" data-do="profile">${icon('people',17)} ${connectedEdition?pick('Mi perfil · PDF de LinkedIn','My profile · LinkedIn PDF'):pick('Mi experiencia','My experience')}</button>
+ ${learning.known.length?`<span>${learning.known.length} ${learning.known.length===1?pick('tema confirmado','confirmed skill'):pick('temas confirmados','confirmed skills')}</span>${best.map(({r,n})=>`<button type="button" class="textBtn" data-do="route" data-id="${r.id}">${r.title} (${n})</button>`).join('')}`:''}</div>`;
 }
 function skillMatch(r){
  const done=baseRoute(r.id).done;

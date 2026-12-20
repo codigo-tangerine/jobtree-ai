@@ -1,0 +1,1 @@
+PROBAR-VENTAS.bat mantiene el guardado local, sin claves. Para activar ASI:One solo en este ordenador, el proceso que lo inicia debe recibir ASI_JOBTREE y JOBTREE_NPC_ASI_ONE=1. No pegues claves en el navegador ni en archivos que se publiquen. Si falta la clave o el proveedor no responde, sigue el chat local. Pruebas: node PROBAR-ASI.mjs y node PROBAR-GUARDADO.mjs.

@@ -13,7 +13,7 @@ function validDate(s){
   return typeof s==='string' && /^20\d\d-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&shiftDate(s,0)===s;
 }
 function dateLabel(iso){
-  return new Date(iso+'T00:00:00Z').toLocaleDateString('es-AR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  return new Date(iso+'T00:00:00Z').toLocaleDateString(language==='en'?'en-US':'es-AR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 }
 const numOk=(n,max,min=0)=>Number.isInteger(n)&&n>=min&&n<=max;
 const validKeys=(a,obj)=>Array.isArray(a)?[...new Set(a.filter(k=>typeof k==='string'&&Object.hasOwn(obj,k)))]:[];
@@ -21,6 +21,7 @@ function loadTraining(data={}){
   const p={target:'pm',work:{},specific:{},known:[],held:[],degree:'',months:null,training:0,
     weekly:5,start:comingMonday(),budget:null,chosen:{},review:{},price:{},tuition:{}};
   if(!data||typeof data!=='object')return p;
+  p.coach=coachState(data.coach);
   if(typeof data.target==='string'&&Object.hasOwn(tracks,data.target))p.target=data.target;
   for(const k of Object.keys(workFields))if(numOk(data.work?.[k],840))p.work[k]=data.work[k];
   for(const [key,n] of Object.entries(data.specific||{}))if(/^\d{1,16}$/.test(key)&&numOk(n,840))p.specific[key]=n;
@@ -82,15 +83,15 @@ function pmStatus(k,p=learning){
   if(k==='pmp'){
     const remaining=capm?0:Math.max(0,35-p.training);
     const gap=required&&p.months!==null?Math.max(0,required-p.months):null;
-    let note=p.degree==='tertiary'?'Confirmá con PMI qué equivalencia reconoce para tu título antes de calcular los meses.':gap===null?'Completá tu nivel educativo y meses de dirección en Mi experiencia.':gap?
-      'Te faltarían '+gap+' meses de dirección para el mínimo de '+required+'.':'Alcanzás el mínimo de '+required+' meses declarado para tu nivel.';
-    if(remaining)note+=' Faltarían '+remaining+' h de formación elegible.';
-    else note+=capm?' Declaraste CAPM vigente.':' Declaraste al menos 35 h de formación elegible.';
+    let note=p.degree==='tertiary'?pick('Confirmá con PMI qué equivalencia reconoce para tu título antes de calcular los meses.','Check your degree equivalency with PMI before counting months.'):gap===null?pick('Completá tu nivel educativo y meses de dirección en Mi experiencia.','Enter your education and months of project leadership in My experience.'):gap?
+      pick('Te faltarían ','You need ')+gap+pick(' meses de dirección para el mínimo de ',' more months of leadership to reach the minimum of ')+required+'.':pick('Alcanzás el mínimo de ','You meet the minimum of ')+required+pick(' meses declarado para tu nivel.',' months for your education level.');
+    if(remaining)note+=pick(' Faltarían ',' You need another ')+remaining+pick(' h de formación elegible.',' hours of eligible training.');
+    else note+=capm?pick(' Declaraste CAPM vigente.',' You reported a current CAPM.'):pick(' Declaraste al menos 35 h de formación elegible.',' You reported at least 35 hours of eligible training.');
     return {remaining,gap,note};
   }
   if(k==='capm'){
     const remaining=Math.max(0,23-p.training);
-    return {remaining,note:(remaining?'Faltarían '+remaining+' h de formación elegible.':'Declaraste las 23 h o más de formación elegible.')+' Comprobá también edad y estudios.'};
+    return {remaining,note:(remaining?pick('Faltarían ','You need another ')+remaining+pick(' h de formación elegible.',' hours of eligible training.'):pick('Declaraste las 23 h o más de formación elegible.','You reported at least 23 hours of eligible training.'))+pick(' Comprobá también edad y estudios.',' Check age and education requirements too.')};
   }
   return {remaining:0,note:''};
 }
@@ -112,12 +113,12 @@ function buildTraining(id,p=learning){
   const course=key==='csm'?16:needed;
   const tuition=needed?p.tuition[key]??null:0;
   const tasks=pending.map(k=>{
-    const l=lessons[k];
+    const l=courseCopy(k);
     return {kind:'Estudio gratuito',title:l.name,hours:l.hours,goal:l.goal,url:l.url,provider:l.issuer,note:l.note};
   });
-  tasks.push({kind:'Práctica',title:'Proyecto de muestra',hours:practice,goal:trainingRole(id).practice,url:'',provider:'JobTree',note:'Datos ficticios · '+practiceFile(trainingRole(id))+'.csv'});
-  if(course)tasks.push({kind:'Formación formal',title:'Curso para '+exam.code,hours:course,goal:key==='csm'?'Reservá un curso autorizado. Confirmá el horario real con quien lo dicta.':'Verificá que el proveedor acredite las horas ante PMI.',url:formalCourse[key]?.url||exam.url,provider:exam.issuer,note:key==='csm'?'Reserva orientativa. Precio incluido en la cotización de CSM.':tuition===null?'Costo pendiente de cotizar por separado.':'Importe cargado manualmente, contabilizado una vez.'});
-  if(exam)tasks.push({kind:'Repaso',title:'Preparar '+exam.code,hours:review,goal:'Revisá el temario y practicá las áreas pendientes antes de rendir.',url:exam.url,provider:exam.issuer,note:'Repaso personal estimado. No acredita horas formales.'});
+  tasks.push({kind:'Práctica',title:'Proyecto de muestra',hours:practice,goal:trainingRole(id).practice,url:'',provider:'JobTree',note:pick('Datos ficticios · ','Sample data · ')+practiceFile(trainingRole(id))+'.csv'});
+  if(course)tasks.push({kind:'Formación formal',title:'Curso para '+exam.code,hours:course,goal:key==='csm'?pick('Reservá un curso autorizado. Confirmá el horario real con quien lo dicta.','Book an authorized course and confirm the schedule with the provider.'):pick('Verificá que el proveedor acredite las horas ante PMI.','Check that the provider documents eligible PMI hours.'),url:formalCourse[key]?.url||exam.url,provider:exam.issuer,note:key==='csm'?pick('Reserva orientativa. Precio incluido en la cotización de CSM.','Estimated time. Price included in the CSM quote.'):tuition===null?pick('Costo pendiente de cotizar por separado.','Separate quote pending.'):pick('Importe cargado manualmente, contabilizado una vez.','Manually entered cost, counted once.')});
+  if(exam)tasks.push({kind:'Repaso',title:'Preparar '+exam.code,hours:review,goal:pick('Revisá el temario y practicá las áreas pendientes antes de rendir.','Review the syllabus and practice remaining topics before the exam.'),url:exam.url,provider:exam.issuer,note:pick('Repaso personal estimado. No acredita horas formales.','Estimated self-study time. Does not count as formal training.')});
   const weeks=[];
   let total=0;
   for(const t of tasks){
@@ -134,7 +135,7 @@ function buildTraining(id,p=learning){
 }
 function csvPlan(id,p=learning){
   const m=buildTraining(id,p),e=m.exam;
-  const rows=[['Puesto','Semana','Inicio','Fin','Actividad','Recurso','Proveedor','Objetivo','Horas','Estudio USD','Certificación USD','Fuente','Notas','Estado']];
+  const rows=language==='en'?[['Role','Week','Start','End','Activity','Resource','Provider','Goal','Hours','Study USD','Certification USD','Source','Notes','Status']]:[['Puesto','Semana','Inicio','Fin','Actividad','Recurso','Proveedor','Objetivo','Horas','Estudio USD','Certificación USD','Fuente','Notas','Estado']];
   const name=trainingRole(id).title;
   let charged=false;
   for(const w of m.weeks)for(const item of w.items){
@@ -143,13 +144,13 @@ function csvPlan(id,p=learning){
     rows.push([name,w.number,w.start,w.end,item.kind,item.title,item.provider,item.goal,item.hours,payCourse?m.tuition??'A cotizar':0,0,item.url,item.note,'Pendiente']);
   }
   if(e)rows.push([name,'','','','Examen opcional',e.name,e.issuer,e.requirements,'',0,m.usd??'A cotizar',e.url,
-    [p.price[m.key]===undefined?e.price:'Importe cargado manualmente.',e.exam,e.delivery,e.validity,pmStatus(m.key,p).note].join(' '),'Verificar antes de pagar']);
-  return '\uFEFF'+rows.map(row=>row.map(val=>'"'+String(val).replaceAll('"','""')+'"').join(';')).join('\r\n')+'\r\n';
+    [p.price[m.key]===undefined?e.price:'Importe cargado manualmente.',e.exam,e.delivery,e.validity,pmStatus(m.key,p).note].map(studyText).join(' '),'Verificar antes de pagar']);
+  return '\uFEFF'+rows.map(row=>row.map(val=>'"'+String(studyText(val)).replaceAll('"','""')+'"').join(';')).join('\r\n')+'\r\n';
 }
 function downloadWeeks(){
   const id=learning.target;
   const link=document.createElement('a');
-  link.download='JobTree-'+id+'-semanas.csv';
+  link.download='JobTree-'+id+pick('-semanas.csv','-weeks.csv');
   link.href=URL.createObjectURL(new Blob([csvPlan(id)],{type:'text/csv;charset=utf-8'}));
   document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
@@ -176,4 +177,14 @@ function migrateProfile(){
   for(const [k,v] of Object.entries(values))localStorage.setItem(k,JSON.stringify(v));
   localStorage.setItem('jt-unified-1','1');
  }catch{}
+}
+
+
+// Only structured profile fields enter the local draft. Never store the conversation.
+function coachState(x={}){
+ const safe=s=>typeof s==='string'&&!/@|https?:|\d{7,}/i.test(s)?s.trim().slice(0,120):'';
+ return {goal:safe(x?.goal),next:safe(x?.next),custom:safe(x?.custom),
+  tools:validKeys(x?.tools,{Canva:1,Instagram:1,TikTok:1,WhatsApp:1,Excel:1}),
+  sales:numOk(x?.sales,600)?x.sales:null,social:numOk(x?.social,600)?x.social:null,
+  study:safe(x?.study),excel:['basic','practice','independent'].includes(x?.excel)?x.excel:''};
 }

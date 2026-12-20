@@ -1,0 +1,166 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luxor en JobTree World: del visor remoto a la auditoría del turno</title>
+<style>body{background:#140f19;color:#f4e7d5;max-width:760px;margin:auto;padding:32px 6vw 90px;font:18px/1.65 system-ui;overflow-wrap:anywhere}a,h3{color:#f7c885}h1,h2{font-family:Georgia,serif;line-height:1.1;color:#fff2ce}h1{font-size:clamp(2rem,5vw,3.6rem)}h2{margin-top:2em;border-top:1px solid #644736;padding-top:1em}table,pre{display:block;overflow:auto;font-size:15px;border-collapse:collapse}th,td{min-width:105px;padding:10px;border:1px solid #574036;text-align:left}th,blockquote{background:#302031}blockquote{margin:1em 0;padding:1px 18px;border-left:3px solid #ffc681}nav{display:flex;justify-content:space-between;gap:12px;font-size:15px}a{font-weight:700}</style>
+<nav id="inicio"><a href="../merryshipmas.html?lang=es#canales">← JobTree AI · MerryShipmas</a><a download href="Merry-Shipmas-JobTree-Luxor.md">Descargar .md</a></nav><main><h1 id="luxor-en-jobtree-world-del-visor-remoto-a-la-auditoria-del-turno">Luxor en JobTree World: del visor remoto a la auditoría del turno</h1>
+<p><strong>Merry Shipmas 2026 · Detrás de cámaras · Cristian Geerken</strong><br />
+<strong>Pruebas del 17 al 19 de diciembre de 2026.</strong> Así probamos Luxor en JobTree World: qué corrió dentro del sandbox, qué siguió haciendo el navegador y qué no llegamos a comprobar en la versión pública.</p>
+<h2 id="1-la-pregunta-con-la-que-arrancamos">1. La pregunta con la que arrancamos</h2>
+<p>No quería poner Luxor en un diagrama solo porque figuraba entre los power-ups. La pregunta era qué trabajo tenía sentido <strong>sacar de la web</strong> y mandar a una computadora Linux en la nube. Si el jugador elige una opción y JobTree guarda el resultado, un navegador y un servidor normal ya resuelven eso.</p>
+<p>Exploramos una empresa simulada con ausencias, feriados, trabajadores y decisiones de cobertura. También discutimos una máquina madre para no arrancar un Linux por persona, y la posibilidad de retomar o bifurcar una operación desde un punto común. Eso ayudó a pensar el producto; <strong>no quedó implementado</strong> como simulador de nóminas, sistema multiusuario ni prueba de bifurcación de Aurora.</p>
+<h2 id="2-primera-prueba-levantar-aurora-dentro-de-luxor">2. Primera prueba: levantar Aurora dentro de Luxor</h2>
+<p>Usé la CLI de Luxor desde WSL para trabajar con un sandbox de prueba de <strong>1 vCPU, 1 GiB de RAM y 5 GiB de disco</strong>, con límite de <strong>10 minutos de cómputo</strong> en esa configuración. Serví <code>aurora.html</code> en el Linux del sandbox y comprobé la integridad del archivo servido. El motor corrió, registró un conteo y obtuve una imagen PNG de la escena.</p>
+<p><strong>La imagen no resolvía la interacción.</strong> En nuestra prueba, el visor remoto tenía demasiada latencia para la navegación que pretendíamos y no llegué a verificar que reconociera los clics de forma usable. El entorno también tenía red restringida: no pude resolver o alcanzar Shelled desde esa máquina. Eso describe <strong>esa configuración y esa prueba</strong>, no una limitación universal del servicio. Luxor sí funcionó por separado; la conexión con Shelled no quedó demostrada.</p>
+<p>El cambio de criterio fue concreto: <strong>el jugador no iba a entrar a Ubuntu</strong>. Calle, oficina, cámara, controles y simulación iban a correr como páginas de JobTree World en el navegador. El sandbox podía hacer un trabajo puntual y devolver un archivo o un resultado. No había motivo para dejar una VM abierta por visitante ni para poner una llamada remota delante de cada interacción.</p>
+<h2 id="3-segunda-prueba-preparar-antes-cargar-cuando-haga-falta">3. Segunda prueba: preparar antes, cargar cuando haga falta</h2>
+<p>Dividimos Depósito en dos actos. El primero arranca con materiales que el navegador puede construir localmente. Para el segundo, preparé en Luxor un atlas con el piso y el metal, exportado como WebP sin pérdida y servido después como un archivo estático de JobTree.</p>
+<table>
+<thead>
+<tr>
+<th>Medición del atlas de piso y metal</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dimensiones</td>
+<td style="text-align: right;">576 × 384 px</td>
+</tr>
+<tr>
+<td>PNG equivalente</td>
+<td style="text-align: right;">217.412 bytes</td>
+</tr>
+<tr>
+<td>WebP sin pérdida usado</td>
+<td style="text-align: right;">137.610 bytes</td>
+</tr>
+<tr>
+<td>Reducción del tamaño del archivo</td>
+<td style="text-align: right;">79.802 bytes, aproximadamente <strong>36,7 %</strong></td>
+</tr>
+<tr>
+<td>Comparación de imagen</td>
+<td style="text-align: right;">Igualdad de píxeles verificada</td>
+</tr>
+</tbody>
+</table>
+<p>El artefacto es <code>luxor-floor-metal.bd90dce8.webp</code>. Al entrar al turno, el navegador inicia su carga sin bloquear el juego. En Acto 2 lo aplica si está disponible; si no, conserva los materiales procedurales. Verifiqué la obtención del recurso desde el inicio y probé la aplicación de texturas en un entorno aislado. <strong>No medí una mejora de segundos de carga en una partida completa con caché fría.</strong></p>
+<p>También probé el empaquetado previo para otras áreas. En el corte de código que revisé:</p>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Aporte previo de Luxor</th>
+<th>Qué sigue haciendo JobTree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventas</td>
+<td>El CSS vigente en ese corte coincidía con el paquete gzip preparado antes. El JS vigente ya no coincidía con el paquete histórico.</td>
+<td>La precarga la solicita el navegador. El servidor Node genera la compresión del JS nuevo en local. La escena no depende de una VM activa.</td>
+</tr>
+<tr>
+<td>Entrevista</td>
+<td>El gzip de la malla compartida de Batán coincidía con el archivo comprobado. La versión vigente del módulo de la oficina no coincidía con la preparación anterior.</td>
+<td>Al registrarse con Lucía, el navegador prepara la oficina y el personaje durante el recorrido. La geometría se construye localmente.</td>
+</tr>
+<tr>
+<td>Depósito</td>
+<td>Atlas WebP de piso y metal para Acto 2 preparado antes de jugar.</td>
+<td>El navegador descarga, ajusta y aplica el recurso; conserva los materiales locales si no llega.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lo que esto demuestra:</strong> que un activo se haya generado o comprimido en Luxor no significa que Luxor sirva la página, cargue el mapa durante esa partida o dibuje la escena. Tampoco equivale a una mejora de rendimiento medida.</p>
+<h2 id="4-tercera-prueba-que-luxor-haga-una-comprobacion-al-cierre">4. Tercera prueba: que Luxor haga una comprobación al cierre</h2>
+<p>El caso más claro fue una <strong>conciliación opcional</strong> al terminar el segundo acto del depósito. JobTree mueve la cinta y decide localmente qué pasa en el juego. La auditoría remota compara resultados; no puede autorizar una carga ni reescribir el puntaje.</p>
+<p>Flujo de la copia local de demostración:</p>
+<ol>
+<li>La pantalla de cierre ofrece <strong>Conciliar con Luxor</strong> cuando se usa el lanzador que habilita esa función.</li>
+<li>La app envía cinco registros ficticios a <code>POST /api/luxor/dispatch</code>: lote, destino esperado, llegada confirmada y conteo de desvíos. No envía CV, alias, chat ni datos comerciales reales.</li>
+<li>Node valida la solicitud y usa WSL y la CLI para reanudar el sandbox de prueba.</li>
+<li>Dentro de Linux se ejecuta un script Python acotado: compara destino esperado y llegada, distingue lo conciliado de lo pendiente y cuenta los desvíos.</li>
+<li>El servicio valida el resultado obtenido por la salida del comando y lo devuelve con origen Luxor. En el cierre del proceso intenta pausar la máquina y comprobar su estado. Si la llamada no devuelve un informe válido, no simula que la conciliación se hizo.</li>
+</ol>
+<h3 id="resultado-que-si-vi-en-la-prueba">Resultado que sí vi en la prueba</h3>
+<p>Probamos la conexión desde la API local hasta un <strong>sandbox real de Luxor</strong>, con un manifiesto sintético. La respuesta fue:</p>
+<table>
+<thead>
+<tr>
+<th>Observación</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lotes evaluados</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>Conciliados</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>Sin llegada confirmada</td>
+<td><strong>Lote 63</strong></td>
+</tr>
+<tr>
+<td>Desvíos registrados</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>Estado del sandbox al finalizar</td>
+<td><strong>Pausa confirmada</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Los desvíos son eventos o intentos registrados, no un conteo adicional de lotes rechazados. La prueba demuestra el trayecto <strong>API local → CLI → sandbox → API local</strong>. <strong>No</strong> demuestra que se haya jugado el Acto 2 completo hasta pulsar el botón en la interfaz final, ni que Vercel ejecute la auditoría.</p>
+<h2 id="5-que-permite-comprobar-cada-pieza">5. Qué permite comprobar cada pieza</h2>
+<p>Estos puntos corresponden a la copia local de demostración, no al sitio publicado:</p>
+<table>
+<thead>
+<tr>
+<th>Archivo o punto de entrada</th>
+<th>Para qué sirve como evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server/luxor-bake-floor-metal.py</code></td>
+<td>Generador del atlas de piso y metal.</td>
+</tr>
+<tr>
+<td><code>public/world/predio/deposito/luxor-textures.mjs</code> y <code>game.js</code></td>
+<td>Descarga del activo, aplicación al Acto 2 y alternativa local. Las marcas de diagnóstico distinguen la solicitud de la aplicación.</td>
+</tr>
+<tr>
+<td><code>server/luxor-sales/manifest.json</code> y <code>server/luxor-interview/manifest.json</code></td>
+<td>Identidad de los paquetes previos; no asumir vigencia sin comparar con los archivos actuales.</td>
+</tr>
+<tr>
+<td><code>server/world-preview.mjs</code></td>
+<td>Qué archivo se sirve, qué paquete se valida y dónde queda montado el servicio local.</td>
+</tr>
+<tr>
+<td><code>server/luxor-audit.mjs</code></td>
+<td>Contrato de cinco lotes, validación, ejecución vía CLI, salida del sandbox y pausa.</td>
+</tr>
+<tr>
+<td><code>GET /api/luxor/dispatch/status</code> y <code>POST /api/luxor/dispatch</code></td>
+<td>Estado de configuración y solicitud de conciliación. El estado habilitado, solo, no prueba que se haya corrido una auditoría.</td>
+</tr>
+<tr>
+<td><code>PROBAR-LUXOR-CIERRE.bat</code></td>
+<td>Arranque optativo para la demostración local, normalmente en el puerto 4291. No es el lanzador común <code>PROBAR-V5.bat</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-que-no-le-atribuiria-a-luxor">6. Qué no le atribuiría a Luxor</h2>
+<ul>
+<li>No renderiza en vivo la calle, la entrevista, la sala de ventas ni el depósito.</li>
+<li>No controla el fichaje, la cinta, los brazos del personaje, la autorización de las cajas ni la nota del turno. Esas ideas se discutieron; no describen el código probado.</li>
+<li>No se verificó que se conecte con Shelled, ni que gestione los chats de Batán. Los diálogos con IA tienen otra integración.</li>
+<li>No se concluyó que sea imposible interactuar con 3D remoto en cualquier sandbox; el visor no sirvió para <strong>nuestro</strong> recorrido en las condiciones ensayadas.</li>
+<li>No hay un costo real por usuario o por turno medido, ni una garantía de latencia. Las estimaciones de máquina encendida orientaron la decisión de evitar una VM por persona, no son una factura.</li>
+</ul>
+<h2 id="7-con-que-me-quede">7. Con qué me quedé</h2>
+<p><strong>La web simula el turno; Luxor comprueba el resultado.</strong> Antes de jugar también puede preparar un recurso que la web sirva después. Son dos trabajos distintos y vale la pena mostrarlos por separado.</p></main><a href="#inicio">Volver arriba ↑</a></html>

@@ -1,0 +1,552 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What I learned testing Shelled AI with JobTree</title>
+<style>body{background:#140f19;color:#f4e7d5;max-width:760px;margin:auto;padding:32px 6vw 90px;font:18px/1.65 system-ui;overflow-wrap:anywhere}a,h3{color:#f7c885}h1,h2{font-family:Georgia,serif;line-height:1.1;color:#fff2ce}h1{font-size:clamp(2rem,5vw,3.6rem)}h2{margin-top:2em;border-top:1px solid #644736;padding-top:1em}table,pre{display:block;overflow:auto;font-size:15px;border-collapse:collapse}th,td{min-width:105px;padding:10px;border:1px solid #574036;text-align:left}th,blockquote{background:#302031}blockquote{margin:1em 0;padding:1px 18px;border-left:3px solid #ffc681}nav{display:flex;justify-content:space-between;gap:12px;font-size:15px}a{font-weight:700}</style>
+<nav id="inicio"><a href="../merryshipmas.html?lang=en#canales">← JobTree AI · MerryShipmas</a><a download href="Merry-Shipmas-JobTree-Shelled-AI.en.md">Download .md</a></nav><main><h1 id="what-i-learned-testing-shelled-ai-with-jobtree">What I learned testing Shelled AI with JobTree</h1>
+<p><strong>Merry Shipmas 2026 · Behind the scenes · Cristian Geerken</strong><br />
+<strong>Tests conducted December 17–18, 2026.</strong></p>
+<h2 id="1-how-it-started">1. How it started</h2>
+<p>I wanted to find out what a platform for coordinating agents could bring to JobTree AI beyond what I already got from a coding assistant.</p>
+<p>I was exploring how to turn JobTree World into a virtual company where workers, supervisors and operational systems could create realistic situations on the job.</p>
+<p>I had several ideas in mind.</p>
+<ul>
+<li>Simulate productivity and absenteeism.</li>
+<li>Plan staffing.</li>
+<li>Make operational decisions that have consequences.</li>
+<li>Assess professional skills.</li>
+<li>Integrate information JobTree AI had already processed.</li>
+<li>Explore how Shelled and Luxor might complement each other.</li>
+</ul>
+<p>The underlying question was whether Shelled offered a distinct advantage over building the same systems with conventional coding assistants.</p>
+<hr />
+<h2 id="2-timeline-of-the-experiment">2. Timeline of the experiment</h2>
+<h3 id="stage-one-a-company-run-by-agents">Stage one — A company run by agents</h3>
+<p><strong>Experiment: Aurora Logistics.</strong></p>
+<p>I asked for a fictional company with ten employees, three absences, 230 orders to fulfill and restrictions on overtime.</p>
+<p>Shelled had to coordinate three specialists.</p>
+<ul>
+<li>An operations supervisor.</li>
+<li>A financial analyst.</li>
+<li>An operations auditor.</li>
+</ul>
+<p>Each agent had to produce independent deliverables in Markdown and JSON. A lead agent would consolidate them.</p>
+<p><strong>Result.</strong> The logs showed files for Operations and Finance, but the audit and consolidated report remained incomplete. We couldn’t establish whether anyone had verified the contents of the deliverables.</p>
+<p>I asked Shelled to resume from the last checkpoint and preserve the existing work. Recovery still left the outstanding tasks unfinished.</p>
+<p>This was the first sign that planning a team of agents and getting that team to finish its work were two different challenges.</p>
+<hr />
+<h3 id="stage-two-jobtree-skill-lab">Stage two — JobTree Skill Lab</h3>
+<p><strong>Case 01: assisted development and orchestration.</strong></p>
+<p>I put the multi-agent business simulation on hold and focused on building a professional assessment add-on for JobTree AI.</p>
+<p>I wanted to create experiences for data analysts, operations supervisors and project managers.</p>
+<p>We tried several model configurations, including GPT-5.5 Pro and Claude Opus for reasoning.</p>
+<p>Shelled changed the code and its verifier spotted a specific mobile layout issue. The interface was 742 pixels wide on a 390-pixel screen.</p>
+<p>That diagnosis gave us concrete evidence, although it didn’t establish whether the prototype met every requirement.</p>
+<p>Other attempts produced errors such as this one.</p>
+<blockquote>
+<p>Cloud run was not found.</p>
+</blockquote>
+<p>We also triggered recovery through SUPERLOOPER without reaching a verifiable finish.</p>
+<p><strong>Change of strategy.</strong> Reduce the product’s reliance on agents at runtime and use Shelled to build a standalone computational engine.</p>
+<hr />
+<h3 id="stage-three-an-add-on-that-reasons-through-rules">Stage three — An add-on that reasons through rules</h3>
+<p><strong>Case 02: Autonomous Skill Lab.</strong></p>
+<p>I described the experience more precisely.</p>
+<blockquote>
+<p>“In simple terms, the user sees two or three buttons. The system has thousands of settings so those few steps can deliver big results.”</p>
+</blockquote>
+<p><em>The Spanish report preserves the original wording. Quotes here are translated.</em></p>
+<p>The idea was to use structured data from JobTree AI to generate personalized assessments through several mechanisms.</p>
+<ul>
+<li>Skill graphs.</li>
+<li>Mathematical rules.</li>
+<li>Adaptive difficulty.</li>
+<li>Confidence estimates.</li>
+<li>Procedural generation.</li>
+<li>Two-way JSON contracts.</li>
+</ul>
+<p>The engine would run without agents or language models.</p>
+<p><strong>This was one of our first major functional breakthroughs.</strong></p>
+<p>I worked through an assessment, completed fifteen challenges and received JSON containing skills, scores, learning priorities and evidence of professional ability.</p>
+<p>I deliberately entered irrelevant answers to test the validation process.</p>
+<p>Here’s one of them.</p>
+<blockquote>
+<p>“I don’t know what to put here yet, but let’s say I put this just to put something.”</p>
+</blockquote>
+<p>The system recorded the following results.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Job readiness</td>
+<td style="text-align: right;">39/100</td>
+</tr>
+<tr>
+<td>Confidence in the evidence</td>
+<td style="text-align: right;">63/100</td>
+</tr>
+<tr>
+<td>Skills labeled as demonstrated</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Challenges recorded</td>
+<td style="text-align: right;">15</td>
+</tr>
+</tbody>
+</table>
+<p>The engine worked and I could reproduce parts of the experience. Yet it still counted nonsense answers as evidence of demonstrated skills. Nobody should treat that label as a valid professional credential.</p>
+<p>That was an important discovery. <strong>An assessment can produce mathematical results and well-structured JSON while drawing unreliable conclusions about someone’s professional abilities.</strong></p>
+<hr />
+<h3 id="stage-four-turning-an-assessment-into-an-experience">Stage four — Turning an assessment into an experience</h3>
+<p><strong>Case 03: Skill Lab Immersive.</strong></p>
+<p>The previous prototype still didn’t feel like part of JobTree AI.</p>
+<p>I wanted the user to enter an office as a new hire, interact with monitors, documents and supervisors, and discover information about the company by exploring the environment.</p>
+<p>I asked Shelled to build a cinematic 2.5D experience.</p>
+<p>The logs showed changes to two files.</p>
+<ul>
+<li><code>App.jsx</code></li>
+<li><code>App.css</code></li>
+</ul>
+<p>Both passed the recorded syntax check.</p>
+<p>Interactive verification remained incomplete. The built-in browser selected actions it couldn’t perform and failed to establish whether the experience met its goals.</p>
+<p>I asked for an inspection of the existing code without rebuilding the application. The run returned <code>Cloud run was not found</code> again.</p>
+<p>I closed the case and kept what we’d achieved.</p>
+<p><strong>Lesson.</strong> A verifier failure doesn’t necessarily mean the application has a defect. It also leaves the requested experience unverified.</p>
+<hr />
+<h3 id="stage-five-telling-a-story-inside-a-company">Stage five — Telling a story inside a company</h3>
+<p><strong>Case 04: JobTree Skill Lab — First Day.</strong></p>
+<p>The next attempt aimed higher on storytelling.</p>
+<p>I wanted the player to walk through each part of a first day at work.</p>
+<ul>
+<li>Building entrance.</li>
+<li>Reception.</li>
+<li>Elevator.</li>
+<li>Hallways.</li>
+<li>Offices.</li>
+<li>Workstation.</li>
+<li>Final meeting.</li>
+</ul>
+<p>Employees needed natural movements, routines and interactions. The professional assessment would stay invisible during play.</p>
+<p>Here’s how I put it.</p>
+<blockquote>
+<p>“I want a story to unfold as you walk through the offices, instead of the character standing stiff like a doll.”</p>
+</blockquote>
+<p>We recorded eight runs. Seven failed and one was partial.</p>
+<p>The last run saved changes but ended with an unverified preview.</p>
+<p>We have no final experience demonstrating the requested story, animations or full walkthrough.</p>
+<hr />
+<h3 id="stage-six-recreating-our-own-3d-experience">Stage six — Recreating our own 3D experience</h3>
+<p><strong>Case 05: JobTree World — Last Shift (Último Turno).</strong></p>
+<p>I already had my own 3D experience. I wanted to see how close Shelled could get through instructions alone.</p>
+<p>The first obstacle was the Prompt Wizard limit.</p>
+<blockquote>
+<p>Text request exceeds its reserved input budget.</p>
+</blockquote>
+<p>After I shortened the prompt, Shelled started development but hit a runtime error.</p>
+<p><code>Uncaught ReferenceError: THREE is not defined</code></p>
+<p>We couldn’t demonstrate that the 3D warehouse loaded successfully.</p>
+<p>Numerous recovery and repair attempts followed.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recorded tokens</td>
+<td style="text-align: right;"><strong>852,977</strong> — the highest usage across all eight cases.</td>
+</tr>
+<tr>
+<td>Recorded runs</td>
+<td style="text-align: right;"><strong>11</strong> — none marked complete.</td>
+</tr>
+</tbody>
+</table>
+<p>This case made me rethink the strategy.</p>
+<p>I stopped repeating the task Shelled was struggling with most and started looking for the kind of development where it could excel.</p>
+<hr />
+<h3 id="stage-seven-playing-to-its-strengths">Stage seven — Playing to its strengths</h3>
+<p><strong>Case 06: JobTree Operations Lab.</strong></p>
+<p>I switched from cinematic 3D to a React business simulation focused on computational logic, operational decisions and visual indicators.</p>
+<p>The player would supervise a distribution center, assign staff, manage overtime and evaluate the effects on productivity, profitability, fatigue and service.</p>
+<p><strong>This was one of the most promising working prototypes.</strong></p>
+<p>Shelled produced four recorded files.</p>
+<ul>
+<li><code>App.jsx</code></li>
+<li><code>App.css</code></li>
+<li><code>simulation.mjs</code></li>
+<li><code>tests.mjs</code></li>
+</ul>
+<p>The built-in browser ran a plan, advanced to the next round and displayed a partial report.</p>
+<table>
+<thead>
+<tr>
+<th>Observed result</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First decision</td>
+<td style="text-align: right;">78/100</td>
+</tr>
+<tr>
+<td>Reported service level</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Reported satisfaction</td>
+<td style="text-align: right;">97.6%</td>
+</tr>
+<tr>
+<td>Reported quality</td>
+<td style="text-align: right;">91.3%</td>
+</tr>
+<tr>
+<td>Performance after two decisions</td>
+<td style="text-align: right;">76/100</td>
+</tr>
+</tbody>
+</table>
+<p>A mobile run also showed no runtime errors or horizontal overflow in the final view inspected.</p>
+<p>Reviewing the code revealed several limitations.</p>
+<ul>
+<li>A priority multiplier could artificially inflate service levels.</li>
+<li>The scenario feasibility test didn’t establish whether any strategy could meet the objectives.</li>
+<li>Some metrics needed stronger grounding in actual operations.</li>
+<li>The records didn’t show that all requested tests had passed.</li>
+</ul>
+<p>Shelled had built an interactive simulation with internal logic. The business rules still needed validation.</p>
+<hr />
+<h3 id="stage-eight-testing-business-software">Stage eight — Testing business software</h3>
+<p><strong>Case 07: JobTree WMS — Operational Workspace.</strong></p>
+<p>I returned to areas where Shelled might have an advantage, especially CRM, ERP and warehouse management systems.</p>
+<p>I requested six connected modules.</p>
+<ol>
+<li>Receiving.</li>
+<li>Quality control.</li>
+<li>Inventory.</li>
+<li>Picking.</li>
+<li>Dispatch.</li>
+<li>Supervision.</li>
+</ol>
+<p>The interfaces looked consistent but reminded me of applications earlier AI tools could already build.</p>
+<p>My reaction was simple.</p>
+<blockquote>
+<p>“Hmm… we could already do this with AI years ago.”</p>
+</blockquote>
+<p>I was questioning what set the platform apart as well as how the interface looked.</p>
+<p>I spotted specific inventory issues and asked for another pass on the same project.</p>
+<ul>
+<li>Available inventory should have been 1,100 units instead of 1,550.</li>
+<li>A partial shipment should leave the remaining approved stock available.</li>
+<li>Batches on hold needed reinspection procedures.</li>
+<li>Metrics should reflect actual operational state.</li>
+</ul>
+<p>The revision made partial changes. We couldn’t verify the complete workflow.</p>
+<p><strong>Known cumulative usage:</strong> 157,679 tokens.</p>
+<hr />
+<h3 id="stage-nine-the-most-unexpected-experiment">Stage nine — The most unexpected experiment</h3>
+<p><strong>Case 08: multimedia generation.</strong></p>
+<p>After researching the platform’s image and multimedia capabilities, I tried something extremely simple.</p>
+<p>Here’s the full prompt, translated from Spanish.</p>
+<blockquote>
+<p>“Create an image.”</p>
+</blockquote>
+<p>Shelled made changes to a React application. I couldn’t verify delivery of a standalone image.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Words in the original prompt</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Tokens consumed</td>
+<td style="text-align: right;">81,474</td>
+</tr>
+<tr>
+<td>Model calls</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Recorded time</td>
+<td style="text-align: right;">4 min 34 s</td>
+</tr>
+<tr>
+<td>Files modified</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Result</td>
+<td style="text-align: right;">Unverified preview</td>
+</tr>
+</tbody>
+</table>
+<p>I summed it up like this.</p>
+<blockquote>
+<p>“Want a laugh?”</p>
+</blockquote>
+<p>We filed it as a technical blooper. It also raised serious questions about interpreting intent, selecting tools and using compute efficiently.</p>
+<p>The test left Shelled’s native multimedia capabilities open. We couldn’t establish that the configuration we tried used them correctly.</p>
+<hr />
+<h2 id="3-three-moments-worth-telling">3. Three moments worth telling</h2>
+<h3 id="moment-1-when-fifteen-nonsense-answers-turned-into-professional-skills">Moment 1 — When fifteen nonsense answers turned into professional skills</h3>
+<p>I was testing whether the prototype could tell a valid answer from nonsense. Passing the assessment was beside the point.</p>
+<p>Getting a structured report after entering irrelevant text exposed a limitation that a conventional demo might have missed.</p>
+<p><strong>What I learned.</strong> A polished report has little value if it can’t distinguish a valid answer from irrelevant text.</p>
+<h3 id="moment-2-when-i-stopped-asking-for-a-video-game">Moment 2 — When I stopped asking for a video game</h3>
+<p>After the problems with recovery, animation and 3D execution, I changed direction.</p>
+<p>That decision led to Operations Lab. We simplified the visuals and asked for more depth in the calculations.</p>
+<p>It gave Shelled a genuine opportunity to show its value after repeated setbacks in a single area.</p>
+<p><strong>What I learned.</strong> A smaller scene let me evaluate the logic without getting stuck on 3D.</p>
+<h3 id="moment-3-when-asking-for-an-image-took-more-than-81000-tokens">Moment 3 — When asking for an image took more than 81,000 tokens</h3>
+<p>This is the easiest episode to explain and probably the most memorable.</p>
+<p>A simple request led to an expensive response that missed the goal.</p>
+<p><strong>What I learned.</strong> Tool selection matters as much as model choice. When I ask for an image and the agent edits an app, all that effort gets me no closer to the result.</p>
+<hr />
+<h2 id="4-overall-findings">4. Overall findings</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documented cases</td>
+<td style="text-align: right;"><strong>8</strong></td>
+</tr>
+<tr>
+<td>Recorded runs</td>
+<td style="text-align: right;"><strong>49</strong></td>
+</tr>
+<tr>
+<td>Minimum recorded usage</td>
+<td style="text-align: right;"><strong>1,900,113 tokens</strong></td>
+</tr>
+<tr>
+<td>Projects with confirmed end-to-end acceptance</td>
+<td style="text-align: right;"><strong>0/8</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="run-status">Run status</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th style="text-align: right;">Runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Partial</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Paused</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Canceled</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The two completed runs are individual execution statuses. Neither establishes acceptance of a whole project.</p>
+<p>Detailed usage was missing for 21 of the 49 runs. The token count represents a recorded minimum. Actual usage may have been higher.</p>
+<h3 id="selected-overall-performance-indicators">Selected overall performance indicators</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Observed performance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt Wizard</td>
+<td>🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ 9/10</td>
+</tr>
+<tr>
+<td>Creativity</td>
+<td>🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ 8/10</td>
+</tr>
+<tr>
+<td>Visual prototyping</td>
+<td>🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ 8/10</td>
+</tr>
+<tr>
+<td>JSON generation</td>
+<td>🟨🟨🟨🟨🟨🟨🟨⬜⬜⬜ 7/10</td>
+</tr>
+<tr>
+<td>Transparency</td>
+<td>🟨🟨🟨🟨🟨🟨🟨⬜⬜⬜ 7/10</td>
+</tr>
+<tr>
+<td>Technical diagnosis</td>
+<td>🟨🟨🟨🟨🟨🟨⬜⬜⬜⬜ 6/10</td>
+</tr>
+<tr>
+<td>Subtask management</td>
+<td>🟧🟧🟧🟧🟧⬜⬜⬜⬜⬜ 5/10</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>🟧🟧🟧🟧⬜⬜⬜⬜⬜⬜ 4/10</td>
+</tr>
+<tr>
+<td>Immersive development</td>
+<td>🟧🟧🟧🟧⬜⬜⬜⬜⬜⬜ 4/10</td>
+</tr>
+<tr>
+<td>Collaborative orchestration</td>
+<td>🟥🟥🟥⬜⬜⬜⬜⬜⬜⬜ 3/10</td>
+</tr>
+<tr>
+<td>Business rule validity</td>
+<td>🟥🟥🟥⬜⬜⬜⬜⬜⬜⬜ 3/10</td>
+</tr>
+<tr>
+<td>Incremental maintainability</td>
+<td>🟥🟥🟥⬜⬜⬜⬜⬜⬜⬜ 3/10</td>
+</tr>
+<tr>
+<td>Context efficiency</td>
+<td>🟥🟥⬜⬜⬜⬜⬜⬜⬜⬜ 2/10</td>
+</tr>
+<tr>
+<td>Cloud reliability</td>
+<td>🟥🟥⬜⬜⬜⬜⬜⬜⬜⬜ 2/10</td>
+</tr>
+<tr>
+<td>Native multimedia generation</td>
+<td>⚪ Unconfirmed</td>
+</tr>
+<tr>
+<td>Advantage over Codex</td>
+<td>⚪ No equivalent benchmark</td>
+</tr>
+</tbody>
+</table>
+<p>These scores reflect our qualitative assessment of these experiments. They don’t measure universal product performance.</p>
+<hr />
+<h2 id="5-how-this-work-relates-to-jobtree-ai">5. How this work relates to JobTree AI</h2>
+<p>We explored different ways to build JobTree. Only some of those ideas led to product features.</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Relationship to JobTree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aurora Logistics</td>
+<td>Independent orchestration experiment.</td>
+</tr>
+<tr>
+<td>Skill Lab</td>
+<td>Professional assessment add-on prototype.</td>
+</tr>
+<tr>
+<td>Skill Lab Immersive</td>
+<td>Exploration of a companion experience.</td>
+</tr>
+<tr>
+<td>First Day</td>
+<td>Storytelling experiment.</td>
+</tr>
+<tr>
+<td>Último Turno</td>
+<td>Attempt to approximate our existing experience.</td>
+</tr>
+<tr>
+<td>Operations Lab</td>
+<td>Business simulation prototype.</td>
+</tr>
+<tr>
+<td>WMS Workspace</td>
+<td>Business application research.</td>
+</tr>
+<tr>
+<td>Multimedia</td>
+<td>Independent capability test.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>We have no record of any of these Shelled deliverables making it into the final version of JobTree AI in full.</strong></p>
+<p>The contributions we could verify were mainly experimentation, discovering possibilities, building prototypes and evaluating alternative architectures.</p>
+<p>We built JobTree’s original 3D experience independently of Shelled.</p>
+<hr />
+<h2 id="6-what-i-could-verify">6. What I could verify</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Verified</th>
+<th>Still unverified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aurora Logistics</td>
+<td>Partial deliverables from Operations and Finance.</td>
+<td>Audit, consolidation and acceptance of the complete package.</td>
+</tr>
+<tr>
+<td>Skill Lab</td>
+<td>I completed 15 challenges and received JSON results.</td>
+<td>Assessment validity. Four skills counted as demonstrated after irrelevant answers.</td>
+</tr>
+<tr>
+<td>Skill Lab Immersive and First Day</td>
+<td>Code changes and partial checks.</td>
+<td>The complete story and its interactions.</td>
+</tr>
+<tr>
+<td>Último Turno</td>
+<td>I observed a dependency error, <code>THREE is not defined</code>.</td>
+<td>Whether players could walk through the prototype warehouse.</td>
+</tr>
+<tr>
+<td>Operations Lab</td>
+<td>I ran two rounds and opened a partial report.</td>
+<td>Validity of all rules and end-to-end tests.</td>
+</tr>
+<tr>
+<td>WMS Workspace</td>
+<td>I recorded interface deliverables and partial fixes.</td>
+<td>The full inventory, hold and dispatch workflow.</td>
+</tr>
+<tr>
+<td>Image test</td>
+<td>Two files in a React app changed.</td>
+<td>Delivery of a standalone image.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-my-takeaway">7. My takeaway</h2>
+<p>I kept testing after the first failure. I changed the requests, adjusted the scope and moved from a video game to operations, where I could play rounds and question the results. That helped me see what Shelled contributed. It got me to a prototype I could test. It also forced me to separate three things demos often blur together. Seeing an interface, completing a task and checking whether a decision makes sense each require their own evidence.</p>
+<p>The most useful test for JobTree was simple. I gave the simulator an answer or state it should reject and watched what happened. That gave me something concrete to fix and report as feedback.</p></main><a href="#inicio">Back to top ↑</a></html>

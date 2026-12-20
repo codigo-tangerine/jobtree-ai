@@ -2,6 +2,7 @@ let language='en';
 try { if(localStorage.getItem('jt-language')==='es') language='es'; } catch {}
 const tr=text=>language==='en' && Object.hasOwn(translations,text)?translations[text]:text;
 const pick=(es,en)=>language==='en'?en:es;
+const jobTreeWorldEntry=()=>pick('/world/predio/calle/index.html','/world/en/predio/calle/index.html')+'?precarga=ventas';
 Object.assign(translations,{
  '4 años o más':'4+ years','6 años o más':'6+ years','8 años o más':'8+ years','12 años o más de experiencia laboral':'12+ years of work experience',
  'Ambas vías requieren experiencia en asuntos globales, inteligencia o investigaciones.':'Both paths require experience in global affairs, intelligence or investigations.',
@@ -28,7 +29,7 @@ function setCopy(){
 function switchLanguage(next){
   if(next===language||!['en','es'].includes(next))return;
   const previous=examples.flat().map(([,title])=>title);
-  language=next;
+  tutorialOffset=0;language=next;
   try{localStorage.setItem('jt-language',language)}catch{}
   setCopy();
   const current=examples.flat().map(([,title])=>title);
@@ -37,6 +38,10 @@ function switchLanguage(next){
     if(i>=0)state[field]=current[i];
   }
   $('toast').hidden=true;
-  paint();
+  if(state.page==='express'&&adventure){
+    $('header').innerHTML=welcomeHeader();
+    adventure.setLanguage(language);
+    if(expressRun?.tasks)drawExpress(expressRun);
+  }else paint();
   focusId('language');
 }

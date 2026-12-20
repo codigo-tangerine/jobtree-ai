@@ -1,0 +1,124 @@
+.jt-dialog{width:min(33rem,92vw);padding:1.25rem;border:1px solid #adc3b8;background:#162b2f;color:#f2f0e8;border-radius:.84rem}
+.jt-dialog::backdrop{background:#0b181b80;backdrop-filter:blur(2px)}
+.jt-dialog h2,.jt-interview h2{margin:.35rem 0 .85rem;font-size:clamp(1.05rem,2vw,1.55rem);line-height:1.16}
+.jt-dialog form,.jt-interview form{display:grid;gap:.60rem}
+.jt-dialog label,.jt-interview label{font-size:.87rem;font-weight:700}
+.jt-dialog input,.jt-dialog textarea,.jt-interview textarea{box-sizing:border-box;width:100%;padding:.66rem;border-radius:.44rem;border:1px solid #789491;background:#102126;color:#f4f4ea;font:inherit}
+.jt-dialog button,.jt-interview button{width:max-content;max-width:100%;font:700 .86rem system-ui;padding:.49rem .63rem;border-radius:.38rem;border:1px solid #90afa2;color:#edf2eb;background:#254349;cursor:pointer}
+.jt-dialog button[type=submit],.jt-interview button[type=submit]{background:#d4eca3;color:#1b3028;border-color:#d4eca3}
+.jt-dialog footer{display:flex;justify-content:flex-end;gap:.6rem;margin-top:.40rem}
+.jt-help{color:#c2d3ce;font-size:.84rem;line-height:1.45}
+.jt-interview{position:fixed;z-index:8;bottom:1.05rem;left:1.15rem;right:1.15rem;display:grid;grid-template-columns:minmax(8rem,.75fr) minmax(15rem,2fr) minmax(8rem,.75fr);align-items:end;gap:.65rem;color:#f0f2ed;font-family:system-ui}
+.jt-interview[hidden],.jt-interview [hidden]{display:none!important}
+.jt-card,.jt-center{background:#17292deb;border:1px solid #a0c1a885;padding:.80rem;border-radius:.60rem;box-shadow:0 6px 32px #06131755}
+.jt-card summary{font-weight:800;cursor:pointer}.jt-card p{font-size:.86rem;line-height:1.45;white-space:pre-wrap;overflow:auto;max-height:8rem}
+.jt-center header{display:flex;justify-content:space-between;align-items:center;gap:.6rem;color:#d3e5a7;font-size:.77rem;letter-spacing:.08em}
+.jt-interview>button:first-of-type{grid-column:1}.jt-interview>button:last-of-type{grid-column:3;justify-self:end}
+.jt-seated #controls,.jt-seated #objective,.jt-seated #target,.jt-seated #dot,.jt-seated #street-index,.jt-seated #world-menu{visibility:hidden}
+@media(max-width:790px){.jt-interview{left:.50rem;right:.50rem;bottom:.55rem;grid-template-columns:1fr 1fr;gap:.45rem}.jt-center{grid-column:1/-1;grid-row:2}.jt-tips{grid-row:1;grid-column:2}.jt-interview>button:last-of-type{grid-column:2}.jt-card p{max-height:4.3rem}.jt-center h2{font-size:1.1rem}}
+@media(max-width:790px){
+ .jt-center,.jt-card{padding:.46rem .62rem}
+ .jt-center header{font-size:.67rem}
+ .jt-center h2{font-size:.95rem;margin:.27rem 0 .39rem}
+ .jt-interview form{gap:.38rem}
+ .jt-interview form label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .jt-interview textarea{height:2.85rem;min-height:2.85rem;padding:.42rem .53rem;resize:vertical}
+ .jt-interview button{padding:.39rem .56rem;font-size:.79rem}
+ .jt-card p{max-height:3.25rem}
+}
+
+.jt-consent{display:flex;align-items:flex-start;gap:.55rem;font-size:.82rem;line-height:1.32;margin:.55rem 0;color:#d8e7df}
+.jt-consent input{width:1.05rem;height:1.05rem;flex:0 0 auto;accent-color:#d4eca3}
+.jt-status{min-height:0;color:#f0d3a2;font-size:.86rem;line-height:1.32;margin:.35rem 0}.jt-status:empty{display:none}
+.jt-start-buttons{display:flex;flex-wrap:wrap;gap:.5rem}
+.jt-interview button:disabled,.jt-dialog button:disabled{opacity:.55;cursor:not-allowed}
+.jt-findings{max-height:min(32vh,19rem);overflow:auto}.jt-findings h3{font-size:.91rem;color:#d4eca3;margin:.55rem 0 .2rem}.jt-findings li,.jt-findings p{font-size:.83rem;line-height:1.32}.jt-findings ul{padding-inline-start:1.12rem}.jt-findings q{display:block;color:#c2d3ce;margin:.12rem 0 .25rem}
+
+.jt-chat{display:grid;gap:.38rem;max-height:min(24vh,13rem);overflow:auto;padding:.18rem .28rem .45rem;align-content:start;overscroll-behavior:contain}
+.jt-chat-turn{justify-self:start;max-width:min(88%,50rem);border-radius:.68rem .68rem .68rem .13rem;background:#2b4145;border:1px solid #8aad9352;padding:.42rem .66rem}
+.jt-chat-you{justify-self:end;background:#3b573e;border-color:#99c19669;border-radius:.68rem .68rem .13rem .68rem}
+.jt-chat-turn p{margin:.12rem 0;color:#f5f5ef;font-size:clamp(.86rem,1.17vw,1rem);line-height:1.36;white-space:pre-wrap;overflow-wrap:anywhere}
+.jt-speaker{font-weight:800;font-size:.69rem;color:#d4eca3;letter-spacing:.06em}
+.jt-thinking{display:flex;align-items:center;gap:.5rem}.jt-dots{display:inline-flex;gap:.24rem}.jt-dots i{width:.34rem;height:.34rem;border-radius:50%;background:#d4eca3;animation:jt-dot 1s infinite ease-in-out}.jt-dots i:nth-child(2){animation-delay:.13s}.jt-dots i:nth-child(3){animation-delay:.26s}
+@keyframes jt-dot{0%,60%,100%{opacity:.42;transform:translateY(0)}30%{opacity:1;transform:translateY(-.18rem)}}
+.jt-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.jt-shortcut{font-size:.71rem;color:#bbcbc4}
+@media(prefers-reduced-motion:reduce){.jt-dots i{animation:none}}
+
+/* Interview: one in-scene left dock; the 3D camera and main HUD are untouched. */
+.jt-interview{
+ --jt-bg:#172629;--jt-edge:#96a89b43;--jt-text:#f3f2e8;--jt-muted:#c0cfbf;--jt-accent:#efd7a3;
+ position:fixed;z-index:8;left:clamp(1.25rem,5.1vw,6.5rem);right:auto;bottom:auto;top:clamp(6.25rem,14vh,9rem);
+ display:flex;flex-direction:column;align-items:stretch;gap:0;width:clamp(19rem,26vw,26rem);max-height:calc(100dvh - clamp(6.25rem,14vh,9rem) - 1.2rem);
+ color:var(--jt-text);background:linear-gradient(150deg,#1d3032,#142325 75%);border:1px solid var(--jt-edge);border-top:2px solid #d9b987;
+ border-radius:1rem;box-shadow:0 16px 50px #0a171c63;overflow:hidden;font-family:system-ui;
+}
+.jt-dock-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;padding:.9rem 1rem .75rem;border-bottom:1px solid var(--jt-edge)}
+.jt-dock-head small{color:var(--jt-accent);font-size:.67rem;font-weight:760;letter-spacing:.12em}
+.jt-interview .jt-dock-title{font-size:1.13rem;margin:.22rem 0 0;font-weight:750;line-height:1.14}
+.jt-dock-head>span{font-size:.67rem;color:var(--jt-muted);background:#ffffff0c;border:1px solid var(--jt-edge);border-radius:2rem;padding:.25rem .53rem;white-space:nowrap;margin-top:.06rem}
+.jt-dock-body{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:.82rem 1rem .75rem;scrollbar-color:#718f86 transparent}
+.jt-interview .jt-center{display:grid;gap:.7rem;min-width:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.jt-interview .jt-center>h2{font-size:1.06rem;font-weight:680;line-height:1.28;letter-spacing:-.015em;margin:0}
+.jt-interview .jt-card{padding:.63rem .7rem;border-radius:.55rem;background:#ffffff09;border:1px solid var(--jt-edge);box-shadow:none}
+.jt-interview .jt-card summary{color:var(--jt-text);font-size:.82rem}
+.jt-interview .jt-card p{color:var(--jt-muted);font-size:.79rem;max-height:5.7rem;margin:.45rem 0}
+.jt-interview .jt-tips{background:none;border:0;border-top:1px solid var(--jt-edge);border-radius:0;padding:.63rem 0 .06rem}
+.jt-interview .jt-tips summary{color:var(--jt-muted);font-weight:630}
+.jt-interview .jt-status{margin:0;color:var(--jt-muted);font-size:.76rem}
+.jt-interview .jt-consent{margin:0 0 .7rem;font-size:.77rem;font-weight:550;line-height:1.4}
+.jt-interview .jt-consent input{margin:.06rem 0 0}
+.jt-interview .jt-start-buttons{gap:.4rem}
+.jt-interview button{font-size:.78rem;padding:.51rem .64rem;min-height:2.1rem}
+.jt-interview .jt-intro .jt-start-buttons button:first-child{background:#d4eca3;color:#1b3028;border-color:#d4eca3}
+.jt-interview .jt-chat{max-height:min(42dvh,24rem);padding:0 .13rem .13rem;scrollbar-width:thin}
+.jt-interview[data-phase=result] .jt-chat{max-height:7.7rem}
+.jt-interview .jt-chat-turn{max-width:94%;box-sizing:border-box;min-width:0}
+.jt-interview .jt-chat-turn p{font-size:.9rem;line-height:1.43}
+.jt-interview .jt-findings{max-height:none;overflow:visible}
+.jt-interview .jt-findings li{overflow-wrap:anywhere}
+.jt-dock-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;padding:.62rem 1rem .7rem;border-top:1px solid var(--jt-edge);background:#132124}
+.jt-interview .jt-dock-exit{background:#254349;border-color:#708e83}
+.jt-interview .jt-dock-clear{border-color:transparent;background:transparent;color:var(--jt-muted);font-weight:550}
+.jt-interview .jt-dock-clear:hover{background:#ffffff0d;color:var(--jt-text)}
+.jt-interview :is(button,summary,input,textarea):focus-visible{outline:2px solid var(--jt-accent);outline-offset:2px}
+@media(max-width:900px) and (min-width:761px){
+ .jt-interview{left:1rem;width:19rem}
+}
+@media(max-width:760px){
+ .jt-interview{left:.6rem;right:.6rem;width:auto;top:auto;bottom:max(.55rem,env(safe-area-inset-bottom));max-height:min(53dvh,34rem);border-radius:.75rem}
+ .jt-dock-head,.jt-dock-body,.jt-dock-footer{padding:.54rem .7rem}
+ .jt-interview .jt-dock-title{font-size:.98rem}
+ .jt-interview .jt-center{gap:.55rem}
+ .jt-interview .jt-center>h2{font-size:1rem}
+ .jt-interview .jt-chat{max-height:19dvh}
+ .jt-interview .jt-chat-turn p{font-size:.82rem}
+ .jt-interview .jt-tips{padding-top:.45rem}
+}
+
+/* JobTree World: same lime, dark violet and DM lettering as News. */
+@font-face{font-family:JobTreeDM;src:url('/fonts/regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:JobTreeDM;src:url('/fonts/bold.woff2') format('woff2');font-weight:650 900;font-display:swap}
+body[data-world-zone=calle]{--jt-brand-accent:#bcfb63;--jt-brand-panel:#19112a;--jt-brand-edge:#503560;--jt-brand-muted:#ded3ef}
+body[data-world-zone=calle] .jt-interview{
+ --jt-bg:var(--jt-brand-panel);--jt-edge:#76559263;--jt-text:#f5f6f7;--jt-muted:var(--jt-brand-muted);--jt-accent:var(--jt-brand-accent);
+ font-family:JobTreeDM,system-ui,sans-serif;background:radial-gradient(ellipse at 75% 48%,#60338466,transparent 55%),linear-gradient(116deg,#111020,#19112a 75%,#100d19);border-color:var(--jt-brand-edge);border-top-color:var(--jt-brand-accent);
+ box-shadow:0 15px 52px #0d071987
+}
+body[data-world-zone=calle] .jt-dialog{
+ font-family:JobTreeDM,system-ui,sans-serif;background:var(--jt-brand-panel);border-color:var(--jt-brand-edge);color:#f5f6f7
+}
+body[data-world-zone=calle] :is(.jt-dialog,.jt-interview) button{font-family:inherit;background:#281d37;color:#f5f6f7;border-color:var(--jt-brand-edge)}
+body[data-world-zone=calle] :is(.jt-dialog,.jt-interview) button:not(:disabled):hover{border-color:var(--jt-brand-accent)}
+body[data-world-zone=calle] :is(.jt-dialog,.jt-interview) button[type=submit],
+body[data-world-zone=calle] .jt-intro .jt-start-buttons button:first-child{
+ color:#161b09;background:var(--jt-brand-accent);border-color:var(--jt-brand-accent)
+}
+body[data-world-zone=calle] :is(.jt-dialog,.jt-interview) :is(input:not([type=checkbox]),textarea){background:#100c19;border-color:#796390;color:#f5f6f7}
+body[data-world-zone=calle] .jt-interview .jt-consent input{accent-color:var(--jt-brand-accent)}
+body[data-world-zone=calle] .jt-interview .jt-consent,body[data-world-zone=calle] .jt-dialog .jt-help{color:var(--jt-brand-muted)}
+body[data-world-zone=calle] .jt-interview .jt-chat-them{background:#2b1f3b;border-color:#8058a35e}
+body[data-world-zone=calle] .jt-interview .jt-chat-you{background:#283122;border-color:#91b66c75}
+body[data-world-zone=calle] .jt-interview :is(.jt-speaker,.jt-findings h3){color:var(--jt-brand-accent)}
+body[data-world-zone=calle] .jt-interview .jt-dots i{background:var(--jt-brand-accent)}
+body[data-world-zone=calle] .jt-dock-footer{background:#120e1c}
+body[data-world-zone=calle] .jt-interview .jt-dock-clear{background:transparent;border-color:transparent;color:var(--jt-brand-muted)}

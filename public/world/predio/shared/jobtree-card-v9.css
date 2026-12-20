@@ -1,0 +1,180 @@
+
+:root{--p9:#fff8f1;--i9:#15100d;--m9:#604a39;--a9:#ff5a00;--d9:#a83100;--r9:#1710082e}
+.jt-game #panel[data-mode=intro]{position:fixed;inset:0;box-sizing:border-box;margin:auto;width:min(34rem,calc(100vw - 2rem));height:fit-content;max-height:calc(100dvh - 2rem);overflow:auto;padding:clamp(1.15rem,4vw,2.3rem);color-scheme:light;background:var(--p9);color:var(--i9);text-align:center;border:0;border-top:5px solid var(--a9);border-radius:0;box-shadow:0 18px 58px #0008}
+.jt-game #panel[data-mode=intro]::backdrop{background:#120d0a64;backdrop-filter:blur(1.5px)}
+.jt-game #panel[data-mode=intro] small{font:850 .75rem/1.3 system-ui;letter-spacing:.16em;color:var(--d9)}
+.jt-game #panel[data-mode=intro] h1{font-size:clamp(2.6rem,8vw,4.25rem);font-weight:950;line-height:.9;letter-spacing:-.052em;text-transform:uppercase;color:var(--d9);margin:.7rem 0 1.15rem}
+.jt-game #panel[data-mode=intro] #body{border-top:1px solid var(--r9);padding-top:.6rem}
+.jt-game #panel[data-mode=intro] p{color:var(--m9);font-size:clamp(.87rem,2vw,1rem);margin:.65rem auto;max-width:39ch}
+.jt-game #panel[data-mode=intro] #actions button{display:block;width:100%;margin:.85rem 0 0;min-height:3.55rem;background:var(--a9);color:var(--i9);border-radius:99rem;font:900 clamp(1rem,3vw,1.3rem)/1.2 system-ui;text-transform:uppercase}
+.jt-game #panel[data-mode=intro] #actions button:hover{background:#ff7433;box-shadow:0 4px 0 var(--i9)}
+.jt-game #panel[data-mode=intro] button:focus-visible{outline:3px solid var(--i9);outline-offset:3px}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]){--jt-bg:var(--p9);--jt-edge:var(--r9);--jt-text:var(--i9);--jt-muted:var(--m9);--jt-accent:var(--d9);color-scheme:light;background:var(--p9);border-color:transparent;border-top:4px solid var(--a9);border-radius:0;box-shadow:0 18px 50px #0007}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat])[data-phase=setup] .jt-dock-head{justify-content:center;text-align:center;padding:.95rem 1rem .85rem}
+.jt-interview:not([data-phase=chat])[data-phase=setup] .jt-dock-head>span{display:none}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat])[data-phase=setup] .jt-dock-title{font-size:clamp(1.8rem,3vw,2.55rem);line-height:.92;letter-spacing:-.052em;font-weight:900;text-transform:uppercase;color:var(--d9)}
+.jt-interview:not([data-phase=chat])[data-phase=setup] .jt-dock-title span{display:block;color:var(--i9)}
+.jt-interview:not([data-phase=chat])[data-phase=setup] .jt-center>h2{text-align:center}
+.jt-interview:not([data-phase=chat])[data-phase=setup] .jt-card{background:transparent;border:0;border-radius:0;border-top:1px solid var(--r9);padding:.55rem 0}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) button{border-color:var(--r9);background:#ffefe1;color:var(--i9)}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat])[data-phase=setup] .jt-cv-load{display:block;justify-self:center;background:transparent;color:var(--i9);border:0;border-radius:0;border-bottom:3px solid var(--a9);font-size:1rem;font-weight:900;text-transform:uppercase;padding:.3rem .2rem}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) :is(.jt-intro .jt-start-buttons button:first-child,button[type=submit]){border:1px solid var(--a9);border-radius:99rem;background:var(--a9);color:var(--i9);font-weight:900}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-intro .jt-start-buttons button:first-child{width:100%;min-height:3.1rem;font-size:1.05rem;text-transform:uppercase}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-intro .jt-start-buttons button:first-child:disabled{background:#ffd9c2;border-color:#ffd9c2;color:#745540;opacity:1}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-consent{color:var(--m9)}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-consent input{accent-color:var(--d9)}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) textarea{background:#fffdf8;border-color:var(--r9);color:var(--i9)}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-chat-them{background:#fff1e4;border-color:var(--r9)}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-chat-you{background:#ffe6d5;border-color:#bb633447}
+.jt-interview:not([data-phase=chat]) .jt-chat-turn p{color:var(--i9)}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) :is(.jt-speaker,.jt-findings h3){color:var(--d9)}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-dots i{background:var(--d9)}
+.jt-interview:not([data-phase=chat]) :is(.jt-shortcut,.jt-findings q){color:var(--m9)}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-dock-footer{background:#fff1e4}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-dock-clear{background:transparent;border-color:transparent;color:var(--m9)}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-dock-clear:hover{background:#ffe6d5}
+@media(max-width:760px){body[data-world-zone=calle] .jt-interview:not([data-phase=chat])[data-phase=setup] .jt-dock-head{padding:.55rem .7rem}body[data-world-zone=calle] .jt-interview:not([data-phase=chat])[data-phase=setup] .jt-dock-title{font-size:clamp(1.25rem,6vw,1.8rem)}.jt-interview:not([data-phase=chat])[data-phase=setup] .jt-dock-title span{display:inline}}
+
+body[data-world-zone=calle] .jt-dialog.jt-v9-cv{color-scheme:light;background:var(--p9);color:var(--i9);border:0;border-top:4px solid var(--a9);border-radius:0;max-height:calc(100dvh - 2rem);overflow:auto}
+body[data-world-zone=calle] .jt-v9-cv .jt-help{color:var(--m9)}
+body[data-world-zone=calle] .jt-v9-cv :is(input:not([type=checkbox]),textarea){background:#fffdf8;border-color:var(--r9);color:var(--i9)}
+body[data-world-zone=calle] .jt-v9-cv button{background:#ffefe1;color:var(--i9);border-color:var(--r9)}
+body[data-world-zone=calle] .jt-v9-cv button[type=submit]{background:var(--a9);border-color:var(--a9);color:var(--i9);border-radius:99rem}
+
+/* Interview only: distinct silhouette against the pale room. */
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]){--jt-muted:#4e392d;border:2px solid #1d1524;border-top:4px solid var(--a9);box-shadow:0 0 0 1px #1d1524,0 16px 38px #160e19a8}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-dock-head{background:#21182a;color:#fff8f1}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-dock-head small{color:#ffab73}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-dock-head>span{background:#3a2b41;color:#f6e9f7;border-color:#b990ad}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat])[data-phase=setup] .jt-dock-title{color:#ffab73}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-dock-title span{color:#fff8f1}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat])[data-phase=setup] .jt-cv-load{padding:.6rem .8rem;min-height:2.55rem;max-width:100%;background:#21182a;color:#fff8f1;border:1px solid #21182a;border-bottom:3px solid var(--a9);font-size:.91rem;text-align:center}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat])[data-phase=setup] .jt-cv-load:hover{background:#432e4f;border-bottom-color:var(--a9)}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-intro .jt-start-buttons button:first-child:disabled{background:#ecd7c6;color:#584437;border-color:#aa8874}
+body[data-world-zone=calle] .jt-interview:not([data-phase=chat]) .jt-status{color:#4e392d;font-size:.83rem}
+
+/* Once the interview starts, return the conversation to the lower center. */
+body[data-world-zone=calle] .jt-interview[data-phase=chat]{
+ top:auto;left:50%;right:auto;bottom:max(.9rem,env(safe-area-inset-bottom));transform:translateX(-50%);
+ width:min(48rem,calc(100% - 1.35rem));max-height:min(44dvh,25rem);border-radius:.85rem;
+ box-shadow:0 12px 35px #110916a0
+}
+.jt-interview[data-phase=chat] .jt-dock-head{align-items:center;padding:.48rem .85rem}
+.jt-interview[data-phase=chat] .jt-dock-head small{font-size:.66rem}
+.jt-interview[data-phase=chat] .jt-dock-title{display:inline;font-size:.93rem;margin-inline-start:.55rem}
+.jt-interview[data-phase=chat] .jt-dock-body{padding:.45rem .85rem}
+.jt-interview[data-phase=chat] .jt-center{gap:.35rem}
+.jt-interview[data-phase=chat] .jt-chat{max-height:min(18dvh,10.5rem);padding:.06rem .1rem}
+.jt-interview[data-phase=chat] .jt-card{padding:.2rem .35rem;background:transparent;border:0}
+.jt-interview[data-phase=chat] .jt-card summary{font-size:.75rem}
+.jt-interview[data-phase=chat] .jt-card p{max-height:4rem}
+.jt-interview[data-phase=chat] textarea{height:2.5rem;min-height:2.5rem;max-height:4.5rem;resize:vertical;padding:.52rem .65rem}
+.jt-interview[data-phase=chat] form{gap:.35rem}
+.jt-interview[data-phase=chat] form>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.jt-interview[data-phase=chat] form>.jt-start-buttons button{min-height:1.85rem;padding:.28rem .57rem}
+.jt-interview[data-phase=chat] .jt-dock-footer{padding:.35rem .85rem}
+.jt-interview[data-phase=chat] .jt-dock-footer button{min-height:1.7rem;padding:.2rem .47rem}
+@media(max-width:760px){body[data-world-zone=calle] .jt-interview[data-phase=chat]{max-height:min(53dvh,26rem);bottom:max(.45rem,env(safe-area-inset-bottom))}.jt-interview[data-phase=chat] .jt-dock-title{display:block;margin:.12rem 0 0}.jt-interview[data-phase=chat] .jt-chat{max-height:20dvh}}
+
+/* In-scene conversation: two lanes, not an opaque card. */
+body[data-world-zone=calle] .jt-interview[data-phase=chat]{
+ --jt-accent:#ece2ff;--jt-muted:#f0eaf5;--jt-text:#fff;
+ width:min(94vw,92rem);max-height:min(43dvh,24rem);bottom:max(.8rem,env(safe-area-inset-bottom));
+ isolation:isolate;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;pointer-events:none
+}
+.jt-interview[data-phase=chat]::before{
+ content:"";position:absolute;z-index:-1;inset:0 -1.2rem -.5rem;pointer-events:none;
+ background:radial-gradient(ellipse at 12% 74%,#76549426,transparent 51%),radial-gradient(ellipse at 88% 73%,#785b9226,transparent 53%)
+}
+.jt-interview[data-phase=chat] .jt-dock-head{align-self:center;gap:.55rem;padding:.06rem .45rem;border:0;font-size:.7rem;text-shadow:0 1px 4px #07050a,0 0 8px #07050a}
+.jt-interview[data-phase=chat] .jt-dock-head>div>small{display:none}
+.jt-interview[data-phase=chat] .jt-dock-title{margin:0}
+.jt-interview[data-phase=chat] .jt-dock-head>span{background:#251b33b8;border:0;color:#f4edff}
+.jt-interview[data-phase=chat] .jt-dock-body{padding:.2rem .25rem;pointer-events:auto}
+.jt-interview[data-phase=chat] .jt-center{gap:.32rem;text-shadow:0 1px 4px #100a17}
+.jt-interview[data-phase=chat] .jt-chat{
+ grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:.35rem;max-height:min(23dvh,13rem);padding:.14rem .4rem .26rem;
+ scrollbar-width:thin;scrollbar-color:#aa90c178 transparent
+}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-turn{
+ width:max-content;max-width:min(38%,41ch);padding:.42rem .67rem;border:0;
+ box-shadow:0 2px 9px #130c232b;text-shadow:none;overflow-wrap:anywhere
+}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-them{
+ justify-self:start;background:#342646da;border-radius:.85rem .85rem .85rem .2rem
+}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-you{
+ justify-self:end;background:#493c67dc;border-radius:.85rem .85rem .2rem .85rem
+}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-speaker{color:#e0cdfd}
+.jt-interview[data-phase=chat] .jt-chat-turn p{color:#fff;line-height:1.35;margin:.12rem 0 0}
+.jt-interview[data-phase=chat] .jt-center>form,.jt-interview[data-phase=chat] .jt-dock-footer{width:min(100%,49rem);box-sizing:border-box;margin-inline:auto;pointer-events:auto}
+.jt-interview[data-phase=chat] .jt-center>form{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.35rem .45rem}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] textarea{border:0;border-radius:1.3rem;background:#1b1328e8;color:#fff;padding:.64rem .83rem;resize:none}
+.jt-interview[data-phase=chat] textarea::placeholder{color:#ddd4e9}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] button{border:0}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] button[type=submit]{border-radius:1.3rem;background:#dcccfa;color:#20182c;font-weight:850;padding-inline:.75rem}
+.jt-interview[data-phase=chat] .jt-shortcut{display:none}
+.jt-interview[data-phase=chat] .jt-card,.jt-interview[data-phase=chat] .jt-status{width:min(100%,49rem);box-sizing:border-box;justify-self:center}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-card[open]{background:#261a34e8;border:0;padding:.35rem .6rem;border-radius:.45rem}
+.jt-interview[data-phase=chat] .jt-cv:not([open]),.jt-interview[data-phase=chat] .jt-tips:not([open]){padding:.03rem .45rem}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-dock-footer{background:transparent;border:0;padding:.12rem .45rem}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] :is(.jt-dock-exit,.jt-dock-clear){background:#291d38bd;color:#fff;border-radius:1.2rem;padding-inline:.6rem}
+@media(max-width:760px){
+ body[data-world-zone=calle] .jt-interview[data-phase=chat]{width:calc(100% - 1.1rem);max-height:min(43dvh,23rem);bottom:max(.53rem,env(safe-area-inset-bottom))}
+ body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-turn{max-width:min(53%,34ch);padding:.35rem .52rem}
+ .jt-interview[data-phase=chat] .jt-dock-title{margin:0}.jt-interview[data-phase=chat] .jt-center>form{grid-template-columns:minmax(0,1fr)}
+ .jt-interview[data-phase=chat] form>.jt-start-buttons{justify-content:flex-end}
+}
+
+/* The transcript uses the marked area; the two lanes leave the middle open. */
+body[data-world-zone=calle] .jt-interview[data-phase=chat]{
+ top:max(6dvh,env(safe-area-inset-top));bottom:max(.8rem,env(safe-area-inset-bottom));
+ width:min(84vw,108rem);height:auto;max-height:none;
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;gap:.18rem
+}
+.jt-interview[data-phase=chat]::before{background:none}
+.jt-interview[data-phase=chat] .jt-dock-body{overflow:hidden;pointer-events:none}
+.jt-interview[data-phase=chat] .jt-center{height:100%;grid-template-rows:auto minmax(0,1fr) auto auto auto;align-items:start}
+.jt-interview[data-phase=chat] .jt-chat{
+ height:100%;box-sizing:border-box;min-height:0;max-height:none;align-content:start;
+ overflow-y:auto;scrollbar-gutter:stable;pointer-events:auto;gap:.55rem;padding:.25rem .55rem
+}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-turn{
+ width:max-content;max-width:36%;padding:.48rem .72rem;
+ box-shadow:none
+}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-them{background:#332547e8}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-you{background:#483760e8}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-turn p{font-size:1.8rem;line-height:1.2}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-speaker{font-size:1.05rem;letter-spacing:.025em}
+.jt-interview[data-phase=chat] :is(.jt-cv,.jt-tips,.jt-status){pointer-events:auto}
+.jt-interview[data-phase=chat] .jt-dock-title{font-size:1.12rem}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] textarea{font-size:1.15rem;height:2.8rem;line-height:1.28}
+@media(max-width:900px){
+ body[data-world-zone=calle] .jt-interview[data-phase=chat]{width:calc(100% - 1rem);top:max(8dvh,env(safe-area-inset-top))}
+ body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-turn{max-width:43%}
+ body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-turn p{font-size:clamp(1.23rem,3.1vw,1.8rem)}
+}
+@media(max-height:540px){
+ body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-turn p{font-size:1.35rem}
+}
+
+.jt-interview[data-phase=chat] .jt-center>.jt-cv{grid-row:1}
+.jt-interview[data-phase=chat] .jt-center>.jt-chat{grid-row:2}
+.jt-interview[data-phase=chat] .jt-center>.jt-status{grid-row:3}
+.jt-interview[data-phase=chat] .jt-center>form{grid-row:4}
+.jt-interview[data-phase=chat] .jt-center>.jt-tips{grid-row:5}
+/* Only the most recent incoming message pulses; the text stays steady. */
+@keyframes jt-new-reply-pulse{
+ 0%,100%{background-color:#412b58;box-shadow:0 0 0 1px #dfbeff86,0 0 .45rem #ba83fa48}
+ 52%{background-color:#6b4490;box-shadow:0 0 0 3px #f1d9ff,0 0 1.5rem .22rem #cc90ffe0}
+}
+body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-them.jt-new-reply{
+ animation:jt-new-reply-pulse 1.65s ease-in-out infinite
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-world-zone=calle] .jt-interview[data-phase=chat] .jt-chat-them.jt-new-reply{
+  animation:none;background-color:#56366f;box-shadow:0 0 0 2px #f1d9ff,0 0 .75rem #cc90ff95
+ }
+}

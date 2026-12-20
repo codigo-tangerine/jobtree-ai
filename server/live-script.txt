@@ -1,0 +1,104 @@
+const localMap=location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname);
+const entry=$('openApp');
+entry.href=localMap?'/':'http://127.0.0.1:4291/mapa';
+let snap=null,steps=[],statusMap={},historyRows=[],requested=0;
+const aiKeys=['ifetch','intFetchTurn','intFetchFinish','sf'];
+const words={start:'Inicio',done:'Finalizado',error:'Error o alerta',running:'En curso',ready:'Configurado · uso condicional',idle:'Sin actividad',prior:'Preparación previa'};
+function clockAt(t){return new Date(t).toLocaleTimeString('es-AR',{hour12:false})}
+function description(r){return [r.at&&clockAt(r.at),words[r.state],r.source,r.code&&r.source.startsWith('HTTP')?'HTTP '+r.code:''].filter(Boolean).join(' · ')}
+function selectEvent(k){
+ let id=D.nodes[k].group;
+ if(!D.layouts[id]?.items[k])id='all';
+ $('activity').close();render(id);requestAnimationFrame(()=>{inspect(k);requestAnimationFrame(()=>centerKey(k))})
+}
+function centerKey(k){
+ const n=layout.items[k],r=stage.getBoundingClientRect();if(!n)return;
+ scale=Math.max(.93,scale);tx=r.width/2-(n.x+n.w/2)*scale;ty=r.height/2-(n.y+n.h/2)*scale;update()
+}
+function showEvents(){
+ const box=$('timeline'),old=box.scrollTop;box.replaceChildren();
+ const c=snap?.config;
+ $('services').textContent=c?'Servidor local · ASI1 '+(c.asi?'configurado':'deshabilitado')+' · Luxor '+(c.luxor?'configurado':'deshabilitado')+' · Granja '+(snap.farm?'con señal':'sin señal')+'. El historial del servidor conserva hasta 120 eventos en memoria. Las acciones del navegador se reciben con el mapa abierto en el mismo navegador y puerto.':'Sin conexión al servidor local.';
+ for(const r of historyRows.slice(0,60)){
+  const btn=E('button',box,D.nodes[r.key].short);E('small',btn,description(r));btn.onclick=()=>selectEvent(r.key)
+ }
+ if(!historyRows.length)box.textContent='Sin eventos registrados.';
+ box.scrollTop=old
+}
+$('eventsBtn').onclick=()=>{showEvents();$('activity').showModal()};
+$('dismiss').onclick=()=>$('activity').close();
+function paint(){
+ const c=snap?.config,rows={},now=snap?.now||Date.now();
+ function mark(key,state,source){rows[key]={key,state,source}}
+ for(const k of ['bakeSales','bakeInt','bakeDep'])mark(k,'prior','Referencia de arquitectura');
+ if(c){
+  for(const k of aiKeys)mark(k,c.asi?'ready':'idle',c.asi?'ASI1 habilitado, sin llamada observada':'ASI1 deshabilitado');
+  for(const k of ['cli','dl','luxPause'])mark(k,c.luxor?'ready':'idle',c.luxor?'Luxor habilitado':'Luxor deshabilitado');
+  for(const r of snap.farm?.rows||[])rows[r.key]={...r,at:snap.farm.at,state:r.alert?'error':r.active?'running':'idle',source:r.paused?'Granja en pausa':'Salud del equipo'};
+  historyRows=[...steps,...snap.events].filter(r=>D.nodes[r.key]).sort((a,b)=>b.at-a.at);
+  for(const r of [...historyRows].reverse())if(r.state!=='start')rows[r.key]=r;
+  for(const r of snap.active)rows[r.key]={...r,state:'running'};
+ }else historyRows=[];
+ statusMap=rows;
+ $('signalState').textContent=c?'● Conectado':'○ Sin señal';$('signalState').classList.toggle('on',!!c);
+ const last=historyRows[0];
+ $('latest').textContent=c?(snap.active.length+' en curso en el servidor · '+(last?D.nodes[last.key].short+' · '+description(last):'Esperando eventos')):'Abrí el mapa desde el servidor de la V5 para ver actividad.';
+ for(const card of document.querySelectorAll('#cards .node')){
+  const n=layout.items[card.dataset.key].node;
+  const list=n.members.map(k=>rows[k]).filter(Boolean).sort((a,b)=>(b.state==='running')-(a.state==='running')||(b.at||0)-(a.at||0));
+  const r=list[0];if(r)card.dataset.sig=r.state;else delete card.dataset.sig;
+  const text=r?D.nodes[r.key].short+' · '+description(r):'Sin señal para esta etapa';
+  card.title=text;
+  if(selected===card.dataset.key&&!$('inspector').hidden){
+   let b=$('nodeSignal');if(!b){b=document.createElement('div');b.id='nodeSignal';$('inspector').querySelector('h2')?.after(b)}
+   b.textContent=text;
+  }
+ }
+ if($('activity').open)showEvents()
+}
+async function refreshSignals(){
+ try{
+  const r=await fetch('/__jt/live',{cache:'no-store',headers:{'X-JT-Map':'1'},signal:AbortSignal.timeout(2600)});
+  if(!r.ok)throw Error();
+  const next=await r.json();if(!next.config||!Array.isArray(next.events))throw Error();
+  if(snap&&snap.since!==next.since)steps=[];
+  snap=next;
+ }catch{snap=null}
+ paint();setTimeout(refreshSignals,850)
+}
+if(localMap){
+ if('BroadcastChannel' in window){
+  const channel=new BroadcastChannel('jt-v5-map');
+  channel.onmessage=({data:key})=>{if(typeof key==='string'&&Object.hasOwn(D.nodes,key)){steps.unshift({key,state:'done',source:'Navegador · acción',at:Date.now()});steps.length=Math.min(steps.length,80);paint()}}
+ }
+ refreshSignals()
+}else{entry.textContent='Mapa en vivo ↗';paint()}
+function readable(){
+ fit();
+ if(scale<.68){
+  if(layout.zones?.length&&stage.clientWidth>760){
+   $('map-zones').value='0';$('map-zones').dispatchEvent(new Event('change'))
+  }
+  if(scale<.68||stage.clientWidth<=760){
+   let id=({all:'home',WORLD:'wStart',JOBS:'home',FARM:'scan',overview:'home'})[current]||Object.keys(layout.items)[0];
+   if(!layout.items[id])id=Object.keys(layout.items)[0];
+   centerKey(id);tx=22-layout.items[id].x*scale;update()
+  }
+ }
+ paint()
+}
+let touches=new Map(),dist=0;
+stage.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'||e.target.closest('.floating'))return;
+ touches.set(e.pointerId,e);
+ if(touches.size===2){drag=null;swallowPanClick=true;dist=0;stage.classList.remove('drag')}
+},true);
+window.addEventListener('pointermove',e=>{
+ if(!touches.has(e.pointerId))return;
+ touches.set(e.pointerId,e);if(touches.size!==2)return;
+ const [a,b]=touches.values(),d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r=stage.getBoundingClientRect();
+ if(dist>0&&d>0)zoom(d/dist,(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top);
+ dist=d
+});
+for(const t of ['pointerup','pointercancel'])window.addEventListener(t,e=>touches.delete(e.pointerId));
+render('WORLD');
