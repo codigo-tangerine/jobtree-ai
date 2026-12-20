@@ -79,6 +79,7 @@ function drawNav(){
   </div>`;
 }
 function paint(){
+  if(jtBoot.pending(state.page))return;
   if(state.page!=="express")disposeAdventure();
   if(state.page!=='explore'&&activeRequest)pauseDiscovery();
   if(state.page==='sample')return paintSample();

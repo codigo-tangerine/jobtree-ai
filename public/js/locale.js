@@ -1,8 +1,3 @@
-let language='en';
-try { if(localStorage.getItem('jt-language')==='es') language='es'; } catch {}
-const tr=text=>language==='en' && Object.hasOwn(translations,text)?translations[text]:text;
-const pick=(es,en)=>language==='en'?en:es;
-const jobTreeWorldEntry=()=>pick('/world/predio/calle/index.html','/world/en/predio/calle/index.html')+'?precarga=ventas';
 Object.assign(translations,{
  '4 años o más':'4+ years','6 años o más':'6+ years','8 años o más':'8+ years','12 años o más de experiencia laboral':'12+ years of work experience',
  'Ambas vías requieren experiencia en asuntos globales, inteligencia o investigaciones.':'Both paths require experience in global affairs, intelligence or investigations.',

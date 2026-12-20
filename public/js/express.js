@@ -124,15 +124,10 @@ function bindHeroTeaser(teaser){
 function paintExpress(){
  disposeAdventure();
  const fast=state.page==='express',t=pick;
- const sampleButton=`<button type="button" class="xpSample" aria-label="${t('Probar con un perfil de ejemplo','Try a sample profile')}"><span class="sampleShort">${t('Ejemplo','Sample')}</span><span class="sampleLong">${t('Probar con un perfil de ejemplo','Try a sample profile')}</span> <span aria-hidden="true">→</span></button>`;
  document.body.dataset.screen='start';
  $('header').innerHTML=welcomeHeader();
  document.title=(fast?'Express':'JobTree')+' · JobTree AI';
  drawTray();
- const card=(code,title,desc,outcome,cta)=>`<button type="button" class="xpCard xpV5Card" data-path="${code}">
- <span class="xpV5Stage"><picture aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="tutoriales/start-${code}1.webp"><img alt="" width="480" height="480" src="tutoriales/start-${code}1-poster.webp"></picture></span>
- <span class="xpV5Title">${title}</span><span class="xpV5Desc">${desc}</span><small class="xpV5Outcome">${outcome}</small>
- <span class="xpV5CTA">${cta}<span aria-hidden="true">→</span></span></button>`;
  $('main').innerHTML=fast?`<section class="xpForm"><div id="xpSetup">
  <button class="xpSwitch" data-do="start">← ${t('Volver','Back')}</button>
  ${xpHeading()}
@@ -151,18 +146,7 @@ function paintExpress(){
  `<section class="xpStart">
  
  <section class="xpHero xpHeroV5">
- <div class="xpHeroContent"><div class="jtHistory"><a class="journeyLink" href="/evolution.html?lang=${t('es','en')}"><em><small>V1 → V6</small>${t('Cómo evolucionó JobTree','How JobTree evolved')}<span aria-hidden="true">›</span></em></a></div>
-  <div class="xpV5Intro"><div><p class="xpV5Eyebrow">${t('jobtree ai, empezá por acá','jobtree ai, start here')}</p><h1>${t('Tu próximo <span>empleo</span>','Find your <span>next job</span>')}</h1></div>
-   </div>
-  <div class="xpPaths xpV5Paths">
-   ${card('E','Express',t('Subí tu CV. Encontrá empleos que encajan.','Find jobs that match your résumé.'),t('En segundos','In seconds'),t('Usar mi CV','Use my résumé'))}
-   ${card('I',t('Inmersiva','Immersive'),t('Completá tu perfil. Explorá tu árbol profesional.','Build your profile and explore career paths.'),t('Beginner o Pro','Beginner or Pro'),t('Construir mi perfil','Build my profile'))}
-   <a class="xpHeroTeaser xpV5Card xpV5World" data-jobtree-world-entry href="${jobTreeWorldEntry()}" aria-label="${t('Entrar a JobTree World','Enter JobTree World')}">
-    <span class="xpV5Stage"><canvas class="xpTeaserPilot" width="336" height="336" aria-hidden="true"></canvas><canvas class="xpTeaserDog" width="208" height="208" aria-hidden="true"></canvas><span class="xpTeaserBark" aria-hidden="true">${t('¡Guau!','Woof!')}</span></span>
-    <span class="xpV5Title">${t('Mundo 3D','3D World')}</span><span class="xpV5Desc">${t('Practicá una entrevista o un turno de trabajo.','Practice a job interview or work a shift.')}</span><small class="xpV5Outcome">${t('Conocelos adentro','Meet them inside')}</small>
-    <span class="xpTeaserEntry xpV5CTA">${t('Entrar al mundo','Enter the world')}<span aria-hidden="true">→</span></span>
-   </a></div>
-  <div class="sampleRow">${sampleButton}</div></div>
+ ${homeCards()}
  <figure class="xpTour">
  <div class="xpTourFrame">
  <button class="xpPlayTour" type="button" aria-label="${t('Reproducir recorrido','Play walkthrough')}"><span aria-hidden="true">▶</span></button>

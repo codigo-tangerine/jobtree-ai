@@ -6,6 +6,16 @@
   <meta name="theme-color" content="#0c0e11">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; script-src 'self' https://app.merryshipmas.com file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file: data:; connect-src 'self' https://app.merryshipmas.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>JobTree AI · Career explorer</title><meta name="description" content="Explore career paths, compare real job requirements and plan what to learn next. Free early beta in English and Spanish.">
+  <meta property="og:title" content="JobTree AI · Career explorer">
+  <meta property="og:description" content="Find jobs, explore career paths and practice interviews in 3D.">
+  <meta property="og:image" content="https://jobtree-ai.vercel.app/jobtree-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://jobtree-ai.vercel.app/jobtree-square.png">
+  <meta property="og:image:width" content="1170">
+  <meta property="og:image:height" content="1170">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jobtree-ai.vercel.app/jobtree-share.png">
   <link rel="icon" href="marca.svg">
   <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/mapa.css">
@@ -18,7 +28,7 @@
 <link rel="stylesheet" href="css/market.css">
 <link rel="stylesheet" href="css/radar.css?v=batan-blackout1">
 <link rel="stylesheet" href="css/express.css?v=6orchard">
-<link rel="stylesheet" href="css/hero-v5.css?v=6orchard">
+<link rel="stylesheet" href="css/hero-v5.css?v=mobile-start">
 <link rel="stylesheet" href="js/adventure/engine/journey.css">
 <link rel="stylesheet" href="js/adventure/scenes/travel.css">
 <link rel="stylesheet" href="js/adventure/scenes/tree.css">
@@ -34,12 +44,13 @@
   <div id="status" role="status" class="sr"></div>
   <div id="toast" hidden></div>
   <dialog id="dialog" aria-labelledby="modalTitle"></dialog>
-  <script src="datos.js"></script>
+  <script src="js/site-header.js"></script>
+<template id="jtScripts"><script src="datos.js"></script>
 <script src="js/contenido.js"></script>
 <script src="js/escenas.js"></script>
 <script src="js/english.js"></script>
 <script src="js/content-en.js"></script>
-<script src="js/locale.js?v=world-locales1"></script>
+<script src="js/locale.js?v=mobile-start"></script>
 <script src="buscador.js"></script>
 <script src="js/iconos.js"></script>
 <script src="js/mapa.js"></script>
@@ -60,7 +71,7 @@
 <script src="js/garden.js"></script>
 <script src="js/entrevista.js"></script>
 <script src="js/beginner.js"></script>
-<script src="js/site-header.js"></script>
+
 <script src="js/modes.js?v=6nav"></script>
 <script src="js/recommend.js"></script>
 <script src="js/profile.js"></script>
@@ -89,7 +100,8 @@
 <script src="js/adventure/engine/journey.js"></script>
 <script src="js/adventure/markets.js"></script>
 <script src="js/express-adventure.js"></script>
-<script src="js/express.js?v=6orchard"></script>
-<script src="js/app.js"></script>
-<script src="js/beta.js?v=map"></script></body>
+<script src="js/express.js?v=mobile-start"></script>
+<script src="js/app.js?v=mobile-start"></script>
+<script src="js/beta.js?v=map"></script></template>
+<script src="js/mobile-start.js"></script></body>
 </html>

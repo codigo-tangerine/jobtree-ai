@@ -364,3 +364,7 @@ body:has(.xpStart .journeyLink) #header .evolutionLink{display:none}
  .xpStart .xpHeroV5 .xpHeroContent{row-gap:clamp(20px,2.6vh,30px)}
  .xpStart .xpHeroV5 .xpV5Card .xpV5Stage{height:clamp(122px,min(16vw,18svh),210px)}
 }
+
+.mobileWait{display:grid;justify-items:center;align-content:center;gap:14px;min-height:65svh;color:#bcff60}
+.mobileWait img{width:48px}.mobileWait strong{font-size:26px}.mobileWait progress{accent-color:currentColor}
+.mobileWait.immersive{color:#bd9aff}.mobileWait.world{position:fixed;inset:0;z-index:100;background:#0c0e11;color:#73e7ff}
