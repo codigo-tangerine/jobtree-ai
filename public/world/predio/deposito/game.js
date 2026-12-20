@@ -3239,7 +3239,7 @@ function act2Grade(){
    const res=await fetch('/api/luxor/dispatch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rows),signal:AbortSignal.timeout(73000)});
    const p=await res.json();
    if(!res.ok||p?.source!=='luxor'){
-    const messages={busy:'Luxor está ocupado. Probá de nuevo en un minuto.',sandbox_not_paused:'El sandbox de prueba no está pausado o no se encontró. No se inició otra máquina.',pause_unconfirmed:'No pude confirmar la pausa de Luxor. Revisá su estado antes de insistir.'};
+    const messages={budget:'Se alcanzó el límite de la demo. Tu nota local no cambió.',busy:'Luxor está ocupado. Probá de nuevo en 90 segundos.',sandbox_not_paused:'El sandbox de prueba no está pausado o no se encontró. No se inició otra máquina.',pause_unconfirmed:'No pude confirmar la pausa de Luxor. Revisá su estado antes de insistir.'};
     target.textContent=messages[p?.error]||'No se obtuvo un resultado de Luxor. Tu nota local no cambió.';return;
    }
    target.textContent='Luxor · '+p.ok+'/5 lotes conciliados · '+p.contained+' desvíos registrados.';

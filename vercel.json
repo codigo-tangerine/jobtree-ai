@@ -4,6 +4,9 @@
     "api/agent.py": {
       "maxDuration": 60,
       "includeFiles": "radar_data/**"
+    },
+    "api/dispatch.mjs": {
+      "maxDuration": 90
     }
   },
   "headers": [
@@ -39,8 +42,12 @@
       "destination": "/api/world?route=interview/:op"
     },
     {
-      "source": "/api/luxor/dispatch/:op",
-      "destination": "/api/world?route=luxor/dispatch/:op"
+      "source": "/api/luxor/dispatch/status",
+      "destination": "/api/dispatch?status=1"
+    },
+    {
+      "source": "/api/luxor/dispatch",
+      "destination": "/api/dispatch"
     },
     {
       "source": "/mapa",
