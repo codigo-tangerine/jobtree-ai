@@ -85,3 +85,14 @@
 #jt-music small{color:#bcfb63;font:500 12px system-ui}
 @media(max-width:360px){#jt-world-tools{gap:4px}#jt-world-tools #audio{padding-inline:7px}}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:520px){.jt-sales-home #sales-day-clock{width:min(400px,calc(100vw - 430px));min-width:240px}}
+
+.jt-sales-home #root .toast-in{
+ top:var(--sales-alert-top,12px);
+ background:#162930;
+ transition-property:filter;
+ animation-name:sales-alert-arrive;
+}
+@keyframes sales-alert-arrive{from{opacity:0}to{opacity:1}}
+@media(max-width:1100px){
+ .jt-sales-home #root:has([role="region"]:not([hidden]) .toast-in) header.top-0>div:first-child{visibility:hidden}
+}

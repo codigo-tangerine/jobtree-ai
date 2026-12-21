@@ -59,6 +59,34 @@ if(document.body.classList.contains('jt-sales-home')){
  document.addEventListener('click',e=>{if(!trigger.contains(e.target))setOpen(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
  document.body.append(trigger);
+ // The BI monitor is scaled and translated independently of the shift clock.
+ const clock=document.getElementById('sales-day-clock');
+ const root=document.getElementById('root');
+ if(clock&&root){
+  function attachMonitor(){
+   const monitor=root.querySelector('div[role="region"].fixed');
+   if(!monitor)return false;
+   function positionAlerts(){
+    if(monitor.hidden)return;
+    const rect=monitor.getBoundingClientRect();
+    const scale=rect.height/monitor.offsetHeight;
+    if(!(scale>0))return;
+    const bottom=clock.getBoundingClientRect().bottom;
+    const offset=Math.max(12,Math.ceil((bottom+10-rect.top)/scale));
+    root.style.setProperty('--sales-alert-top',offset+'px');
+   }
+   new MutationObserver(positionAlerts).observe(monitor,{attributes:true,attributeFilter:['style','hidden']});
+   const sizes=new ResizeObserver(positionAlerts);
+   sizes.observe(clock);sizes.observe(monitor);
+   window.addEventListener('resize',positionAlerts);
+   positionAlerts();
+   return true;
+  }
+  if(!attachMonitor()){
+   const mounted=new MutationObserver(()=>{if(attachMonitor())mounted.disconnect()});
+   mounted.observe(root,{childList:true,subtree:true});
+  }
+ }
 }
 
 ;(()=>{
