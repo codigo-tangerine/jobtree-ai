@@ -271,7 +271,7 @@ function treeLearning(run){
    const resource=lesson?.goal&&lesson.name&&lesson.issuer&&/^https:\/\//.test(lesson.url)?lesson:null;
    const base={...r,scope,skill,state,group:'study',proof:proof?.text,resource};
    output.push({...base,id:'skill-'+id,kind:'flower',title:prefix+skill+' · '+r.companies.size+' '+(r.companies.size===1?t('empresa','employer'):t('empresas','employers'))});
-   if(!resource&&!['dashboard','query','python','excel','project','erp'].includes(key))continue;
+   if(!resource&&!(typeof learning36!=='undefined'&&learning36.supported(key))&&!['dashboard','query','python','excel','project','erp'].includes(key))continue;
    const action=state==='work'?t('Demostrar','Show evidence'):t('Práctica','Practice');
    output.push({...base,resource,id:'practice-'+id,kind:'fruit',title:prefix+action+' · '+skill});
   }
@@ -304,6 +304,7 @@ function showTreeLearning(item){
  add('h2',item.title).id='xpLearningTitle';
  if(item.portfolio)add('p',item.scope+t(' · No es una exigencia del mercado.',' · Not a market requirement.'));
  else add('p',item.scope+' · '+item.sources.size+t(' avisos · ',' listings · ')+item.companies.size+t(' empresas identificadas',' known employers'));
+ const courses=item.kind==='fruit'&&typeof learning36!=='undefined'?learning36.render(item,d,add,link):null;
  if(item.skill){
   const {skill,state,resource,key}=item;
   add('p',({
@@ -331,7 +332,8 @@ function showTreeLearning(item){
   function answer(text,study=false){
    result.replaceChildren();add('p',text,result);
    if(study&&resource)link(resource.issuer+' · '+resource.name,resource.url,result);
-   if(study&&!resource)add('p',t('Sin material específico validado. Evitá pagar por ahora.','No vetted material for this task. Hold off on spending.'),result);
+   if(courses)courses.hidden=!study;
+   if(study&&!resource&&!courses)add('p',t('Sin material específico validado. Evitá pagar por ahora.','No vetted material for this task. Hold off on spending.'),result);
   }
   button(t('Sí, con evidencia','Yes, with proof'),()=>answer(t('Incluí la muestra y el resultado en tu postulación. Podés avanzar sin estudiar esto ahora.','Include the sample and outcome in your application. You can move ahead without studying this now.')));
   button(t('Sí, sin muestra','Yes, no sample'),()=>answer(t('Prepará un caso anónimo con el problema, tu decisión y un resultado verificable.','Prepare an anonymized case with the problem, your decision and a checkable result.')));

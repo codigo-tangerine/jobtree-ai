@@ -132,7 +132,17 @@ function desk(x,z){
  for(let i=0;i<4;i++)box(mx-.1+i*.065,1.30+i*.026,z-.191,.12,.012,.011,glow(i%2?'#d9ecba':'#9fd9cd'));
  box(x,.992,z+.19,.57,.029,.20,'#40585a');
 }
-desk(-5.45,RECEPTION.deskZ);desk(3.7,-9.37);
+// Keep reception fixtures visible when the overlapping warehouse layer is hidden.
+function markReception(object){object.traverse(node=>{node.userData.reception=true;});}
+const deskStart=scene.children.length;
+desk(-5.45,RECEPTION.deskZ);
+const receptionDesk=new THREE.Group();
+receptionDesk.name='Lucia desk';
+receptionDesk.add(...scene.children.slice(deskStart));
+scene.add(receptionDesk);
+fuse(receptionDesk);
+markReception(receptionDesk);
+desk(3.7,-9.37);
 bounds(5,1.6,-14.68,3.4,3.2,.22,'metal');
 
 function shelf(x,z){
@@ -1540,7 +1550,7 @@ const officeNpc=(()=>{
  cube(root,-5.16,1.35,-3.406,.546,.304,.013,glow('#6b9996',.75));
  for(let i=0;i<4;i++)cube(root,-5.23+(i%2)*.059,1.418-i*.049,-3.415,.21,.017,.011,glow(i===0?'#a4c7bf':'#d7d8bc',.67));
  // Control lateral izquierdo. Nada de este módulo pone obstáculos ni toca el centro del pasillo.
- const receptionItems=root.children.slice(); for(const item of receptionItems){item.position.x-=.85;item.position.z+=RECEPTION.deskZ+3.15;}
+ const receptionItems=root.children.slice(); for(const item of receptionItems){markReception(item);item.position.x-=.85;item.position.z+=RECEPTION.deskZ+3.15;}
  const control=new THREE.Group();control.name='Mesa lateral de cotejo';control.position.set(-4.38,0,-8.36);root.add(control);
  cube(control,0,.88,0,1.58,.065,.91,'#73523f');cube(control,0,.843,0,1.55,.024,.88,'#a88d74');
  for(const x of [-.67,.67])for(const z of [-.34,.34])cube(control,x,.422,z,.083,.84,.083,'#394851');
@@ -1563,7 +1573,7 @@ const officeNpc=(()=>{
   for(let i=0;i<3;i++)cube(g,.061,.008,-.041+.031*i,.016,.003,.014,'#9c9a80');
   fuse(g);return g;
  }
- fuse(chair);fuse(printer,new Set([led]));fuse(control);control.visible=false;analista.figure.visible=false;coord.figure.visible=false;
+ fuse(chair);markReception(chair);fuse(printer,new Set([led]));fuse(control);control.visible=false;analista.figure.visible=false;coord.figure.visible=false;
  let t=0;const calm=(typeof reduceMotion==='boolean'&&reduceMotion);
  function cycle(dt){
   t=(t+dt)%3150;
@@ -1722,7 +1732,7 @@ box(RECEPTION.doorX,2.45,-2.48,2.12,.12,.13,edge);
  for(const o of scene.children){
   if(o===camera||o===character||o.isLight)continue;
   if(!jtLegacyBounds.setFromObject(o).intersectsBox(jtSelectionBounds))continue;
-  o.traverse(node=>{if(node.isMesh||node.isLine||node.isSprite||node.isPoints)node.layers.set(jtLegacyWarehouseLayer);});
+  o.traverse(node=>{if(!node.userData.reception&&(node.isMesh||node.isLine||node.isSprite||node.isPoints))node.layers.set(jtLegacyWarehouseLayer);});
  }
  shipMon.group.traverse(node=>{if(node.isMesh)node.layers.set(jtLegacyWarehouseLayer);});
  camera.layers.enable(jtLegacyWarehouseLayer);

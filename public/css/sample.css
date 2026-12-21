@@ -168,3 +168,15 @@
 @media(max-width:600px){.roleTree{padding:8px}.twig{width:36%}.grove .twigName{padding:4px}.grove{min-height:540px}}
 .grove .twigName{display:block;max-width:100%}.grove{scroll-margin-top:160px}
 .grove{width:100%;min-width:0;aspect-ratio:auto;height:clamp(540px,58vw,600px)}
+
+button.xpWhy{grid-column:1/-1;display:block;min-height:44px;width:100%;margin:12px 0 0;padding:10px 12px;background:#172c35;border:1px solid #427681;border-radius:12px;color:#97eaff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:normal}
+.xpOfferGrid .xpResult>button.xpWhy{width:calc(100% - 24px);margin:10px 12px}
+button.xpWhy:hover,button.xpWhy:focus-visible{background:#234552;border-color:#91eaff;color:white}
+dialog.xpWhyDialog{box-sizing:border-box;width:min(480px,94vw);max-height:88dvh;overflow:auto;overflow-wrap:anywhere;margin:auto;padding:24px;border-radius:20px;background:#151b27;color:#f4f7fc;border:1px solid #55667b;box-shadow:0 20px 70px #0009}
+.xpWhyDialog::backdrop{background:#030711c9}
+.xpWhyDialog h2{font-size:21px;margin:0}
+.xpWhyDialog h3{font-size:16px;margin:18px 0 5px;color:#bcfb60}
+.xpWhyDialog h3:nth-of-type(2){color:#ffd083}
+.xpWhyDialog h3:nth-of-type(3){color:#8fe7ff}
+.xpWhyDialog p{font-size:15px;line-height:1.5;color:#dde3ee;margin:0}
+.xpWhyDialog button{width:100%;margin-top:20px;min-height:44px;background:#bcfb60;color:#10161a;font-weight:700;border-radius:12px;cursor:pointer}

@@ -35,6 +35,9 @@ window.makeJobTreeInterviewRoom=({THREE:T,scene,box,glass,glow,wallPlate,ui,onPr
   put(x,1.19,passZ+.101,w,.074,.087,edge);
  }
  const depth=Z-passZ,mid=(Z+passZ)/2,width=LOBBY.right-LOBBY.left,cx=(LOBBY.right+LOBBY.left)/2;
+ // The lobby's shared side wall disappears with the warehouse layer.
+ put(LOBBY.left+.035,1.76,mid,.10,3.53,depth+.04,'#a9b4ac');
+ put(LOBBY.left+.099,.098,mid,.034,.185,depth-.06,edge);
  put(-2.616,1.76,mid,.14,3.53,depth,'#a9b4ac');
  put(-2.686,.098,mid,.052,.185,depth-.06,edge);
  put(cx,.014,mid,width,.022,depth-.04,'#85928a');
@@ -57,6 +60,8 @@ window.makeJobTreeInterviewRoom=({THREE:T,scene,box,glass,glow,wallPlate,ui,onPr
 
  // Galeria de Seleccion: luz cenital continua y paredes de piedra clara.
  const galleryStone=new T.MeshStandardMaterial({color:'#e4dbcf',roughness:.8,emissive:'#b8a899',emissiveIntensity:.13});
+ // Seal both returns between the wider corridor and the narrower door jambs.
+ for(const side of [-1,1])put(officeX+side*1.078,1.49,passZ-.09,.45,3.02,.12,galleryStone);
  const galleryDoor=new T.MeshStandardMaterial({color:'#ccc2b6',roughness:.74,emissive:'#a69585',emissiveIntensity:.095});
  const galleryFloor=new T.MeshStandardMaterial({color:'#b7ad9f',roughness:.72});
  const galleryTrim='#79644f', galleryReveal='#51473f';
@@ -125,10 +130,11 @@ window.makeJobTreeInterviewRoom=({THREE:T,scene,box,glass,glow,wallPlate,ui,onPr
   if(named&&office.open&&z<officeZ-.25&&r(x,z,seatX,seatZ,.98))return {key:'sentarse',title:'Sit across from Batán',run(){seated=true;jtMapStep('intSeat');ui.talk(reset=>{seated=false;if(reset){named=false;hint='Alias cleared. Return to the front desk before starting again.';}});}};
   return null;
  }
- function block(x,z){
+ function block(x,z,previousX,previousZ=z){
   if(Math.abs(z-Z)<.24&&x<X+1.15&&(!front.open||front.angle<.91||Math.abs(x-X)>LOBBY.doorWidth/2-.18))return true;
   if(z<Z-.25&&z>=passZ-.18&&x>-2.77)return true;
-  if(Math.abs(z-passZ)<.25&&(!named||!passage.open||passage.angle<.82||Math.abs(x-officeX)>.63))return true;
+  // Clearing an alias only locks entry from reception. Allow a complete exit.
+  if(Math.abs(z-passZ)<.25&&((!named&&previousZ>=passZ+.25)||!passage.open||passage.angle<.82||Math.abs(x-officeX)>.63))return true;
   if(z<passZ-.23&&z>officeZ+.23&&Math.abs(x-officeX)>1.03)return true;
   if(Math.abs(z-officeZ)<.25&&(!office.open||office.angle<.82||Math.abs(x-officeX)>.63))return true;
   if(z<officeZ-.23&&(x< -5.89||x> -1.13||z<endLimit))return true;

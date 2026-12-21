@@ -460,6 +460,7 @@ function revealFirstListing(run){
  });
 }
 function drawExpress(run){
+ if(run.done&&typeof learning36!=='undefined'&&(run.jobs?.length||run.related?.length))learning36.catalog();
  const out=$('xpOutput'),t=pick;
  if(!out||expressRun!==run||run.controller.signal.aborted)return;
 
@@ -539,6 +540,7 @@ function drawExpress(run){
  const offerGrid=rows=>`<div class="xpOfferGrid">${rows.map(card).join('')}</div>`;
  const card=r=>`<article class="xpResult"><a class="xpJob" target="_blank" rel="noreferrer" href="${html(r.url)}"><b>${html(r.title)} ↗</b><br>${html([r.companyUnknown?t('Empresa por confirmar','Employer unconfirmed'):companyName(r.company),r.loc,r.scope==='Worldwide'?t('Alcance mundial','Worldwide'):'',r.mode?arrangements()[r.mode]:t('Modalidad sin confirmar','Work arrangement unconfirmed'),r.source].filter(Boolean).join(' · '))}</a>
  ${r.languageRule||r.access||r.citizenStatus? `<small class="xpRestriction">${t('Revisá las condiciones de acceso','Check eligibility requirements')}</small>`:''}
+ ${expressWhy(p,r,run.history)}
  <details class="xpOfferDetails"><summary><span>${t('Ver detalles','View details')}</span><span>${t('Ocultar detalles','Hide details')}</span></summary>
  <div class="xpOfferBody">${r.languageRule?`<p class="xpRestriction">${r.translate?t('Revisá el idioma solicitado para el CV','Check requested résumé language'):t('Idioma por confirmar','Check language requirement')} · ${html(r.languageRule)}</p>`:''}${r.citizenStatus?`<p class="xpRestriction">${r.citizenStatus==='declared'?t('Coincide con la ciudadanía declarada. Verificá las demás condiciones.','Matches declared citizenship. Check other conditions.'):t('Ciudadanía específica exigida. Confirmá si cumplís el requisito.','Specific citizenship required. Check your eligibility.')}</p>`:''}${r.access?`<p class="xpRestriction"><b>${t('Confirmá elegibilidad antes de postularte','Check eligibility before applying')}</b> · ${html(r.access)}</p>`:''}${r.bridge?`<p class="xpBridge">${t('Aplicarías','Use')} <b>${label(r.bridge.shared)}</b> → ${t('para practicar','to practice')} <b>${label(r.bridge.target)}</b> · “${html(r.bridge.quote)}”</p>`:''}${r.unverifiedStep?'<small>'+t('Falta confirmar si este rol te acerca al objetivo.','Progression toward the target is unconfirmed.')+'</small>':''}<small>${[r.matchTerms.length?t('El aviso menciona','The posting mentions')+' “'+r.matchTerms.map(html).join('”, “')+'”':p.fragment?t('Coincidencia por cargo','Title match'):'',r.review?(r.technical?t('Requiere revisar la especialización técnica','Check the technical specialization'):t('Sin foco creativo explícito en el título','No explicit creative focus in title')):'',!r.branch&&r.noProof?t('Falta evidencia del cargo en el CV','Role evidence missing from résumé'):'',r.specialty?t('Especialidad por confirmar','Check specialization')+' · '+html(r.specialty):'',...r.same.map(label),r.founder?(r.kind==='capital'?t('Pide inversión personal','Personal investment required'):t('Verificá remuneración y participación','Check compensation and equity')):'',r.kind==='unknown'?t('Modalidad contractual por confirmar','Contract type unconfirmed'):''].filter(Boolean).join(' · ')}</small>${r.aiProof?`<p><b>ASI1 Mini · ${html(r.aiProof.label)}</b> · “${html(r.aiProof.quote)}”</p>`:''}${r.indexed?`<small>${[[t('Publicación','Posted'),r.publishedAt],[t('Cierre','Deadline'),r.expiresAt],[t('Última comprobación','Last checked'),r.checkedAt],[t('Detectada','First seen'),!r.checkedAt&&r.seenAt]].filter(x=>x[1]).map(([k,v])=>k+' '+html(v.slice(0,10))).join(' · ')} · ${t('Confirmá vigencia en el aviso','Check availability at source')}</small>`:''}${compareEvidence(p,r,run.history)}</div></details></article>`;
  const panel=document.createElement('div');
@@ -682,6 +684,48 @@ function assessPath(profile,row,history){
  const gaps=skills.filter(k=>!covered.includes(k));
  return {...opportunityPath(row,history?.months>0?history.months:null,covered.length,gaps.length),covered,gaps};
 }
+function whyButton(title,covered,missing,study){
+ const t=pick;
+ const sections=[[t('Qué cumple','What matches'),covered],[t('Qué falta verificar','What to check'),missing],[t('Qué cambiaría al estudiar','What practice could change'),study]];
+ return `<button type="button" class="xpWhy" aria-haspopup="dialog">${t('¿Por qué esta recomendación?','Why this recommendation?')}</button><template><h2 id="xpWhyTitle">${html(title)}</h2>${sections.map(([label,body])=>'<h3>'+label+'</h3><p>'+html(body)+'</p>').join('')}</template>`;
+}
+document.addEventListener('click',event=>{
+ const trigger=event.target.closest('button.xpWhy');
+ if(!trigger)return;
+ const dialog=document.createElement('dialog'),close=document.createElement('button');
+ dialog.className='xpWhyDialog';
+ dialog.setAttribute('aria-labelledby','xpWhyTitle');
+ close.type='button';close.textContent=pick('Cerrar','Close');
+ close.onclick=()=>dialog.close();
+ dialog.append(trigger.nextElementSibling.content.cloneNode(true),close);
+ const practice=trigger.closest('.xpResult')?.querySelector('.xpPractice6');
+ const selected=practice?[...practice.querySelectorAll('input:checked')].map(input=>input.parentElement.textContent.trim()):[];
+ if(selected.length){
+  const note=document.createElement('p');
+  note.textContent=pick('Tu simulación con ','Your simulation with ')+selected.join(', ')+' · '+practice.querySelector('output').textContent;
+  dialog.insertBefore(note,dialog.lastElementChild.previousElementSibling);
+ }
+ dialog.onclose=()=>dialog.remove();
+ document.body.append(dialog);dialog.showModal();
+});
+function expressWhy(profile,row,history){
+ const t=pick,path=assessPath(profile,row,history);
+ const labels=keys=>keys.map(k=>profileSkillLabel(k)).join(', ');
+ const known=path.covered.length,total=known+path.gaps.length;
+ const covered=known?t('Tu CV aporta evidencia de ','Your résumé shows evidence of ')+labels(path.covered)+'.':
+ t('Todavía no identificamos habilidades en común con evidencia en tu CV.','We haven’t found evidence of shared skills in your résumé yet.');
+ const pending=[];
+ if(path.gaps.length)pending.push(t('El aviso menciona ','The listing mentions ')+labels(path.gaps)+t('. Confirmá tu nivel y qué exige la empresa.','. Check your level and what the employer requires.'));
+ if(path.gap>0)pending.push(t('El aviso pide al menos ','The listing asks for at least ')+path.need+t(' meses. Según las fechas del CV faltan al menos ',' months. Based on your résumé dates, you’re at least ')+path.gap+t(' meses.',' months short.'));
+ else if(path.gap===0)pending.push(t('Tus fechas cubren el mínimo de tiempo. Confirmá que las tareas sean relevantes.','Your dates cover the minimum duration. Check that your duties qualify.'));
+ else pending.push(t('No se pudo comparar la experiencia mínima con las fechas del CV.','We couldn’t compare minimum experience with your résumé dates.'));
+ if(row.access||row.languageRule||row.citizenStatus||row.branch==='restricted')pending.push(t('Revisá las condiciones de acceso en el aviso.','Check eligibility in the listing.'));
+ if(row.evidence?.education)pending.push(t('Formación indicada · ','Education listed · ')+row.evidence.education);
+ const study=path.gaps.length?t('Si aprendés y demostrás ','If you learn and demonstrate ')+labels(path.gaps)+t(', las coincidencias de habilidades pasarían de ',', skill matches could go from ')+known+'/'+total+t(' a ',' to ')+total+'/'+total+'.':
+ known?t('Ya hay evidencia de todas las habilidades detectadas. Prepará una muestra para la entrevista.','All detected skills have supporting evidence. Prepare a work sample for the interview.'):
+ t('No hay suficientes datos para recomendar un curso específico.','There isn’t enough information to recommend a specific course.');
+ return whyButton(row.title,covered,pending.join(' '),study+t(' La práctica no suma experiencia ni garantiza el acceso.',' Practice adds no work experience and doesn’t guarantee eligibility.'));
+}
 function pathPanel(profile,row,history){
  const path=assessPath(profile,row,history),t=pick;
  const labels=keys=>keys.map(k=>html(profileSkillLabel(k))).join(' · ');
@@ -741,6 +785,22 @@ function paintSample(){
    t('Este puesto sénior pide cinco años y Alex tiene uno.','This senior role requires five years. Alex has one.')
   ];
  }
+ function sampleWhy(job){
+  const tools=job.tools||job.needs,missing=tools.filter(k=>k!=='excel');
+  const studied=step===3?missing.filter(k=>selected.includes(k)):missing;
+  const names=keys=>keys.map(k=>skills[k]).join(', ');
+  const before=tools.length-missing.length;
+  const covered=t('Alex tiene un año en ventas y usa Excel.','Alex has one year in sales and uses Excel.')+
+   (before?t(' Excel cuenta para este puesto.',' Excel counts toward this role.'):t(' Excel no cubre las herramientas de este puesto.',' Excel does not cover this role’s tools.'));
+  const gap=job.years===5?t('Faltan cuatro años y demostrar SQL avanzado.','Four more years and advanced SQL proficiency are needed.'):
+   job.years===2?t('Falta un año y demostrar SQL y Power BI.','One more year and evidence of SQL and Power BI are needed.'):
+   missing.length?t('Cumple el mínimo de tiempo. Falta demostrar ','The minimum duration is met. Alex still needs to demonstrate ')+names(missing)+'.':
+   t('Cumple el mínimo de tiempo. Falta mostrar cómo usa Excel.','The minimum duration is met. Alex still needs to show how they use Excel.');
+  const change=studied.length?names(studied)+' · '+before+' → '+(before+studied.length)+' / '+tools.length+t(' herramientas. La práctica no suma años ni acredita dominio. ',' tools. Practice adds no years of experience and does not prove proficiency. '):
+   missing.length?t('Power BI no sustituye el SQL avanzado que pide este puesto. ','Power BI cannot replace the advanced SQL this role requires. '):
+   t('Este puesto solo pide Excel. Practicar SQL o Power BI no cambia la coincidencia. ','This role only asks for Excel. Practicing SQL or Power BI leaves the match unchanged. ');
+  return whyButton(job.title,covered,gap,change+(job.proof||job.task));
+ }
  const cards=examples.map((job,i)=>{
   const signals=job.tools;
   const before=signals.filter(k=>k==='excel').length;
@@ -760,6 +820,7 @@ function paintSample(){
    <div class="demoGap">${gap?t('Falta'+(gap===1?'':'n')+' '+gap+(gap===1?' año':' años'),gap+(gap===1?' year short':' years short')):t('Alcanza el mínimo de tiempo','Meets the time requirement')}</div>
    <div class="demoLine">${t('Herramientas en común','Matching tools')}<b>${score} / ${signals.length}</b></div>
    <div class="demoChips">${signals.map(k=>{const known=k==='excel',extra=step===3&&added.includes(k);return `<span data-skill="${k}" class="${known?'known':extra?'added':''}">${skillIcon(k)}${known?'✓':extra?'+':'○'} ${skills[k]}${step===1&&!known?' · '+lessons[k].hours+' h':''}</span>`}).join('')}</div>
+   ${sampleWhy(job)}
    ${step===3?`<div class="demoReason"><b>${reason}</b><p>${explanation}</p></div>`:''}
    ${step?`<p>${detail}</p><details class="xpSampleRequirements"><summary>${t('Cómo demostrarlo','How to show it')}</summary><div>${job.proof}</div></details>`:''}
    </div></article>`;
@@ -866,7 +927,7 @@ function paintSample(){
      ${jobs.map(job=>{
       const why=job.years?explainResult(examples.indexOf(job),job.tools)[1]:
        t('Alex cumple el año de experiencia. Para demostrar lo practicado, probá esta tarea.','Alex meets the one-year requirement. Try this task to show what you practiced.');
-      return `<details><summary>${job.title}</summary><p>${why}</p><p>${job.proof||job.task}</p></details>`;
+      return `<details><summary>${job.title}</summary>${sampleWhy(job)}<p>${why}</p><p>${job.proof||job.task}</p></details>`;
      }).join('')}
     </div>`).join('')}</div></div>`;
  }

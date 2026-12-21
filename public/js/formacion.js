@@ -187,7 +187,40 @@ function courseCopy(k){
 function trainingKind(kind){
  return language==='en'?({'Sin mención':'Not mentioned',Deseable:'Preferred',Requisito:'Required','Estudio gratuito':'Free study','Práctica':'Practice','Proyecto':'Project','Repaso':'Review','Formación formal':'Formal training'}[kind]||kind):kind;
 }
+function related34(rows,key,now=Date.now()/1000){
+ const seen=new Set();
+ const priority=([,title,url])=>{
+   let score=url.includes('/paths/')?2:0;
+   if(/advanced|avanzad|teach|enseñar|business central|administración|administration|copilot/i.test(title))score-=5;
+   if(/introduct|introducción|fundament|primeros pasos|get started|getting started/i.test(title))score+=3;
+   if(key==='dashboard'&&/visualiz|report|informes|dashboard/i.test(title))score+=5;
+   if(key==='query'&&/consultas|queries|querying/i.test(title))score+=5;
+   return score;
+ };
+ return rows.filter(([uid,title,url,ts,min])=>{
+   if(!learnTopics34[key]?.test(title)||seen.has(uid)||!(min>0&&ts<=now&&now-ts<=31536000))return false;
+   if(!/^https:\/\/learn\.microsoft\.com\/[a-z-]+\/training\/(modules|paths)\/[\w-]+\/?$/.test(url))return false;
+   if(new URL(lessons[key].url,location.origin).pathname===new URL(url).pathname)return false;
+   seen.add(uid);return true;
+ }).sort((a,b)=>priority(b)-priority(a)||b[3]-a[3]).slice(0,3);
+}
+async function showRecent34(){
+ const loc=language==='en'?'en-us':'es-es';
+ try{
+   const response=await fetch('learn-'+loc+'.json',{cache:'no-cache'});
+   if(!response.ok)return;
+   const rows=await response.json();
+   if(loc!==(language==='en'?'en-us':'es-es'))return;
+   document.querySelectorAll('[data-learn34]').forEach(el=>{
+     const list=related34(rows,el.dataset.learn34);
+     if(!list.length)return;
+     el.innerHTML='<details><summary style="cursor:pointer;padding:12px 0;color:var(--lime,#bcfb60)">Microsoft Learn · '+pick('Material actualizado en el último año','Updated in the past year')+' ('+list.length+')</summary>'+
+       list.map(([,title,url,ts,min])=>'<p>'+extLink(url,title)+'<br><small>'+(/\/paths\//.test(url)?pick('Ruta','Path'):pick('Módulo','Module'))+' · '+Number(min)+' min · '+new Date(ts*1000).toLocaleDateString(loc,{timeZone:'UTC'})+'</small></p>').join('')+'</details>';
+   });
+ }catch{ /* Keep the curated plan usable offline. */ }
+}
 function freeSteps(id,m){
+  if(m.pending.some(k=>learnTopics34[k]))queueMicrotask(showRecent34);
   const r=trainingRole(id),covered=m.done.map(k=>profileSkillLabel(k));
   return `<section class="routeBody">
     <h2>${m.pending.length?pick('Qué estudiar primero','What to study first'):pick('Llevá lo que sabés a la práctica','Put your skills to work')}</h2>
@@ -200,6 +233,7 @@ function freeSteps(id,m){
         <div class="by">${l.issuer} · ${language==='en'?(l.language==='Español'?'Spanish':'English'):l.language} · ${pick('Gratis','Free')}</div>
         <p>${l.goal}</p><p class="tiny">${l.note}</p>
         <div class="flexStudy">${extLink(l.url,pick('Abrir recurso','Open resource'))}<button class="textBtn" data-do="known" data-id="${k}">${icon('check',16)} ${pick('Ya lo manejo','I know this')}</button></div>
+        <div data-learn34="${k}"></div>
       </div></li>`;
     }).join('')}
     <li><div class="stepNo">${icon('tool',18)}</div><div class="lesson">
