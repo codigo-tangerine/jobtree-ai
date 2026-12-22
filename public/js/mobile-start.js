@@ -14,6 +14,7 @@ function homeCards(){
  return ` <div class="xpHeroContent"><div class="jtHistory"><a class="journeyLink" href="/evolution.html?lang=${t('es','en')}"><em><small>V1 → V6</small>${t('Cómo evolucionó JobTree','How JobTree evolved')}<span aria-hidden="true">›</span></em></a></div>
   <div class="xpV5Intro"><div><p class="xpV5Eyebrow">${t('jobtree ai, empezá por acá','jobtree ai, start here')}</p><h1>${t('Tu próximo <span>empleo</span>','Find your <span>next job</span>')}</h1></div>
    </div>
+  <jt-impact lang="${t('es','en')}"></jt-impact>
   <div class="xpPaths xpV5Paths">
    ${card('E','Express',t('Subí tu CV. Encontrá empleos que encajan.','Find jobs that match your résumé.'),t('En segundos','In seconds'),t('Usar mi CV','Use my résumé'))}
    ${card('I',t('Inmersiva','Immersive'),t('Completá tu perfil. Explorá tu árbol profesional.','Build your profile and explore career paths.'),t('Beginner o Pro','Beginner or Pro'),t('Construir mi perfil','Build my profile'))}
